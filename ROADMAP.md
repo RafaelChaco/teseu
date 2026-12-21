@@ -1,0 +1,105 @@
+# Roadmap: O Cérebro de Teseu
+
+Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com regras secretas. Depois, as partes são trocadas uma a uma, até não sobrar nenhuma original.
+
+**Pergunta:** o que permanece daquilo que ele aprendeu?
+
+**Etapa atual:** 1. O mundo
+
+## Regras do projeto
+
+1. Só avançamos quando o "pronto quando" da etapa atual for cumprido.
+2. Nada de gasto além do plano Pro: sem chave de API e com os créditos de uso desligados.
+3. As partes do Teseu nunca têm acesso aos arquivos do projeto. Elas recebem só o que percebem, a própria memória e as mensagens das outras partes.
+4. Todo resultado é guardado, inclusive o que contraria a hipótese.
+5. O critério de sucesso é escrito antes de rodar o teste, não depois.
+6. Todo sorteio usa uma semente registrada, para o mundo poder ser repetido igual.
+
+## Quem faz o quê
+
+| Quem | Papel | Entra na etapa |
+|---|---|---|
+| Rafael | Define as perguntas, as regras do mundo e o que conta como resultado | 1 |
+| Sessão do Claude Code | É o engenheiro: programa e testa | 1 |
+| Agente cético | Tenta derrubar cada conclusão. Lê e roda testes, mas não altera o código | 1 |
+| Cinco partes do Teseu | Visão, corpo, planejamento, ação e crítica. São o objeto do estudo | 2 |
+| Agente visual | Ajuda com o site e o vídeo | 5 |
+
+## Etapas
+
+### 1. O mundo (sem IA dentro da simulação)
+
+- [ ] Mundo pequeno com dias, noites, chuva, frutas, água, abrigo e energia
+- [ ] Três regras secretas, fáceis de ligar, desligar e trocar
+- [ ] Quatro jogadores simples, feitos só com código:
+  - **Acaso:** escolhe qualquer ação
+  - **Guloso:** come tudo o que encontra quando tem fome
+  - **Medroso:** evita sempre a fruta azul e a vermelha
+  - **Sábio:** conhece as três regras
+- [ ] Relatório com muitas vidas de cada jogador
+
+**Pronto quando** (números iniciais, a confirmar): o sábio chega ao fim em pelo menos 80% das vidas, e o acaso, o guloso e o medroso em no máximo 20%.
+
+Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não há atalho.
+
+### 2. O organismo
+
+- [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
+- [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
+- [ ] Rodar o piloto: 5 vidas, 10 decisões por vida, 5 partes (250 consultas)
+- [ ] Medir quanto do limite do plano o piloto gastou e definir o tamanho dos próximos testes
+- [ ] Comparar com mensagens embaralhadas e com um agente sozinho
+
+**Pronto quando:** o Teseu sobrevive mais do que no começo, também em situações novas, e piora com as mensagens embaralhadas.
+
+### 3. A primeira troca
+
+- [ ] Plank salva o organismo inteiro
+- [ ] Plank troca uma parte, que entra com a memória em branco
+- [ ] Plank compara duas versões e mostra a primeira decisão diferente
+
+**Pronto quando:** salvar e carregar sem trocar nada mantém o mesmo comportamento. Como agentes de IA podem responder diferente à mesma situação, primeiro medimos quanto o Teseu varia sozinho.
+
+### 4. O navio inteiro
+
+- [ ] Trocar as cinco partes, medindo logo após a troca e depois da convivência
+- [ ] Comparar: intacto, troca gradual, troca total, conversa embaralhada e agente sozinho
+- [ ] Repetir em outras ordens de troca e em outros mundos, até onde o limite do plano permitir
+- [ ] Teste da superstição: a fruta azul passa a ser sempre segura. O costume continua?
+
+**Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
+
+### 5. O laboratório
+
+- [ ] Site com dois organismos lado a lado, em partidas gravadas
+- [ ] Plank documentado para outra pessoa usar
+- [ ] Vídeo curto, texto final e publicação no LinkedIn
+
+**Pronto quando:** alguém de fora entender a história sem explicação.
+
+## Regras secretas (rascunho)
+
+| Elemento | Regra |
+|---|---|
+| Fruta azul | Só é segura depois da chuva |
+| Fruta vermelha | Dá energia, mas comer duas seguidas faz mal |
+| Água | À noite, ficar perto dela consome energia |
+
+## Em aberto
+
+- As três regras definitivas
+- Os números do "pronto quando" da etapa 1
+- Quantas vidas e quantos mundos cabem no plano
+- Se o nome Plank está livre no PyPI e no GitHub
+
+## Para depois
+
+- BabelBench: as melhores formas de um agente ensinar outro
+- Engenharia biomédica, começando pela parte que sente o corpo
+
+## Diário de decisões
+
+| Data | Decisão |
+|---|---|
+| 21/12/2026 | O labirinto sai e entra o mundo com regras secretas |
+| 21/12/2026 | Projeto construído com agentes prontos, no Claude Code na nuvem, dentro do plano Pro |
