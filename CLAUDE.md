@@ -14,6 +14,13 @@ Leia o `ROADMAP.md` antes de começar. Ele diz a etapa atual, o critério de pro
 - As partes do Teseu (etapa 2) nunca veem os arquivos do projeto, só o que percebem.
 - Código e explicações em português simples: o Rafael está aprendendo a criar agentes.
 
+## Como trabalhamos
+
+- Decida sozinho o que for técnico e fácil de desfazer, e conte depois.
+- Pergunte só quando mudar a pergunta do projeto, um critério de sucesso ou o gasto do plano.
+- Ao perguntar, use português simples, até 3 opções e a sua recomendação.
+- Termine cada etapa com um resumo de até 10 linhas.
+
 ## Comandos
 
 ```bash
@@ -27,6 +34,7 @@ O mundo usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 
 - `mundo/regras.py`: as três regras secretas
 - `mundo/mundo.py`: tempo, chuva, frutas, sede e energia
-- `mundo/jogadores.py`: os quatro jogadores, as 14 estratégias fixas e os 82 hábitos
-- `mundo/relatorio.py`: roda as vidas e compara com o critério
+- `mundo/jogadores.py`: os quatro jogadores e os atalhos
+- `mundo/prova.py`: a prova que mede se alguém conhece as regras
+- `mundo/relatorio.py`: roda as vidas e a prova e compara com o critério
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões

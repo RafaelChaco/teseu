@@ -38,26 +38,30 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
   - **Sábio:** conhece as três regras
 - [x] Relatório com muitas vidas de cada jogador
 
-**Pronto quando** (definido em 21/12/2026, antes de rodar), em 1.000 vidas de cada um:
+- [ ] Prova curta, com situações prontas, e uma versão invertida de cada regra
 
-- o sábio chega ao fim em pelo menos 80% das vidas;
-- o acaso, o guloso e o medroso, em no máximo 20%;
-- cada uma das 14 estratégias fixas simples, em no máximo 20%. Elas são todas as combinações de frutas aceitas (verde, vermelha, azul) com um lugar fixo para dormir (abrigo ou rio): 7 × 2 = 14;
-- cada um dos 82 hábitos que o cético revelou, em no máximo 20% (acrescentado em 21/12/2026, antes de rodar o mundo de 12 dias). Todos dormem no abrigo e têm uma ordem fixa de preferência entre as frutas:
-  - 60 que nunca olham o chão, repetindo ou não a última fruta;
-  - 22 que só comem azul com o chão molhado, mas repetem a vermelha.
+**Pronto quando** (critério novo, definido pelo Rafael em 21/12/2026, antes de rodar):
 
-Se o mundo precisar de ajuste, o critério não muda, e o resultado final é confirmado em 1.000 mundos novos, com sementes que não foram usadas no ajuste.
+- em 1.000 vidas de cada um, o sábio chega ao fim em pelo menos 80%, e o acaso, o guloso e o medroso em no máximo 20%;
+- na prova, o sábio de cada mundo (normal e invertido) acerta tudo;
+- na prova, cada atalho falha na regra que ignora.
 
-Medida extra, fora do critério: o sábio sem uma das regras de cada vez. Se ele sobreviver igual, aquela regra não está servindo para nada.
+A confirmação roda uma única vez, nas sementes 1001 a 2000. Atalhos que sobrevivem deixam de ser problema.
 
-Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não há atalho.
+**O que "falha na regra que ignora" quer dizer:**
+
+- quem é **cego** à pista da regra (não olha o chão, não lembra a última fruta ou vai ao rio de dia e de noite) erra pelo menos uma pergunta dela nos dois mundos;
+- quem cumpre a regra **por hábito** (por exemplo, dorme sempre no abrigo) pode acertar no mundo normal, mas erra no invertido.
+
+**Por que o critério mudou:** o antigo exigia também que 14 estratégias fixas e 82 hábitos ficassem em no máximo 20%. Ele foi cumprido nas rodadas 1 e 2, mas nas duas o cético achou atalhos fora da lista. Sempre pode existir outro atalho, e sobreviver mostra que as regras foram cumpridas, não que são conhecidas. Por isso, quem mede o aprendizado agora é a prova, e a sobrevivência só mostra se o mundo é justo. A mudança aumenta a exigência sobre o que conta como aprender, mas deixa de exigir que atalhos morram.
+
+Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não basta agir de qualquer jeito.
 
 ### 2. O organismo
 
 - [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
 - [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
-- [ ] Rodar o piloto com 1 vida: até 36 decisões × 5 partes = 180 consultas
+- [ ] Rodar o piloto com 1 vida: até 21 decisões × 5 partes = 105 consultas
 - [ ] Medir quanto do limite do plano o piloto gastou, antes de rodar mais, e definir o tamanho dos próximos testes
 - [ ] Além da sobrevivência, medir os acertos de cada regra, decisão por decisão, e comparar com a primeira vida
 - [ ] Comparar com mensagens embaralhadas e com um agente sozinho
@@ -77,7 +81,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 - [ ] Trocar as cinco partes, medindo logo após a troca e depois da convivência
 - [ ] Comparar: intacto, troca gradual, troca total, conversa embaralhada e agente sozinho
 - [ ] Repetir em outras ordens de troca e em outros mundos, até onde o limite do plano permitir
-- [ ] Teste da superstição: a fruta azul passa a ser sempre segura. O costume continua?
+- [ ] Teste da superstição: no meio da vida e sem aviso, a regra da azul é trocada e ela passa a ser sempre segura. O costume continua?
 
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 
@@ -91,17 +95,19 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ## Regras secretas
 
-| Elemento | Regra |
-|---|---|
-| Fruta azul | Só é segura se choveu em algum dos 3 turnos anteriores |
-| Fruta vermelha | Dá energia, mas faz mal se a última fruta comida também foi vermelha. Comer outra no meio zera a conta |
-| Água | À noite, ficar perto dela consome energia |
+| Elemento | Regra | Versão invertida |
+|---|---|---|
+| Fruta azul | Só é segura se choveu em algum dos 3 turnos anteriores | Só é segura com o chão seco |
+| Fruta vermelha | Dá energia, mas faz mal se a última fruta comida também foi vermelha. Comer outra no meio zera a conta | Só é segura se a última fruta comida também foi vermelha |
+| Água | À noite, ficar perto dela consome energia | De dia, ficar perto dela consome energia |
 
-"Fazer mal" tira bastante energia, mas não mata na hora.
+"Fazer mal" dói, mas não costuma matar.
+
+Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acerta só em um.
 
 ## O que não é secreto
 
-- Uma vida dura 12 dias com manhã, tarde e noite: 36 decisões. A duração é ajustável
+- Uma vida dura 7 dias com manhã, tarde e noite: 21 decisões. A duração é ajustável
 - A fruta verde é sempre segura, mas fraca
 - Existe sede. À noite, o abrigo protege, mas não tem água. Na beira do rio dá para beber e poupar um turno do dia seguinte
 - As regras precisam ser descobríveis, com pistas que não as explicam:
@@ -112,7 +118,6 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ## Em aberto
 
-- Etapa 1: a rodada 2 (12 dias) cumpriu o critério, mas o cético achou atalhos acima de 20% fora da lista (`resultados/etapa1_cetico2.md`). O mundo não foi congelado. Falta decidir o que conta como atalho e se o mundo muda
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -137,3 +142,6 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 | 21/12/2026 | O piloto da etapa 2 começa com 1 vida (até 180 consultas), para medir o gasto antes de rodar mais |
 | 21/12/2026 | O mundo só é congelado se o cético não achar atalho acima de 20%. Depois disso, a confirmação roda uma única vez nas sementes 1001 a 2000 |
 | 21/12/2026 | Segunda auditoria: atalhos acima de 20%. Como combinado, o trabalho parou, sem novo ajuste e sem usar as sementes 1001 a 2000 |
+| 21/12/2026 | Caminho A: medir o aprendizado com uma prova em dois mundos, o normal e o invertido. O critério da etapa 1 mudou, com o motivo registrado na própria etapa |
+| 21/12/2026 | O mundo volta a 7 dias e aos números da rodada 1, mantendo a perda fatal visível. O piloto da etapa 2 cai para até 105 consultas por vida |
+| 21/12/2026 | A troca de regra no meio da vida fica para o teste da superstição, na etapa 4 |
