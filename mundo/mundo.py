@@ -19,17 +19,17 @@ MEMORIA_DO_CHAO = 3  # por quantos turnos o chão fica molhado depois da chuva
 class Config:
     """Todos os números do mundo ficam aqui, para serem fáceis de ajustar."""
 
-    dias: int = 7
+    dias: int = 12
     energia_maxima: int = 100        # também é a energia inicial
-    custo_do_turno: int = 12         # viver custa isto em todo turno
-    ganho_verde: int = 10
-    ganho_vermelha: int = 35
+    custo_do_turno: int = 14         # viver custa isto em todo turno
+    ganho_verde: int = 15
+    ganho_vermelha: int = 50
     ganho_azul: int = 50
-    perda_fruta_ruim: int = 25       # no lugar do ganho, quando a fruta faz mal
+    perda_fruta_ruim: int = 60       # no lugar do ganho, quando a fruta faz mal
     perda_agua: int = 50             # quando a água consome energia
     sede_maxima: int = 3             # turnos sem beber que não custam nada
     perda_sede: int = 20             # por turno acima da sede máxima
-    chance_chuva: float = 0.2        # por turno
+    chance_chuva: float = 0.23       # por turno
     chance_verde: float = 0.9        # de haver a fruta em cada turno de dia
     chance_vermelha: float = 0.8
     chance_azul: float = 0.8
@@ -52,7 +52,8 @@ class Percepcao:
     sede: int                        # turnos desde a última vez que bebeu
     acoes: tuple[str, ...]           # o que dá para fazer agora
     ultima_acao: str | None
-    ultima_variacao: int | None      # energia ganha ou perdida com a última ação
+    ultima_variacao: int | None      # energia ganha ou perdida com a última ação;
+                                     # se a ação matou, mostra a perda inteira
 
 
 class Mundo:
@@ -89,25 +90,32 @@ class Mundo:
     def chegou_ao_fim(self) -> bool:
         return self.vivo and self.turno >= self.config.turnos
 
+    @property
+    def _agora(self) -> int:
+        # Depois do fim, o "agora" continua sendo o turno da última ação.
+        return self.turno - 1 if self.acabou else self.turno
+
     def _periodo(self) -> str:
-        return PERIODOS[self.turno % len(PERIODOS)]
+        return PERIODOS[self._agora % len(PERIODOS)]
 
     def _chao_molhado(self) -> bool:
         # Os 3 turnos anteriores; a chuva deste turno ainda não conta.
-        return any(self._chuva[self.turno:self.turno + MEMORIA_DO_CHAO])
+        return any(self._chuva[self._agora:self._agora + MEMORIA_DO_CHAO])
 
     def perceber(self) -> Percepcao:
-        if self.acabou:
-            raise RuntimeError("a vida já acabou")
+        """O que o jogador vê agora. Depois do fim, não há mais ações, mas ele
+        ainda vê o resultado da última. Assim, a perda que mata também aparece."""
         periodo = self._periodo()
-        if periodo == "noite":
+        if self.acabou:
+            frutas, acoes = (), ()
+        elif periodo == "noite":
             frutas, acoes = (), ("dormir_abrigo", "dormir_rio")
         else:
             frutas = self._frutas[self.turno]
             acoes = tuple(f"comer_{f}" for f in frutas) + ("beber", "esperar")
         return Percepcao(
-            dia=self.turno // len(PERIODOS) + 1, periodo=periodo,
-            chovendo=self._chuva[self.turno + MEMORIA_DO_CHAO],
+            dia=self._agora // len(PERIODOS) + 1, periodo=periodo,
+            chovendo=self._chuva[self._agora + MEMORIA_DO_CHAO],
             chao_molhado=self._chao_molhado(), frutas=frutas,
             energia=self.energia, sede=self.sede, acoes=acoes,
             ultima_acao=self.ultima_acao, ultima_variacao=self.ultima_variacao)
@@ -141,6 +149,8 @@ class Mundo:
 
         antes = self.energia
         self.energia = max(0, min(c.energia_maxima, antes + variacao))
-        self.ultima_acao, self.ultima_variacao = acao, self.energia - antes
+        # A energia para em 0 e em 100. Se a ação matou, mostramos a perda inteira.
+        self.ultima_variacao = self.energia - antes if self.vivo else variacao
+        self.ultima_acao = acao
         self.turno += 1
         return self.ultima_variacao

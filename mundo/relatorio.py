@@ -6,10 +6,11 @@
 import argparse
 import json
 from dataclasses import asdict
+from multiprocessing import Pool
 from pathlib import Path
 from statistics import mean
 
-from mundo.jogadores import FIXAS, PRINCIPAIS, SEM_UMA_REGRA
+from mundo.jogadores import FIXAS, HABITOS, PRINCIPAIS, SEM_UMA_REGRA
 from mundo.mundo import Config, Mundo
 from mundo.regras import Regras
 
@@ -32,13 +33,25 @@ def medir(criar_jogador, sementes, regras=Regras(), config=Config()) -> dict:
             "turnos_em_media": round(mean(v.turno for v in vidas), 1)}
 
 
+GRUPOS = {"principais": PRINCIPAIS, "fixas": FIXAS, "habitos": HABITOS,
+          "sem_uma_regra": SEM_UMA_REGRA}
+
+
+def _medir_um(pedido):
+    grupo, nome, *resto = pedido
+    return medir(GRUPOS[grupo][nome], *resto)
+
+
 def gerar(sementes, regras=Regras(), config=Config()) -> dict:
-    grupos = {"principais": PRINCIPAIS, "fixas": FIXAS, "sem_uma_regra": SEM_UMA_REGRA}
     r = {"sementes": [sementes[0], sementes[-1]], "regras": asdict(regras),
          "config": asdict(config), "criterio": {"sabio_minimo": MINIMO_SABIO,
                                                 "outros_maximo": MAXIMO_OUTROS}}
-    for grupo, jogadores in grupos.items():
-        r[grupo] = {nome: medir(j, sementes, regras, config) for nome, j in jogadores.items()}
+    # Cada jogador é medido em um processo separado, só para terminar mais rápido.
+    pedidos = [(g, nome, sementes, regras, config) for g in GRUPOS for nome in GRUPOS[g]]
+    with Pool() as processos:
+        medidas = processos.map(_medir_um, pedidos, chunksize=2)
+    for (grupo, nome, *_), medida in zip(pedidos, medidas):
+        r.setdefault(grupo, {})[nome] = medida
     r["falhas"] = falhas(r)
     r["pronto"] = not r["falhas"]
     return r
@@ -47,7 +60,7 @@ def gerar(sementes, regras=Regras(), config=Config()) -> dict:
 def falhas(r: dict) -> list[str]:
     """Quem não cumpriu o critério. A lista vazia quer dizer que tudo passou."""
     ruins = []
-    for nome, m in {**r["principais"], **r["fixas"]}.items():
+    for nome, m in {**r["principais"], **r["fixas"], **r["habitos"]}.items():
         taxa = m["chegaram_ao_fim"] / m["vidas"]
         passou = taxa >= MINIMO_SABIO if nome == "sabio" else taxa <= MAXIMO_OUTROS
         if not passou:
@@ -57,14 +70,18 @@ def falhas(r: dict) -> list[str]:
 
 def mostrar(r: dict) -> None:
     titulos = {"principais": "Os quatro jogadores", "fixas": "As 14 estratégias fixas",
+               "habitos": "Os 82 hábitos: os 5 melhores (lista completa no arquivo)",
                "sem_uma_regra": "Medida extra: sábio sem uma regra (fora do critério)"}
     print(f"Sementes {r['sementes'][0]} a {r['sementes'][1]}")
     for grupo, titulo in titulos.items():
-        print(f"\n{titulo}\n{'':34}{'chegaram ao fim':>18}{'turnos em média':>18}")
-        for nome, m in r[grupo].items():
+        print(f"\n{titulo}\n{'':52}{'chegaram ao fim':>18}{'turnos em média':>18}")
+        linhas = list(r[grupo].items())
+        if grupo == "habitos":
+            linhas = sorted(linhas, key=lambda x: -x[1]["chegaram_ao_fim"])[:5]
+        for nome, m in linhas:
             conta = f"{m['chegaram_ao_fim']}/{m['vidas']} ({m['chegaram_ao_fim'] / m['vidas']:.1%})"
             aviso = "  <- fora do critério" if nome in r["falhas"] else ""
-            print(f"{nome:34}{conta:>18}{m['turnos_em_media']:>18}{aviso}")
+            print(f"{nome:52}{conta:>18}{m['turnos_em_media']:>18}{aviso}")
     print("\nPRONTO: critério cumprido" if r["pronto"]
           else f"\nNÃO PRONTO: {', '.join(r['falhas'])}")
 

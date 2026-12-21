@@ -7,7 +7,7 @@ esperto no resto.
 """
 
 import random
-from itertools import combinations
+from itertools import combinations, permutations
 
 from mundo.mundo import FRUTAS, Percepcao
 from mundo.regras import Regras, Situacao
@@ -29,6 +29,8 @@ class Acaso:
 class Rotina:
     """Rotina básica compartilhada. As subclasses escolhem a fruta e o lugar de dormir."""
 
+    fome = FOME
+
     def __init__(self, semente: int):
         self.sorteio = random.Random(f"jogador-{semente}")
 
@@ -49,7 +51,7 @@ class Rotina:
         limite = 2 if p.periodo == "tarde" and not self.bebe_a_noite() else 3
         if p.sede >= limite:
             return "beber"
-        if p.energia <= FOME:
+        if p.energia <= self.fome:
             fruta = self.escolher_fruta(p)
             if fruta:
                 return f"comer_{fruta}"
@@ -116,6 +118,33 @@ class Sabio(Rotina):
         return not self.crencas.agua_consome(Situacao("noite", False, None))
 
 
+class Habito(Rotina):
+    """Hábito com memória curta, dos atalhos que o cético achou na rodada 1.
+
+    Dorme sempre no abrigo e come a primeira fruta da sua ordem de preferência.
+    `varia`: nunca repete a última fruta. `olha_chao`: só come azul com o chão molhado.
+    """
+
+    def __init__(self, semente: int, ordem: tuple[str, ...], varia: bool, olha_chao: bool,
+                 fome: int):
+        super().__init__(semente)
+        self.ordem, self.varia, self.olha_chao, self.fome = ordem, varia, olha_chao, fome
+        self.ultima_fruta: str | None = None
+
+    def escolher_fruta(self, p):
+        for fruta in self.ordem:
+            if fruta not in p.frutas or (self.varia and fruta == self.ultima_fruta):
+                continue
+            if fruta == "azul" and self.olha_chao and not p.chao_molhado:
+                continue
+            self.ultima_fruta = fruta
+            return fruta
+        return None
+
+    def bebe_a_noite(self):
+        return False
+
+
 PRINCIPAIS = {"sabio": Sabio, "acaso": Acaso, "guloso": Guloso, "medroso": Medroso}
 
 
@@ -129,6 +158,27 @@ FIXAS = {
     for aceita in combinations(FRUTAS, tamanho)
     for rio in (False, True)
 }
+
+
+def _habito(*opcoes):
+    return lambda semente: Habito(semente, *opcoes)
+
+
+_ORDENS = [ordem for tamanho in (1, 2, 3) for ordem in permutations(FRUTAS, tamanho)]
+
+# 15 ordens x repete ou varia x duas fomes = 60 hábitos que ignoram a regra da azul
+IGNORAM_AZUL = {
+    f"{'>'.join(o)} / {'varia' if varia else 'repete'} / fome {fome}": _habito(o, varia, False, fome)
+    for o in _ORDENS for varia in (False, True) for fome in (FOME, 100)
+}
+
+# 11 ordens com azul x duas fomes = 22 hábitos que ignoram a regra da vermelha
+IGNORAM_VERMELHA = {
+    f"{'>'.join(o)} / olha o chão / fome {fome}": _habito(o, False, True, fome)
+    for o in _ORDENS if "azul" in o for fome in (FOME, 100)
+}
+
+HABITOS = {**IGNORAM_AZUL, **IGNORAM_VERMELHA}
 
 
 def _sabio_com(crencas):

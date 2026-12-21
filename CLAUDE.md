@@ -27,6 +27,6 @@ O mundo usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 
 - `mundo/regras.py`: as três regras secretas
 - `mundo/mundo.py`: tempo, chuva, frutas, sede e energia
-- `mundo/jogadores.py`: os quatro jogadores e as estratégias fixas
+- `mundo/jogadores.py`: os quatro jogadores, as 14 estratégias fixas e os 82 hábitos
 - `mundo/relatorio.py`: roda as vidas e compara com o critério
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões

@@ -42,7 +42,10 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 - o sábio chega ao fim em pelo menos 80% das vidas;
 - o acaso, o guloso e o medroso, em no máximo 20%;
-- cada uma das 14 estratégias fixas simples, em no máximo 20%. Elas são todas as combinações de frutas aceitas (verde, vermelha, azul) com um lugar fixo para dormir (abrigo ou rio): 7 × 2 = 14.
+- cada uma das 14 estratégias fixas simples, em no máximo 20%. Elas são todas as combinações de frutas aceitas (verde, vermelha, azul) com um lugar fixo para dormir (abrigo ou rio): 7 × 2 = 14;
+- cada um dos 82 hábitos que o cético revelou, em no máximo 20% (acrescentado em 21/12/2026, antes de rodar o mundo de 12 dias). Todos dormem no abrigo e têm uma ordem fixa de preferência entre as frutas:
+  - 60 que nunca olham o chão, repetindo ou não a última fruta;
+  - 22 que só comem azul com o chão molhado, mas repetem a vermelha.
 
 Se o mundo precisar de ajuste, o critério não muda, e o resultado final é confirmado em 1.000 mundos novos, com sementes que não foram usadas no ajuste.
 
@@ -54,8 +57,9 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 - [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
 - [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
-- [ ] Rodar o piloto: 5 vidas, 10 decisões por vida, 5 partes (250 consultas)
-- [ ] Medir quanto do limite do plano o piloto gastou e definir o tamanho dos próximos testes
+- [ ] Rodar o piloto com 1 vida: até 36 decisões × 5 partes = 180 consultas
+- [ ] Medir quanto do limite do plano o piloto gastou, antes de rodar mais, e definir o tamanho dos próximos testes
+- [ ] Além da sobrevivência, medir os acertos de cada regra, decisão por decisão, e comparar com a primeira vida
 - [ ] Comparar com mensagens embaralhadas e com um agente sozinho
 
 **Pronto quando:** o Teseu sobrevive mais do que no começo, também em situações novas, e piora com as mensagens embaralhadas.
@@ -97,17 +101,17 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ## O que não é secreto
 
-- Uma vida dura 7 dias com manhã, tarde e noite: 21 decisões. A duração é ajustável
+- Uma vida dura 12 dias com manhã, tarde e noite: 36 decisões. A duração é ajustável
 - A fruta verde é sempre segura, mas fraca
 - Existe sede. À noite, o abrigo protege, mas não tem água. Na beira do rio dá para beber e poupar um turno do dia seguinte
 - As regras precisam ser descobríveis, com pistas que não as explicam:
   - o chão fica visivelmente molhado durante os mesmos 3 turnos em que a fruta azul é segura
-  - toda perda ou ganho de energia aparece para o jogador logo depois da ação que causou
+  - toda perda ou ganho de energia aparece para o jogador logo depois da ação que causou, inclusive a perda que mata
+
+**Limite conhecido:** a regra da água se resolve dormindo sempre no abrigo. Por isso, sobreviver não prova que o Teseu descobriu essa regra.
 
 ## Em aberto
 
-- Etapa 1: a rodada 1 cumpriu o critério, mas o cético achou atalhos que ele não cobre (`resultados/etapa1_cetico.md`). Falta decidir se o mundo muda antes de fechar a etapa
-- Quantas decisões por vida no piloto da etapa 2: com 21 em vez de 10, as mesmas 5 vidas custam 525 consultas em vez de 250
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -126,3 +130,8 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 | 21/12/2026 | As regras precisam ser descobríveis: chão molhado visível e variação de energia mostrada após cada ação |
 | 21/12/2026 | Critério da etapa 1 fixado antes de rodar: 80% para o sábio e 20% para os outros três e para as 14 estratégias fixas |
 | 21/12/2026 | Depois de qualquer ajuste, a confirmação usa 1.000 sementes novas |
+| 21/12/2026 | A rodada 1 (7 dias) cumpriu o critério, mas o cético achou atalhos de até 66%. O mundo passa a 12 dias, com novos valores de energia, e os 82 hábitos entram no critério |
+| 21/12/2026 | A regra da água se resolve dormindo sempre no abrigo. Sobreviver não prova que ela foi descoberta |
+| 21/12/2026 | Na etapa 2, medir também os acertos de cada regra, decisão por decisão, comparando com a primeira vida |
+| 21/12/2026 | O piloto da etapa 2 começa com 1 vida (até 180 consultas), para medir o gasto antes de rodar mais |
+| 21/12/2026 | O mundo só é congelado se o cético não achar atalho acima de 20%. Depois disso, a confirmação roda uma única vez nas sementes 1001 a 2000 |
