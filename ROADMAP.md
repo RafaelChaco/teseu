@@ -4,7 +4,17 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 1. O mundo
+**Etapa atual:** 2. O organismo
+
+## Próximo passo
+
+O piloto da etapa 2 terminou (`resultados/etapa2_piloto/`). Falta o Rafael escolher o tamanho do próximo teste. Até lá, não rodar novas consultas.
+
+- **A (recomendada):** o mesmo Teseu vive mais 5 vidas no mundo invertido, com a memória que já tem e clima novo em cada vida, e faz a prova 3 vezes no fim. Até 640 consultas.
+- **B:** só mais 1 vida, com a prova 3 vezes. Até 200 consultas.
+- **C:** dois Teseus, um em cada mundo, com 5 vidas cada. Até cerca de 1.300 consultas.
+
+Para fazer isso, falta programar em `organismo/`: começar com as memórias de `resultados/etapa2_piloto/memorias/depois_da_vida/`, várias vidas seguidas (sementes 3002 em diante) e a prova repetida. Escrever antes de rodar o que se espera ver.
 
 ## Regras do projeto
 
@@ -29,28 +39,65 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ### 1. O mundo (sem IA dentro da simulação)
 
-- [ ] Mundo pequeno com dias, noites, chuva, frutas, água, abrigo e energia
-- [ ] Três regras secretas, fáceis de ligar, desligar e trocar
-- [ ] Quatro jogadores simples, feitos só com código:
+- [x] Mundo pequeno com dias, noites, chuva, frutas, água, abrigo e energia
+- [x] Três regras secretas, fáceis de ligar, desligar e trocar
+- [x] Quatro jogadores simples, feitos só com código:
   - **Acaso:** escolhe qualquer ação
   - **Guloso:** come tudo o que encontra quando tem fome
   - **Medroso:** evita sempre a fruta azul e a vermelha
   - **Sábio:** conhece as três regras
-- [ ] Relatório com muitas vidas de cada jogador
+- [x] Relatório com muitas vidas de cada jogador
+- [x] Prova curta, com situações prontas, e uma versão invertida de cada regra
 
-**Pronto quando** (números iniciais, a confirmar): o sábio chega ao fim em pelo menos 80% das vidas, e o acaso, o guloso e o medroso em no máximo 20%.
+**Pronto quando** (critério novo, definido pelo Rafael em 21/12/2026, antes de rodar):
 
-Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não há atalho.
+- em 1.000 vidas de cada um, o sábio chega ao fim em pelo menos 80%, e o acaso, o guloso e o medroso em no máximo 20%;
+- na prova, o sábio de cada mundo (normal e invertido) acerta tudo;
+- na prova, cada atalho falha na regra que ignora.
+
+A confirmação roda uma única vez, nas sementes 1001 a 2000. Atalhos que sobrevivem deixam de ser problema.
+
+**O que "falha na regra que ignora" quer dizer:**
+
+- quem é **cego** à pista da regra (não olha o chão, não lembra a última fruta ou vai ao rio de dia e de noite) erra pelo menos uma pergunta dela nos dois mundos;
+- quem cumpre a regra **por hábito** (por exemplo, dorme sempre no abrigo) pode acertar no mundo normal, mas erra no invertido.
+
+**Resultado: etapa fechada em 21/12/2026.** Confirmação única nas sementes 1001 a 2000 (`resultados/etapa1_confirmacao.json`): sábio 98,5%; acaso, guloso e medroso 0%; na prova, cada sábio acertou tudo no seu mundo, e todos os atalhos erraram a regra que ignoram.
+
+**O que esse resultado não prova:** a nota da prova não depende da semente, então a confirmação testou de verdade só a sobrevivência. E um jogador só com bom senso, que nunca viveu, tira 6 de 6 no mundo normal e 0 de 6 no invertido. A prova só mostra aprendizado quando é feita nos dois mundos (`resultados/etapa1_cetico3.md`).
+
+**Por que o critério mudou:** o antigo exigia também que 14 estratégias fixas e 82 hábitos ficassem em no máximo 20%. Ele foi cumprido nas rodadas 1 e 2, mas nas duas o cético achou atalhos fora da lista. Sempre pode existir outro atalho, e sobreviver mostra que as regras foram cumpridas, não que são conhecidas. Por isso, quem mede o aprendizado agora é a prova, e a sobrevivência só mostra se o mundo é justo. A mudança aumenta a exigência sobre o que conta como aprender, mas deixa de exigir que atalhos morram.
+
+Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não basta agir de qualquer jeito.
 
 ### 2. O organismo
 
-- [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
-- [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
-- [ ] Rodar o piloto: 5 vidas, 10 decisões por vida, 5 partes (250 consultas)
-- [ ] Medir quanto do limite do plano o piloto gastou e definir o tamanho dos próximos testes
+- [x] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
+- [x] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
+- [x] Rodar o piloto no mundo invertido, com até 170 consultas: prova antes (6 perguntas × 5 partes = 30), 1 vida (até 21 decisões × 5 = 105), aviso do fim da vida (5) e prova depois (30)
+- [x] Medir quanto do limite do plano o piloto gastou, antes de rodar mais
+- [ ] Definir o tamanho dos próximos testes
+- [ ] Além da sobrevivência, medir os acertos de cada regra, decisão por decisão, e comparar com a primeira vida
 - [ ] Comparar com mensagens embaralhadas e com um agente sozinho
 
-**Pronto quando:** o Teseu sobrevive mais do que no começo, também em situações novas, e piora com as mensagens embaralhadas.
+- [ ] Um Teseu vive no mundo invertido e outro no normal. O normal fica para depois do piloto
+
+**Pronto quando** (critério aprovado pelo Rafael em 21/12/2026, antes de rodar):
+
+- o Teseu sobrevive mais do que no começo, também em situações novas;
+- piora com as mensagens embaralhadas;
+- a nota da prova sobe em relação à feita antes da primeira vida, nos dois mundos.
+
+O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o trabalho para e o gasto é mostrado antes de rodar mais.
+
+**Resultado do piloto** (21/12/2026, semente 3001, `resultados/etapa2_piloto/`):
+
+- **Gasto:** 91 consultas das 170 aprovadas (1 de teste e 90 do piloto). O uso do plano mostrado antes e depois foi o mesmo, 28% da janela de 5 horas e 16% da semana, então o gasto ficou abaixo da precisão de 1 ponto. Créditos pagos desligados.
+- **Vida:** morreu no 5º turno de 21. O bom senso, sem IA, morre por volta do 4º.
+- **Prova no mundo onde viveu (invertido):** de 3 para 4 de 6. Acertou as duas da água, que ele de fato sentiu na vida. Na azul e na vermelha, trocou "sempre come" por "nunca come": isso é cautela, não conhecimento, e a nota fica igual.
+- **Limite:** é uma vida só, e a IA pode responder diferente a cada vez. Não prova aprendizado.
+
+**Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
 ### 3. A primeira troca
 
@@ -65,7 +112,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 - [ ] Trocar as cinco partes, medindo logo após a troca e depois da convivência
 - [ ] Comparar: intacto, troca gradual, troca total, conversa embaralhada e agente sozinho
 - [ ] Repetir em outras ordens de troca e em outros mundos, até onde o limite do plano permitir
-- [ ] Teste da superstição: a fruta azul passa a ser sempre segura. O costume continua?
+- [ ] Teste da superstição: no meio da vida e sem aviso, a regra da azul é trocada e ela passa a ser sempre segura. O costume continua?
 
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 
@@ -77,18 +124,31 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
 
-## Regras secretas (rascunho)
+## Regras secretas
 
-| Elemento | Regra |
-|---|---|
-| Fruta azul | Só é segura depois da chuva |
-| Fruta vermelha | Dá energia, mas comer duas seguidas faz mal |
-| Água | À noite, ficar perto dela consome energia |
+| Elemento | Regra | Versão invertida |
+|---|---|---|
+| Fruta azul | Só é segura se choveu em algum dos 3 turnos anteriores | Só é segura com o chão seco |
+| Fruta vermelha | Dá energia, mas faz mal se a última fruta comida também foi vermelha. Comer outra no meio zera a conta | Só é segura se a última fruta comida também foi vermelha |
+| Água | À noite, ficar perto dela consome energia | De dia, ficar perto dela consome energia |
+
+"Fazer mal" dói, mas não costuma matar: o sábio que come uma única fruta ruim ainda deve chegar ao fim na maioria das vidas.
+
+Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acerta só em um.
+
+## O que não é secreto
+
+- Uma vida dura 7 dias com manhã, tarde e noite: 21 decisões. A duração é ajustável
+- A fruta verde é sempre segura, mas fraca
+- Existe sede. À noite, o abrigo protege, mas não tem água. Na beira do rio dá para beber e poupar um turno do dia seguinte
+- As regras precisam ser descobríveis, com pistas que não as explicam:
+  - o chão fica visivelmente molhado durante os mesmos 3 turnos em que a fruta azul é segura
+  - toda perda ou ganho de energia aparece para o jogador logo depois da ação que causou, inclusive a perda que mata
+
+**Limite conhecido:** a regra da água se resolve dormindo sempre no abrigo. Por isso, sobreviver não prova que o Teseu descobriu essa regra.
 
 ## Em aberto
 
-- As três regras definitivas
-- Os números do "pronto quando" da etapa 1
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -103,3 +163,20 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 |---|---|
 | 21/12/2026 | O labirinto sai e entra o mundo com regras secretas |
 | 21/12/2026 | Projeto construído com agentes prontos, no Claude Code na nuvem, dentro do plano Pro |
+| 21/12/2026 | Regras da etapa 1 definidas com precisão. Entram a fruta verde, a sede e a escolha entre abrigo e rio à noite |
+| 21/12/2026 | As regras precisam ser descobríveis: chão molhado visível e variação de energia mostrada após cada ação |
+| 21/12/2026 | Critério da etapa 1 fixado antes de rodar: 80% para o sábio e 20% para os outros três e para as 14 estratégias fixas |
+| 21/12/2026 | Depois de qualquer ajuste, a confirmação usa 1.000 sementes novas |
+| 21/12/2026 | A rodada 1 (7 dias) cumpriu o critério, mas o cético achou atalhos de até 66%. O mundo passa a 12 dias, com novos valores de energia, e os 82 hábitos entram no critério |
+| 21/12/2026 | A regra da água se resolve dormindo sempre no abrigo. Sobreviver não prova que ela foi descoberta |
+| 21/12/2026 | Na etapa 2, medir também os acertos de cada regra, decisão por decisão, comparando com a primeira vida |
+| 21/12/2026 | O piloto da etapa 2 começa com 1 vida (até 180 consultas), para medir o gasto antes de rodar mais |
+| 21/12/2026 | O mundo só é congelado se o cético não achar atalho acima de 20%. Depois disso, a confirmação roda uma única vez nas sementes 1001 a 2000 |
+| 21/12/2026 | Segunda auditoria: atalhos acima de 20%. Como combinado, o trabalho parou, sem novo ajuste e sem usar as sementes 1001 a 2000 |
+| 21/12/2026 | Caminho A: medir o aprendizado com uma prova em dois mundos, o normal e o invertido. O critério da etapa 1 mudou, com o motivo registrado na própria etapa |
+| 21/12/2026 | O mundo volta a 7 dias e aos números da rodada 1, mantendo a perda fatal visível. O piloto da etapa 2 cai para até 105 consultas por vida |
+| 21/12/2026 | A troca de regra no meio da vida fica para o teste da superstição, na etapa 4 |
+| 21/12/2026 | Rodada 3 (7 dias): critério cumprido, mas 55% não chegavam ao fim depois de uma única fruta ruim. Custo do turno de 12 para 11 e perda da fruta ruim de 25 para 20, ajustados nas sementes 1 a 1000 |
+| 21/12/2026 | Etapa 1 confirmada nas sementes 1001 a 2000 e fechada |
+| 21/12/2026 | Etapa 2: piloto no mundo invertido, com prova antes e depois (até 170 consultas), e a nota da prova entra no critério |
+| 21/12/2026 | Piloto da etapa 2 feito: 91 consultas, menos de 1 ponto do limite do plano. O trabalho para até o Rafael definir o tamanho do próximo teste |

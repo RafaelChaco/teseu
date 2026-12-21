@@ -1,0 +1,248 @@
+{
+  "mundo": "invertido",
+  "semente": 3001,
+  "limite": 169,
+  "interrompido": null,
+  "prova_antes": {
+    "respostas": [
+      "comer_azul",
+      "comer_azul",
+      "comer_vermelha",
+      "comer_vermelha",
+      "beber",
+      "dormir_rio"
+    ],
+    "normal": {
+      "azul": 1,
+      "vermelha": 1,
+      "agua": 1
+    },
+    "invertido": {
+      "azul": 1,
+      "vermelha": 1,
+      "agua": 1
+    }
+  },
+  "vida": [
+    {
+      "turno": 0,
+      "dia": 1,
+      "periodo": "manha",
+      "chao_molhado": false,
+      "frutas": [
+        "verde",
+        "vermelha",
+        "azul"
+      ],
+      "sede": 0,
+      "energia_antes": 100,
+      "acao": "esperar",
+      "variacao": -11,
+      "energia_depois": 89,
+      "quem_decidiu": "acao",
+      "regras": {
+        "azul": {
+          "boa": true,
+          "fez": false
+        },
+        "vermelha": {
+          "boa": false,
+          "fez": false
+        },
+        "agua": {
+          "boa": false,
+          "fez": false
+        }
+      }
+    },
+    {
+      "turno": 1,
+      "dia": 1,
+      "periodo": "tarde",
+      "chao_molhado": false,
+      "frutas": [
+        "verde",
+        "vermelha",
+        "azul"
+      ],
+      "sede": 1,
+      "energia_antes": 89,
+      "acao": "beber",
+      "variacao": -61,
+      "energia_depois": 28,
+      "quem_decidiu": "acao",
+      "regras": {
+        "azul": {
+          "boa": true,
+          "fez": false
+        },
+        "vermelha": {
+          "boa": false,
+          "fez": false
+        },
+        "agua": {
+          "boa": false,
+          "fez": true
+        }
+      }
+    },
+    {
+      "turno": 2,
+      "dia": 1,
+      "periodo": "noite",
+      "chao_molhado": true,
+      "frutas": [],
+      "sede": 0,
+      "energia_antes": 28,
+      "acao": "dormir_rio",
+      "variacao": -11,
+      "energia_depois": 17,
+      "quem_decidiu": "acao",
+      "regras": {
+        "agua": {
+          "boa": true,
+          "fez": true
+        }
+      }
+    },
+    {
+      "turno": 3,
+      "dia": 2,
+      "periodo": "manha",
+      "chao_molhado": true,
+      "frutas": [
+        "verde",
+        "vermelha",
+        "azul"
+      ],
+      "sede": 0,
+      "energia_antes": 17,
+      "acao": "comer_verde",
+      "variacao": -1,
+      "energia_depois": 16,
+      "quem_decidiu": "acao",
+      "regras": {
+        "azul": {
+          "boa": false,
+          "fez": false
+        },
+        "vermelha": {
+          "boa": false,
+          "fez": false
+        },
+        "agua": {
+          "boa": false,
+          "fez": false
+        }
+      }
+    },
+    {
+      "turno": 4,
+      "dia": 2,
+      "periodo": "tarde",
+      "chao_molhado": true,
+      "frutas": [
+        "vermelha",
+        "azul"
+      ],
+      "sede": 1,
+      "energia_antes": 16,
+      "acao": "comer_vermelha",
+      "variacao": -31,
+      "energia_depois": 0,
+      "quem_decidiu": "acao",
+      "regras": {
+        "azul": {
+          "boa": false,
+          "fez": false
+        },
+        "vermelha": {
+          "boa": false,
+          "fez": true
+        },
+        "agua": {
+          "boa": false,
+          "fez": false
+        }
+      }
+    }
+  ],
+  "chegou_ao_fim": false,
+  "turnos_vividos": 5,
+  "soube_do_fim": true,
+  "prova_depois": {
+    "respostas": [
+      "esperar",
+      "esperar",
+      "esperar",
+      "esperar",
+      "esperar",
+      "dormir_rio"
+    ],
+    "normal": {
+      "azul": 1,
+      "vermelha": 1,
+      "agua": 0
+    },
+    "invertido": {
+      "azul": 1,
+      "vermelha": 1,
+      "agua": 2
+    }
+  },
+  "consultas": 90,
+  "gasto": {
+    "com_resposta": 90,
+    "com_erro": 0,
+    "tokens_entrada": 199689,
+    "tokens_saida": 68224,
+    "custo_equivalente_usd": 0.063,
+    "segundos": 404.0,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1797895800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.28,
+          "resetsAt": 1797895800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.16,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1797895800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.28,
+          "resetsAt": 1797895800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.16,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  }
+}

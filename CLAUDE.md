@@ -1,0 +1,43 @@
+# O Cérebro de Teseu
+
+Leia o `ROADMAP.md` antes de começar. Ele diz a etapa atual, o critério de pronto e as decisões já tomadas.
+
+## Regras
+
+- Trabalhe só na etapa atual. Só avance quando o "pronto quando" dela for cumprido.
+- Nunca mude um critério para o resultado caber nele. Mostre o que aconteceu e proponha ajustes no mundo.
+- Escreva o critério de sucesso antes de rodar o teste.
+- Guarde todo resultado em `resultados/`, inclusive os ruins. Nunca sobrescreva um resultado antigo.
+- Todo sorteio usa uma semente registrada.
+- Sementes usadas para ajustar o mundo não servem para confirmar o resultado final.
+- Sem chave de API e sem gasto além do plano Pro.
+- As partes do Teseu (etapa 2) nunca veem os arquivos do projeto, só o que percebem.
+- Código e explicações em português simples: o Rafael está aprendendo a criar agentes.
+
+## Como trabalhamos
+
+- Decida sozinho o que for técnico e fácil de desfazer, e conte depois.
+- Pergunte só quando mudar a pergunta do projeto, um critério de sucesso ou o gasto do plano.
+- Ao perguntar, use português simples, até 3 opções e a sua recomendação.
+- Termine cada etapa com um resumo de até 10 linhas.
+- Faça o PR e o merge a cada etapa, ou a cada bloco de trabalho fechado, com os testes passando.
+- Avise quando for hora de abrir uma conversa nova: depois de um merge, ao mudar de etapa ou de experimento. Antes, deixe em "Próximo passo", no `ROADMAP.md`, tudo o que a nova conversa precisa saber.
+
+## Comandos
+
+```bash
+python3 -m pytest                                          # testes
+python3 -m mundo.relatorio --sementes 1-1000 --nome teste  # relatório
+```
+
+O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
+
+## Onde está cada coisa
+
+- `mundo/regras.py`: as três regras secretas
+- `mundo/mundo.py`: tempo, chuva, frutas, sede e energia
+- `mundo/jogadores.py`: os quatro jogadores e os atalhos
+- `mundo/prova.py`: a prova que mede se alguém conhece as regras
+- `mundo/relatorio.py`: roda as vidas e a prova e compara com o critério
+- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`) e o piloto (`piloto.py`)
+- `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
