@@ -37,7 +37,6 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
   - **Medroso:** evita sempre a fruta azul e a vermelha
   - **Sábio:** conhece as três regras
 - [x] Relatório com muitas vidas de cada jogador
-
 - [ ] Prova curta, com situações prontas, e uma versão invertida de cada regra
 
 **Pronto quando** (critério novo, definido pelo Rafael em 21/12/2026, antes de rodar):

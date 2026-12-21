@@ -8,7 +8,9 @@ Para trocar uma regra, escolha outro nome nas tabelas AZUL, VERMELHA e AGUA:
 
     Regras()                          # as três regras do ROADMAP
     Regras(azul="sempre_segura")      # desliga a regra da azul (teste da superstição)
-    Regras(azul="so_no_seco")         # troca a regra por outra
+    Regras(azul="so_no_seco")         # troca a regra pela versão invertida
+
+As versões invertidas são "so_no_seco", "so_depois_de_vermelha" e "custa_de_dia".
 """
 
 from dataclasses import dataclass
@@ -30,6 +32,7 @@ AZUL = {
 VERMELHA = {
     "duas_seguidas": lambda s: s.ultima_fruta == "vermelha",
     "sempre_segura": lambda s: False,
+    "so_depois_de_vermelha": lambda s: s.ultima_fruta != "vermelha",
     "so_de_manha": lambda s: s.periodo != "manha",
 }
 

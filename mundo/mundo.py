@@ -19,17 +19,17 @@ MEMORIA_DO_CHAO = 3  # por quantos turnos o chão fica molhado depois da chuva
 class Config:
     """Todos os números do mundo ficam aqui, para serem fáceis de ajustar."""
 
-    dias: int = 12
+    dias: int = 7
     energia_maxima: int = 100        # também é a energia inicial
-    custo_do_turno: int = 14         # viver custa isto em todo turno
-    ganho_verde: int = 15
-    ganho_vermelha: int = 50
+    custo_do_turno: int = 12         # viver custa isto em todo turno
+    ganho_verde: int = 10
+    ganho_vermelha: int = 35
     ganho_azul: int = 50
-    perda_fruta_ruim: int = 60       # no lugar do ganho, quando a fruta faz mal
+    perda_fruta_ruim: int = 25       # no lugar do ganho, quando a fruta faz mal
     perda_agua: int = 50             # quando a água consome energia
     sede_maxima: int = 3             # turnos sem beber que não custam nada
     perda_sede: int = 20             # por turno acima da sede máxima
-    chance_chuva: float = 0.23       # por turno
+    chance_chuva: float = 0.2        # por turno
     chance_verde: float = 0.9        # de haver a fruta em cada turno de dia
     chance_vermelha: float = 0.8
     chance_azul: float = 0.8
