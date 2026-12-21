@@ -62,10 +62,11 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ### 2. O organismo
 
-- [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
-- [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
-- [ ] Rodar o piloto no mundo invertido, com até 170 consultas: prova antes (6 perguntas × 5 partes = 30), 1 vida (até 21 decisões × 5 = 105), aviso do fim da vida (5) e prova depois (30)
-- [ ] Medir quanto do limite do plano o piloto gastou, antes de rodar mais, e definir o tamanho dos próximos testes
+- [x] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
+- [x] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
+- [x] Rodar o piloto no mundo invertido, com até 170 consultas: prova antes (6 perguntas × 5 partes = 30), 1 vida (até 21 decisões × 5 = 105), aviso do fim da vida (5) e prova depois (30)
+- [x] Medir quanto do limite do plano o piloto gastou, antes de rodar mais
+- [ ] Definir o tamanho dos próximos testes
 - [ ] Além da sobrevivência, medir os acertos de cada regra, decisão por decisão, e comparar com a primeira vida
 - [ ] Comparar com mensagens embaralhadas e com um agente sozinho
 
@@ -78,6 +79,13 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 - a nota da prova sobe em relação à feita antes da primeira vida, nos dois mundos.
 
 O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o trabalho para e o gasto é mostrado antes de rodar mais.
+
+**Resultado do piloto** (21/12/2026, semente 3001, `resultados/etapa2_piloto/`):
+
+- **Gasto:** 91 consultas das 170 aprovadas (1 de teste e 90 do piloto). O uso do plano mostrado antes e depois foi o mesmo, 28% da janela de 5 horas e 16% da semana, então o gasto ficou abaixo da precisão de 1 ponto. Créditos pagos desligados.
+- **Vida:** morreu no 5º turno de 21. O bom senso, sem IA, morre por volta do 4º.
+- **Prova no mundo onde viveu (invertido):** de 3 para 4 de 6. Acertou as duas da água, que ele de fato sentiu na vida. Na azul e na vermelha, trocou "sempre come" por "nunca come": isso é cautela, não conhecimento, e a nota fica igual.
+- **Limite:** é uma vida só, e a IA pode responder diferente a cada vez. Não prova aprendizado.
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
@@ -161,3 +169,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | Rodada 3 (7 dias): critério cumprido, mas 55% não chegavam ao fim depois de uma única fruta ruim. Custo do turno de 12 para 11 e perda da fruta ruim de 25 para 20, ajustados nas sementes 1 a 1000 |
 | 21/12/2026 | Etapa 1 confirmada nas sementes 1001 a 2000 e fechada |
 | 21/12/2026 | Etapa 2: piloto no mundo invertido, com prova antes e depois (até 170 consultas), e a nota da prova entra no critério |
+| 21/12/2026 | Piloto da etapa 2 feito: 91 consultas, menos de 1 ponto do limite do plano. O trabalho para até o Rafael definir o tamanho do próximo teste |
