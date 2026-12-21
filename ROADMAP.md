@@ -6,6 +6,16 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Etapa atual:** 2. O organismo
 
+## Próximo passo
+
+O piloto da etapa 2 terminou (`resultados/etapa2_piloto/`). Falta o Rafael escolher o tamanho do próximo teste. Até lá, não rodar novas consultas.
+
+- **A (recomendada):** o mesmo Teseu vive mais 5 vidas no mundo invertido, com a memória que já tem e clima novo em cada vida, e faz a prova 3 vezes no fim. Até 640 consultas.
+- **B:** só mais 1 vida, com a prova 3 vezes. Até 200 consultas.
+- **C:** dois Teseus, um em cada mundo, com 5 vidas cada. Até cerca de 1.300 consultas.
+
+Para fazer isso, falta programar em `organismo/`: começar com as memórias de `resultados/etapa2_piloto/memorias/depois_da_vida/`, várias vidas seguidas (sementes 3002 em diante) e a prova repetida. Escrever antes de rodar o que se espera ver.
+
 ## Regras do projeto
 
 1. Só avançamos quando o "pronto quando" da etapa atual for cumprido.

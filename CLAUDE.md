@@ -20,6 +20,8 @@ Leia o `ROADMAP.md` antes de começar. Ele diz a etapa atual, o critério de pro
 - Pergunte só quando mudar a pergunta do projeto, um critério de sucesso ou o gasto do plano.
 - Ao perguntar, use português simples, até 3 opções e a sua recomendação.
 - Termine cada etapa com um resumo de até 10 linhas.
+- Faça o PR e o merge a cada etapa, ou a cada bloco de trabalho fechado, com os testes passando.
+- Avise quando for hora de abrir uma conversa nova: depois de um merge, ao mudar de etapa ou de experimento. Antes, deixe em "Próximo passo", no `ROADMAP.md`, tudo o que a nova conversa precisa saber.
 
 ## Comandos
 
