@@ -4,7 +4,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 2. O organismo (plano aguardando aprovação do Rafael)
+**Etapa atual:** 2. O organismo
 
 ## Regras do projeto
 
@@ -64,12 +64,22 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 - [ ] Confirmar se o programa consegue consultar as partes de dentro da nuvem. Se não conseguir, rodar no computador
 - [ ] Criar as cinco partes, cada uma com sua percepção e seu arquivo de memória
-- [ ] Rodar o piloto com 1 vida: até 21 decisões × 5 partes = 105 consultas
+- [ ] Rodar o piloto no mundo invertido, com até 170 consultas: prova antes (6 perguntas × 5 partes = 30), 1 vida (até 21 decisões × 5 = 105), aviso do fim da vida (5) e prova depois (30)
 - [ ] Medir quanto do limite do plano o piloto gastou, antes de rodar mais, e definir o tamanho dos próximos testes
 - [ ] Além da sobrevivência, medir os acertos de cada regra, decisão por decisão, e comparar com a primeira vida
 - [ ] Comparar com mensagens embaralhadas e com um agente sozinho
 
-**Pronto quando:** o Teseu sobrevive mais do que no começo, também em situações novas, e piora com as mensagens embaralhadas.
+- [ ] Um Teseu vive no mundo invertido e outro no normal. O normal fica para depois do piloto
+
+**Pronto quando** (critério aprovado pelo Rafael em 21/12/2026, antes de rodar):
+
+- o Teseu sobrevive mais do que no começo, também em situações novas;
+- piora com as mensagens embaralhadas;
+- a nota da prova sobe em relação à feita antes da primeira vida, nos dois mundos.
+
+O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o trabalho para e o gasto é mostrado antes de rodar mais.
+
+**Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
 ### 3. A primeira troca
 
@@ -121,7 +131,6 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 
 ## Em aberto
 
-- Etapa 2: o critério e o gasto do piloto, já que o bom senso sozinho vence o mundo normal
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -151,3 +160,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | A troca de regra no meio da vida fica para o teste da superstição, na etapa 4 |
 | 21/12/2026 | Rodada 3 (7 dias): critério cumprido, mas 55% não chegavam ao fim depois de uma única fruta ruim. Custo do turno de 12 para 11 e perda da fruta ruim de 25 para 20, ajustados nas sementes 1 a 1000 |
 | 21/12/2026 | Etapa 1 confirmada nas sementes 1001 a 2000 e fechada |
+| 21/12/2026 | Etapa 2: piloto no mundo invertido, com prova antes e depois (até 170 consultas), e a nota da prova entra no critério |
