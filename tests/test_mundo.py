@@ -159,7 +159,7 @@ def test_vida_tem_21_decisoes_e_duracao_ajustavel():
 
 
 def test_quem_fica_sem_energia_morre():
-    m = mundo(energia=12)
+    m = mundo(energia=C.custo_do_turno)
     m.agir("esperar")
     assert m.acabou and not m.chegou_ao_fim
 
