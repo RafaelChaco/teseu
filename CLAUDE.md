@@ -28,7 +28,7 @@ python3 -m pytest                                          # testes
 python3 -m mundo.relatorio --sementes 1-1000 --nome teste  # relatório
 ```
 
-O mundo usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
+O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 
 ## Onde está cada coisa
 
@@ -37,4 +37,5 @@ O mundo usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `mundo/jogadores.py`: os quatro jogadores e os atalhos
 - `mundo/prova.py`: a prova que mede se alguém conhece as regras
 - `mundo/relatorio.py`: roda as vidas e a prova e compara com o critério
+- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`) e o piloto (`piloto.py`)
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
