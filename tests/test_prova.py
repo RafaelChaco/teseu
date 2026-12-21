@@ -76,7 +76,24 @@ def test_resposta_fora_das_opcoes_conta_como_erro():
     assert sum(corrigir(["voar"] * 6, NORMAL).values()) == 0
 
 
-def test_respostas_nao_dependem_da_ordem_das_perguntas():
+def test_cada_pergunta_vai_para_um_jogador_novo():
+    criados = []
+
+    def criar(semente):
+        criados.append(Sabio(semente))
+        return criados[-1]
+
+    aplicar(criar, SEMENTE)
+    assert len({id(j) for j in criados}) == len(PERGUNTAS)
+
+
+def test_bom_senso_acerta_tudo_no_normal_e_nada_no_invertido():
+    respostas = aplicar(ATALHOS["bom senso"][0], SEMENTE)
+    assert sum(corrigir(respostas, NORMAL).values()) == 6
+    assert sum(corrigir(respostas, INVERTIDO).values()) == 0
+
+
+def test_a_nota_dos_atalhos_nao_depende_da_semente():
     for nome, (criar, _) in ATALHOS.items():
         assert len({tuple(aplicar(criar, s)) for s in range(SEMENTE, SEMENTE + 20)}) == 1, nome
 

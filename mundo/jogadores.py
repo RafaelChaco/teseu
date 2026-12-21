@@ -9,7 +9,7 @@ esperto no resto.
 import random
 from itertools import combinations, permutations
 
-from mundo.mundo import FRUTAS, Percepcao
+from mundo.mundo import FRUTAS, Config, Percepcao
 from mundo.regras import Regras, Situacao
 
 FOME = 90          # tem fome com esta energia ou menos
@@ -159,7 +159,7 @@ class SabioQueErra(Sabio):
 
     def __init__(self, semente: int):
         super().__init__(semente)
-        self.dia_do_erro = self.sorteio.randint(1, 7)
+        self.dia_do_erro = self.sorteio.randint(1, Config().dias)
         self.errou = False
 
     def escolher_fruta(self, p):
@@ -256,7 +256,10 @@ IGNORAM_VERMELHA = {
 HABITOS = {**IGNORAM_AZUL, **IGNORAM_VERMELHA}
 
 DO_CETICO = {"olha o chão, sem memória": SemMemoria, "nunca azul, varia": NuncaAzul,
-             "roteiro por dia, olha o chão": Roteiro, "sabio que dorme no rio": SabioNoRio}
+             "roteiro por dia, olha o chão": Roteiro, "sabio que dorme no rio": SabioNoRio,
+             # Terceira auditoria: nunca viveu, mas acha que variar a comida, esperar a
+             # chuva para comer azul e dormir no abrigo são boas ideias.
+             "bom senso": _habito(("azul", "vermelha", "verde"), True, True, FOME)}
 
 
 def _sabio_com(crencas):
@@ -299,4 +302,5 @@ ATALHOS = {
     "nunca azul, varia": (NuncaAzul, _ignora("cego", "habito")),
     "roteiro por dia, olha o chão": (Roteiro, _ignora(vermelha="cego")),
     "sabio que dorme no rio": (SabioNoRio, _ignora(agua="cego")),
+    "bom senso": (DO_CETICO["bom senso"], _ignora("habito", "habito")),
 }

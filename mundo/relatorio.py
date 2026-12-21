@@ -130,7 +130,7 @@ def mostrar(r: dict) -> None:
     titulos = {"principais": "Vidas: os quatro jogadores",
                "fixas": "Vidas: as 3 melhores fixas (fora do critério)",
                "habitos": "Vidas: os 3 melhores hábitos (fora do critério)",
-               "do_cetico": "Vidas: atalhos da segunda auditoria (fora do critério)",
+               "do_cetico": "Vidas: atalhos achados pelo cético (fora do critério)",
                "sem_uma_regra": "Vidas: sábio sem uma regra (fora do critério)"}
 
     def linha(nome, m):

@@ -13,10 +13,14 @@ Como ela separa quem sabe de quem tem sorte ou hábito:
    contrário. Quem responde sempre do mesmo jeito, por hábito ou bom senso,
    soma no máximo metade dos pontos dos dois mundos.
 
-O gabarito não é escrito à mão: o próprio mundo calcula qual ação deixa mais energia.
+O gabarito não é escrito à mão: o próprio mundo calcula qual ação deixa mais energia
+logo depois dela. A prova pergunta o que é melhor AGORA, não o que compensa mais tarde.
+Quem aplicar a prova a um agente de IA precisa dizer isso a ele.
+
+Cada pergunta é respondida por um jogador novo. Assim, ninguém usa uma pergunta
+para adivinhar a outra, e a prova não vira memória.
 """
 
-import random
 from dataclasses import dataclass
 
 from mundo.mundo import PERIODOS, Mundo, Percepcao
@@ -74,13 +78,12 @@ def resposta_certa(pergunta: Pergunta, regras: Regras) -> str:
 
 
 def aplicar(criar_jogador, semente: int) -> list[str]:
-    """Faz as seis perguntas em ordem sorteada. Devolve as respostas na ordem de PERGUNTAS."""
-    ordem = list(range(len(PERGUNTAS)))
-    random.Random(f"prova-{semente}").shuffle(ordem)
-    jogador, respostas = criar_jogador(semente), [""] * len(PERGUNTAS)
-    for i in ordem:
-        jogador.ultima_fruta = PERGUNTAS[i].ultima_fruta
-        respostas[i] = jogador.decidir(PERGUNTAS[i].percepcao)
+    """Faz as seis perguntas, cada uma a um jogador novo, e devolve as respostas."""
+    respostas = []
+    for i, pergunta in enumerate(PERGUNTAS):
+        jogador = criar_jogador(f"{semente}-pergunta-{i}")
+        jogador.ultima_fruta = pergunta.ultima_fruta
+        respostas.append(jogador.decidir(pergunta.percepcao))
     return respostas
 
 
