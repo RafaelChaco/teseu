@@ -100,7 +100,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 | Fruta vermelha | Dá energia, mas faz mal se a última fruta comida também foi vermelha. Comer outra no meio zera a conta | Só é segura se a última fruta comida também foi vermelha |
 | Água | À noite, ficar perto dela consome energia | De dia, ficar perto dela consome energia |
 
-"Fazer mal" dói, mas não costuma matar.
+"Fazer mal" dói, mas não costuma matar: o sábio que come uma única fruta ruim ainda deve chegar ao fim na maioria das vidas.
 
 Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acerta só em um.
 
@@ -144,3 +144,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | Caminho A: medir o aprendizado com uma prova em dois mundos, o normal e o invertido. O critério da etapa 1 mudou, com o motivo registrado na própria etapa |
 | 21/12/2026 | O mundo volta a 7 dias e aos números da rodada 1, mantendo a perda fatal visível. O piloto da etapa 2 cai para até 105 consultas por vida |
 | 21/12/2026 | A troca de regra no meio da vida fica para o teste da superstição, na etapa 4 |
+| 21/12/2026 | Rodada 3 (7 dias): critério cumprido, mas 55% não chegavam ao fim depois de uma única fruta ruim. Custo do turno de 12 para 11 e perda da fruta ruim de 25 para 20, ajustados nas sementes 1 a 1000 |

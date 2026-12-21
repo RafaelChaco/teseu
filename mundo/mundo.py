@@ -21,11 +21,11 @@ class Config:
 
     dias: int = 7
     energia_maxima: int = 100        # também é a energia inicial
-    custo_do_turno: int = 12         # viver custa isto em todo turno
+    custo_do_turno: int = 11         # viver custa isto em todo turno
     ganho_verde: int = 10
     ganho_vermelha: int = 35
     ganho_azul: int = 50
-    perda_fruta_ruim: int = 25       # no lugar do ganho, quando a fruta faz mal
+    perda_fruta_ruim: int = 20       # no lugar do ganho, quando a fruta faz mal
     perda_agua: int = 50             # quando a água consome energia
     sede_maxima: int = 3             # turnos sem beber que não custam nada
     perda_sede: int = 20             # por turno acima da sede máxima
