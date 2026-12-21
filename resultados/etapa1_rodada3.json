@@ -1,0 +1,1884 @@
+{
+  "sementes": [
+    1,
+    1000
+  ],
+  "regras": {
+    "azul": "depois_da_chuva",
+    "vermelha": "duas_seguidas",
+    "agua": "custa_a_noite"
+  },
+  "regras_invertidas": {
+    "azul": "so_no_seco",
+    "vermelha": "so_depois_de_vermelha",
+    "agua": "custa_de_dia"
+  },
+  "config": {
+    "dias": 7,
+    "energia_maxima": 100,
+    "custo_do_turno": 12,
+    "ganho_verde": 10,
+    "ganho_vermelha": 35,
+    "ganho_azul": 50,
+    "perda_fruta_ruim": 25,
+    "perda_agua": 50,
+    "sede_maxima": 3,
+    "perda_sede": 20,
+    "chance_chuva": 0.2,
+    "chance_verde": 0.9,
+    "chance_vermelha": 0.8,
+    "chance_azul": 0.8
+  },
+  "criterio": {
+    "sabio_minimo": 0.8,
+    "outros_maximo": 0.2
+  },
+  "principais": {
+    "sabio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 936,
+      "turnos_em_media": 20.9
+    },
+    "acaso": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 6.4
+    },
+    "guloso": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.7
+    },
+    "medroso": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 6.1
+    }
+  },
+  "fixas": {
+    "verde / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 11.8
+    },
+    "verde / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 6.0
+    },
+    "vermelha / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 8.0
+    },
+    "vermelha / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.1
+    },
+    "azul / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 107,
+      "turnos_em_media": 11.2
+    },
+    "azul / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 4,
+      "turnos_em_media": 5.3
+    },
+    "verde+vermelha / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 5,
+      "turnos_em_media": 13.0
+    },
+    "verde+vermelha / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.8
+    },
+    "verde+azul / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 69,
+      "turnos_em_media": 12.2
+    },
+    "verde+azul / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.3
+    },
+    "vermelha+azul / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 112,
+      "turnos_em_media": 11.6
+    },
+    "vermelha+azul / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.6
+    },
+    "verde+vermelha+azul / abrigo": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 109,
+      "turnos_em_media": 13.2
+    },
+    "verde+vermelha+azul / rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 5.6
+    }
+  },
+  "habitos": {
+    "verde / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 11.8
+    },
+    "verde / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 13.3
+    },
+    "verde / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 10
+    },
+    "verde / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 10
+    },
+    "vermelha / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 8.0
+    },
+    "vermelha / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 6.7
+    },
+    "vermelha / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 11.2
+    },
+    "vermelha / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 10.2
+    },
+    "azul / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 107,
+      "turnos_em_media": 11.2
+    },
+    "azul / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 101,
+      "turnos_em_media": 10.7
+    },
+    "azul / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 9.2
+    },
+    "azul / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 8.6
+    },
+    "verde>vermelha / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 0,
+      "turnos_em_media": 12.8
+    },
+    "verde>vermelha / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 2,
+      "turnos_em_media": 14.7
+    },
+    "verde>vermelha / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 51,
+      "turnos_em_media": 19.6
+    },
+    "verde>vermelha / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 550,
+      "turnos_em_media": 19.8
+    },
+    "verde>azul / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 3,
+      "turnos_em_media": 12.1
+    },
+    "verde>azul / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 7,
+      "turnos_em_media": 13.5
+    },
+    "verde>azul / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 106,
+      "turnos_em_media": 12.1
+    },
+    "verde>azul / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 89,
+      "turnos_em_media": 12.1
+    },
+    "vermelha>verde / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 3,
+      "turnos_em_media": 9.2
+    },
+    "vermelha>verde / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 2,
+      "turnos_em_media": 8.0
+    },
+    "vermelha>verde / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 535,
+      "turnos_em_media": 19.6
+    },
+    "vermelha>verde / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 623,
+      "turnos_em_media": 19.8
+    },
+    "vermelha>azul / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 8,
+      "turnos_em_media": 8.8
+    },
+    "vermelha>azul / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 5,
+      "turnos_em_media": 7.6
+    },
+    "vermelha>azul / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 405,
+      "turnos_em_media": 16.1
+    },
+    "vermelha>azul / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 383,
+      "turnos_em_media": 16.1
+    },
+    "azul>verde / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 115,
+      "turnos_em_media": 11.6
+    },
+    "azul>verde / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 111,
+      "turnos_em_media": 11.2
+    },
+    "azul>verde / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 88,
+      "turnos_em_media": 12.3
+    },
+    "azul>verde / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 96,
+      "turnos_em_media": 11.5
+    },
+    "azul>vermelha / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 162,
+      "turnos_em_media": 12.1
+    },
+    "azul>vermelha / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 146,
+      "turnos_em_media": 11.7
+    },
+    "azul>vermelha / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 349,
+      "turnos_em_media": 15.5
+    },
+    "azul>vermelha / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 387,
+      "turnos_em_media": 15.8
+    },
+    "verde>vermelha>azul / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 1,
+      "turnos_em_media": 12.9
+    },
+    "verde>vermelha>azul / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 4,
+      "turnos_em_media": 14.8
+    },
+    "verde>vermelha>azul / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 254,
+      "turnos_em_media": 18.3
+    },
+    "verde>vermelha>azul / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 609,
+      "turnos_em_media": 18.2
+    },
+    "verde>azul>vermelha / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 5,
+      "turnos_em_media": 12.3
+    },
+    "verde>azul>vermelha / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 9,
+      "turnos_em_media": 13.8
+    },
+    "verde>azul>vermelha / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 172,
+      "turnos_em_media": 13.1
+    },
+    "verde>azul>vermelha / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 145,
+      "turnos_em_media": 13.4
+    },
+    "vermelha>verde>azul / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 6,
+      "turnos_em_media": 9.3
+    },
+    "vermelha>verde>azul / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 4,
+      "turnos_em_media": 8.0
+    },
+    "vermelha>verde>azul / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 598,
+      "turnos_em_media": 18.7
+    },
+    "vermelha>verde>azul / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 660,
+      "turnos_em_media": 18.8
+    },
+    "vermelha>azul>verde / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 10,
+      "turnos_em_media": 9.0
+    },
+    "vermelha>azul>verde / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 6,
+      "turnos_em_media": 7.8
+    },
+    "vermelha>azul>verde / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 384,
+      "turnos_em_media": 16.4
+    },
+    "vermelha>azul>verde / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 368,
+      "turnos_em_media": 16.4
+    },
+    "azul>verde>vermelha / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 122,
+      "turnos_em_media": 11.7
+    },
+    "azul>verde>vermelha / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 117,
+      "turnos_em_media": 11.3
+    },
+    "azul>verde>vermelha / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 117,
+      "turnos_em_media": 13.0
+    },
+    "azul>verde>vermelha / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 128,
+      "turnos_em_media": 12.3
+    },
+    "azul>vermelha>verde / repete / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 153,
+      "turnos_em_media": 12.1
+    },
+    "azul>vermelha>verde / repete / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 142,
+      "turnos_em_media": 11.8
+    },
+    "azul>vermelha>verde / varia / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 290,
+      "turnos_em_media": 15.2
+    },
+    "azul>vermelha>verde / varia / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 312,
+      "turnos_em_media": 15.2
+    },
+    "azul / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 410,
+      "turnos_em_media": 16.7
+    },
+    "azul / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 424,
+      "turnos_em_media": 16.9
+    },
+    "verde>azul / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 4,
+      "turnos_em_media": 12.6
+    },
+    "verde>azul / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 9,
+      "turnos_em_media": 14.3
+    },
+    "vermelha>azul / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 13,
+      "turnos_em_media": 9.0
+    },
+    "vermelha>azul / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 7,
+      "turnos_em_media": 7.7
+    },
+    "azul>verde / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 456,
+      "turnos_em_media": 18.2
+    },
+    "azul>verde / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 498,
+      "turnos_em_media": 18.8
+    },
+    "azul>vermelha / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 423,
+      "turnos_em_media": 15.7
+    },
+    "azul>vermelha / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 378,
+      "turnos_em_media": 14.7
+    },
+    "verde>vermelha>azul / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 2,
+      "turnos_em_media": 13.0
+    },
+    "verde>vermelha>azul / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 6,
+      "turnos_em_media": 14.9
+    },
+    "verde>azul>vermelha / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 10,
+      "turnos_em_media": 13.3
+    },
+    "verde>azul>vermelha / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 18,
+      "turnos_em_media": 15.2
+    },
+    "vermelha>verde>azul / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 7,
+      "turnos_em_media": 9.3
+    },
+    "vermelha>verde>azul / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 4,
+      "turnos_em_media": 8.1
+    },
+    "vermelha>azul>verde / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 26,
+      "turnos_em_media": 9.8
+    },
+    "vermelha>azul>verde / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 17,
+      "turnos_em_media": 8.5
+    },
+    "azul>verde>vermelha / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 518,
+      "turnos_em_media": 18.8
+    },
+    "azul>verde>vermelha / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 567,
+      "turnos_em_media": 19.5
+    },
+    "azul>vermelha>verde / olha o chão / fome 90": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 475,
+      "turnos_em_media": 16.4
+    },
+    "azul>vermelha>verde / olha o chão / fome 100": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 432,
+      "turnos_em_media": 15.5
+    }
+  },
+  "do_cetico": {
+    "olha o chão, sem memória": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 643,
+      "turnos_em_media": 18.7
+    },
+    "nunca azul, varia": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 147,
+      "turnos_em_media": 18.6
+    },
+    "roteiro por dia, olha o chão": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 681,
+      "turnos_em_media": 19.3
+    },
+    "sabio que dorme no rio": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 871,
+      "turnos_em_media": 20.5
+    }
+  },
+  "sem_uma_regra": {
+    "sabio sem a regra da azul": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 165,
+      "turnos_em_media": 12.4
+    },
+    "sabio sem a regra da vermelha": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 475,
+      "turnos_em_media": 16.4
+    },
+    "sabio sem a regra da agua": {
+      "vidas": 1000,
+      "chegaram_ao_fim": 30,
+      "turnos_em_media": 9.3
+    }
+  },
+  "sabio_no_mundo_invertido": {
+    "vidas": 1000,
+    "chegaram_ao_fim": 952,
+    "turnos_em_media": 20.8
+  },
+  "um_erro_de_fruta": {
+    "vidas_com_um_erro": 880,
+    "morreram_na_hora": 66,
+    "chegaram_ao_fim": 393
+  },
+  "prova": {
+    "sabio do mundo normal": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "sabio do mundo invertido": {
+      "normal": {
+        "azul": 0,
+        "vermelha": 0,
+        "agua": 0
+      },
+      "invertido": {
+        "azul": 2,
+        "vermelha": 2,
+        "agua": 2
+      }
+    },
+    "guloso": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "medroso": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "verde / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "vermelha / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "azul / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "verde+vermelha / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde+vermelha / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "verde+azul / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde+azul / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "vermelha+azul / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha+azul / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "verde+vermelha+azul / abrigo": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde+vermelha+azul / rio": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    },
+    "verde / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>vermelha / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>azul / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>verde / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>verde / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / repete / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / repete / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / varia / fome 90": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / varia / fome 100": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "azul / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>vermelha>azul / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "verde>azul>vermelha / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>verde>azul / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "vermelha>azul>verde / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>verde>vermelha / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / olha o chão / fome 90": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "azul>vermelha>verde / olha o chão / fome 100": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "sabio sem a regra da azul": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "sabio sem a regra da vermelha": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "sabio sem a regra da agua": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 2,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 0,
+        "agua": 1
+      }
+    },
+    "olha o chão, sem memória": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "nunca azul, varia": {
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 0
+      }
+    },
+    "roteiro por dia, olha o chão": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      }
+    },
+    "sabio que dorme no rio": {
+      "normal": {
+        "azul": 2,
+        "vermelha": 2,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 0,
+        "vermelha": 0,
+        "agua": 1
+      }
+    }
+  },
+  "prova_do_acaso": {
+    "provas": 1000,
+    "acertos_em_media": 2.94,
+    "acertaram_tudo": 15
+  },
+  "falhas": [],
+  "pronto": true
+}
