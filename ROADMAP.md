@@ -38,7 +38,15 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
   - **Sábio:** conhece as três regras
 - [ ] Relatório com muitas vidas de cada jogador
 
-**Pronto quando** (números iniciais, a confirmar): o sábio chega ao fim em pelo menos 80% das vidas, e o acaso, o guloso e o medroso em no máximo 20%.
+**Pronto quando** (definido em 21/12/2026, antes de rodar), em 1.000 vidas de cada um:
+
+- o sábio chega ao fim em pelo menos 80% das vidas;
+- o acaso, o guloso e o medroso, em no máximo 20%;
+- cada uma das 14 estratégias fixas simples, em no máximo 20%. Elas são todas as combinações de frutas aceitas (verde, vermelha, azul) com um lugar fixo para dormir (abrigo ou rio): 7 × 2 = 14.
+
+Se o mundo precisar de ajuste, o critério não muda, e o resultado final é confirmado em 1.000 mundos novos, com sementes que não foram usadas no ajuste.
+
+Medida extra, fora do critério: o sábio sem uma das regras de cada vez. Se ele sobreviver igual, aquela regra não está servindo para nada.
 
 Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% dos mapas, e a tarefa era fácil demais para exigir aprendizado. O sábio mostra que o mundo é justo, e os outros três mostram que não há atalho.
 
@@ -77,18 +85,28 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
 
-## Regras secretas (rascunho)
+## Regras secretas
 
 | Elemento | Regra |
 |---|---|
-| Fruta azul | Só é segura depois da chuva |
-| Fruta vermelha | Dá energia, mas comer duas seguidas faz mal |
+| Fruta azul | Só é segura se choveu em algum dos 3 turnos anteriores |
+| Fruta vermelha | Dá energia, mas faz mal se a última fruta comida também foi vermelha. Comer outra no meio zera a conta |
 | Água | À noite, ficar perto dela consome energia |
+
+"Fazer mal" tira bastante energia, mas não mata na hora.
+
+## O que não é secreto
+
+- Uma vida dura 7 dias com manhã, tarde e noite: 21 decisões. A duração é ajustável
+- A fruta verde é sempre segura, mas fraca
+- Existe sede. À noite, o abrigo protege, mas não tem água. Na beira do rio dá para beber e poupar um turno do dia seguinte
+- As regras precisam ser descobríveis, com pistas que não as explicam:
+  - o chão fica visivelmente molhado durante os mesmos 3 turnos em que a fruta azul é segura
+  - toda perda ou ganho de energia aparece para o jogador logo depois da ação que causou
 
 ## Em aberto
 
-- As três regras definitivas
-- Os números do "pronto quando" da etapa 1
+- Quantas decisões por vida no piloto da etapa 2: com 21 em vez de 10, as mesmas 5 vidas custam 525 consultas em vez de 250
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -103,3 +121,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 |---|---|
 | 21/12/2026 | O labirinto sai e entra o mundo com regras secretas |
 | 21/12/2026 | Projeto construído com agentes prontos, no Claude Code na nuvem, dentro do plano Pro |
+| 21/12/2026 | Regras da etapa 1 definidas com precisão. Entram a fruta verde, a sede e a escolha entre abrigo e rio à noite |
+| 21/12/2026 | As regras precisam ser descobríveis: chão molhado visível e variação de energia mostrada após cada ação |
+| 21/12/2026 | Critério da etapa 1 fixado antes de rodar: 80% para o sábio e 20% para os outros três e para as 14 estratégias fixas |
+| 21/12/2026 | Depois de qualquer ajuste, a confirmação usa 1.000 sementes novas |
