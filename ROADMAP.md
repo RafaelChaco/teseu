@@ -112,6 +112,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ## Em aberto
 
+- Etapa 1: a rodada 2 (12 dias) cumpriu o critério, mas o cético achou atalhos acima de 20% fora da lista (`resultados/etapa1_cetico2.md`). O mundo não foi congelado. Falta decidir o que conta como atalho e se o mundo muda
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -135,3 +136,4 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 | 21/12/2026 | Na etapa 2, medir também os acertos de cada regra, decisão por decisão, comparando com a primeira vida |
 | 21/12/2026 | O piloto da etapa 2 começa com 1 vida (até 180 consultas), para medir o gasto antes de rodar mais |
 | 21/12/2026 | O mundo só é congelado se o cético não achar atalho acima de 20%. Depois disso, a confirmação roda uma única vez nas sementes 1001 a 2000 |
+| 21/12/2026 | Segunda auditoria: atalhos acima de 20%. Como combinado, o trabalho parou, sem novo ajuste e sem usar as sementes 1001 a 2000 |
