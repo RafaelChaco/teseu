@@ -29,14 +29,14 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ### 1. O mundo (sem IA dentro da simulação)
 
-- [ ] Mundo pequeno com dias, noites, chuva, frutas, água, abrigo e energia
-- [ ] Três regras secretas, fáceis de ligar, desligar e trocar
-- [ ] Quatro jogadores simples, feitos só com código:
+- [x] Mundo pequeno com dias, noites, chuva, frutas, água, abrigo e energia
+- [x] Três regras secretas, fáceis de ligar, desligar e trocar
+- [x] Quatro jogadores simples, feitos só com código:
   - **Acaso:** escolhe qualquer ação
   - **Guloso:** come tudo o que encontra quando tem fome
   - **Medroso:** evita sempre a fruta azul e a vermelha
   - **Sábio:** conhece as três regras
-- [ ] Relatório com muitas vidas de cada jogador
+- [x] Relatório com muitas vidas de cada jogador
 
 **Pronto quando** (definido em 21/12/2026, antes de rodar), em 1.000 vidas de cada um:
 
@@ -106,6 +106,7 @@ Por que quatro jogadores: na versão do labirinto, uma regra fixa resolvia 82% d
 
 ## Em aberto
 
+- Etapa 1: a rodada 1 cumpriu o critério, mas o cético achou atalhos que ele não cobre (`resultados/etapa1_cetico.md`). Falta decidir se o mundo muda antes de fechar a etapa
 - Quantas decisões por vida no piloto da etapa 2: com 21 em vez de 10, as mesmas 5 vidas custam 525 consultas em vez de 250
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
