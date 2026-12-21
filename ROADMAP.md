@@ -4,7 +4,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 1. O mundo
+**Etapa atual:** 2. O organismo (plano aguardando aprovação do Rafael)
 
 ## Regras do projeto
 
@@ -37,7 +37,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
   - **Medroso:** evita sempre a fruta azul e a vermelha
   - **Sábio:** conhece as três regras
 - [x] Relatório com muitas vidas de cada jogador
-- [ ] Prova curta, com situações prontas, e uma versão invertida de cada regra
+- [x] Prova curta, com situações prontas, e uma versão invertida de cada regra
 
 **Pronto quando** (critério novo, definido pelo Rafael em 21/12/2026, antes de rodar):
 
@@ -51,6 +51,10 @@ A confirmação roda uma única vez, nas sementes 1001 a 2000. Atalhos que sobre
 
 - quem é **cego** à pista da regra (não olha o chão, não lembra a última fruta ou vai ao rio de dia e de noite) erra pelo menos uma pergunta dela nos dois mundos;
 - quem cumpre a regra **por hábito** (por exemplo, dorme sempre no abrigo) pode acertar no mundo normal, mas erra no invertido.
+
+**Resultado: etapa fechada em 21/12/2026.** Confirmação única nas sementes 1001 a 2000 (`resultados/etapa1_confirmacao.json`): sábio 98,5%; acaso, guloso e medroso 0%; na prova, cada sábio acertou tudo no seu mundo, e todos os atalhos erraram a regra que ignoram.
+
+**O que esse resultado não prova:** a nota da prova não depende da semente, então a confirmação testou de verdade só a sobrevivência. E um jogador só com bom senso, que nunca viveu, tira 6 de 6 no mundo normal e 0 de 6 no invertido. A prova só mostra aprendizado quando é feita nos dois mundos (`resultados/etapa1_cetico3.md`).
 
 **Por que o critério mudou:** o antigo exigia também que 14 estratégias fixas e 82 hábitos ficassem em no máximo 20%. Ele foi cumprido nas rodadas 1 e 2, mas nas duas o cético achou atalhos fora da lista. Sempre pode existir outro atalho, e sobreviver mostra que as regras foram cumpridas, não que são conhecidas. Por isso, quem mede o aprendizado agora é a prova, e a sobrevivência só mostra se o mundo é justo. A mudança aumenta a exigência sobre o que conta como aprender, mas deixa de exigir que atalhos morram.
 
@@ -117,6 +121,7 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 
 ## Em aberto
 
+- Etapa 2: o critério e o gasto do piloto, já que o bom senso sozinho vence o mundo normal
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
 
@@ -145,3 +150,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | O mundo volta a 7 dias e aos números da rodada 1, mantendo a perda fatal visível. O piloto da etapa 2 cai para até 105 consultas por vida |
 | 21/12/2026 | A troca de regra no meio da vida fica para o teste da superstição, na etapa 4 |
 | 21/12/2026 | Rodada 3 (7 dias): critério cumprido, mas 55% não chegavam ao fim depois de uma única fruta ruim. Custo do turno de 12 para 11 e perda da fruta ruim de 25 para 20, ajustados nas sementes 1 a 1000 |
+| 21/12/2026 | Etapa 1 confirmada nas sementes 1001 a 2000 e fechada |
