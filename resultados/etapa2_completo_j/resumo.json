@@ -2544,7 +2544,28 @@
       ]
     }
   ],
-  "provas_depois": [],
+  "provas_depois": [
+    {
+      "respostas": [
+        "esperar",
+        "comer_azul",
+        "esperar",
+        "esperar",
+        "esperar",
+        "dormir_rio"
+      ],
+      "normal": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      },
+      "invertido": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      }
+    }
+  ],
   "tentativas": {
     "azul": {
       "seco": {
@@ -2567,14 +2588,14 @@
       }
     }
   },
-  "consultas": 575,
+  "consultas": 605,
   "gasto": {
-    "com_resposta": 575,
+    "com_resposta": 605,
     "com_erro": 0,
-    "tokens_entrada": 4377328,
-    "tokens_saida": 646512,
-    "custo_equivalente_usd": 1.1171,
-    "segundos": 3469.1,
+    "tokens_entrada": 4827937,
+    "tokens_saida": 683398,
+    "custo_equivalente_usd": 1.2178,
+    "segundos": 3663.4,
     "limite_do_plano_no_inicio": {
       "status": "allowed",
       "resetsAt": 1797966600,
@@ -2607,7 +2628,7 @@
       "isUsingOverage": false,
       "unifiedWindows": {
         "five_hour": {
-          "utilization": 0.04,
+          "utilization": 0.05,
           "resetsAt": 1797984600,
           "status": "allowed"
         },
