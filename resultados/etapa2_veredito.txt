@@ -1,0 +1,18 @@
+1. sobrevive mais | etapa2_diario: {"vida_1": 7, "media_das_outras": 21.0, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_diario: {"antes": [3, 2, 3], "depois": [6, 6, 4], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_repeticao_b: {"vida_1": 5, "media_das_outras": 15.5, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_repeticao_b: {"antes": [1, 2, 3], "depois": [4, 4, 4], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_repeticao_c: {"vida_1": 5, "media_das_outras": 16.2, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_repeticao_c: {"antes": [4, 4, 2], "depois": [5, 5, 5], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_normal_d: {"vida_1": 12, "media_das_outras": 14.8, "todas_maiores": false, "cumpre": true}
+3. a nota sobe | etapa2_normal_d: {"antes": [3, 2, 4], "depois": [5, 5, 5], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_normal_e: {"vida_1": 7, "media_das_outras": 14.2, "todas_maiores": false, "cumpre": true}
+3. a nota sobe | etapa2_normal_e: {"antes": [4, 2, 5], "depois": [4, 4, 3], "todas_maiores": false, "cumpre": false}
+2. piora embaralhado | etapa2_embaralhado_f e etapa2_repeticao_b: {"nota": [4.3, 4.0], "turnos": [11.4, 13.4], "quedas": 1}
+2. piora embaralhado | etapa2_embaralhado_g e etapa2_repeticao_c: {"nota": [3.0, 5.0], "turnos": [16.6, 14.0], "quedas": 1}
+
+Embaralhado: 2 quedas de 4, não mostrou piora
+1. sobrevive mais: cumpre
+2. piora embaralhado: NÃO cumpre
+3. a nota sobe: NÃO cumpre
+A etapa 2 NÃO cumpre o critério
