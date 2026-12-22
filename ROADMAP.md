@@ -8,12 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Parado em 22/12/2026, esperando o Rafael.** O teste do mundo normal terminou (`resultados/etapa2_normal_analise.md`), e a nota não subiu nos dois Teseus. A regra dele era parar se um teste falhasse. O teste das mensagens embaralhadas está aprovado e pronto, mas não começou.
-
-A etapa 2 já não cumpre o critério, porque a nota precisava subir nos dois mundos e ficou igual em E. As mensagens embaralhadas não mudam esse veredito, mas ainda respondem se a conversa entre as partes importa.
-
-- **A (recomendada):** rodar as mensagens embaralhadas como está escrito abaixo. Até 1.400 consultas. Só o Rafael libera.
-- **B:** pular esse teste e mudar o Teseu para ele não perder os resultados que já viu. Deixa de ser o mesmo Teseu, e as comparações recomeçam, inclusive nos dois mundos.
+O Rafael liberou o teste das mensagens embaralhadas, com até 1.400 consultas, depois de ver que a etapa 2 já não cumpre o critério (`resultados/etapa2_normal_analise.md`). Esse teste não muda o veredito, mas mostra se a conversa entre as partes importa. O desenho e a previsão estão abaixo e não mudaram. Se uma rodada parar no meio ou o limite do plano ficar apertado, parar e avisar.
 
 ```bash
 python3 -m organismo.vidas --nome etapa2_embaralhado_f --diario --embaralhar --sementes 3007-3011
@@ -329,3 +324,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Repetição com dois Teseus novos, sem mudar nada no Teseu, com até 1.400 consultas. O que conta como "se repetiu" foi escrito antes de rodar |
 | 22/12/2026 | Repetição feita com dois Teseus: 1.095 consultas. A azul se repetiu em parte e a sobrevivência não se repetiu. O trabalho para até o Rafael escolher o próximo teste |
 | 22/12/2026 | Teste do mundo normal feito com 1.085 consultas. A nota subiu em D e ficou igual em E, então a etapa 2 não cumpre o critério. O trabalho para antes das mensagens embaralhadas, até o Rafael decidir |
+| 22/12/2026 | O Rafael libera as mensagens embaralhadas, com até 1.400 consultas, sabendo que o veredito da etapa 2 não muda |
