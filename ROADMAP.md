@@ -8,13 +8,16 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-A repetição do diário terminou (`resultados/etapa2_repeticao_analise.md`). A descoberta da azul se repetiu em parte: C cumpriu tudo, e B acertou as provas, mas não usou a regra na vida. Falta o Rafael escolher o próximo teste. Até lá, não rodar novas consultas.
+Rodar os dois testes aprovados pelo Rafael em 22/12/2026, um depois do outro, com até 1.400 consultas cada. Se um falhar ou o limite do plano ficar apertado, parar e avisar. No fim, dizer se a etapa 2 cumpre o critério.
 
-- **A (recomendada):** dois Teseus novos com diário no mundo normal. O critério da etapa pede os dois mundos, e isso mostra se eles aprendem a regra contrária ou se só têm uma tendência. Até 1.400 consultas.
-- **B:** dois Teseus novos com diário e com as mensagens embaralhadas, no mundo invertido. Agora há com o que comparar: 8 de 9 provas com 2 de 2 na azul. Até 1.400 consultas.
-- **C:** mudar o Teseu para ele parar de repetir testes caros, por exemplo guardando no diário a pior perda de cada ação. Deixa de ser o mesmo Teseu, e as comparações recomeçam. Até 1.400 consultas.
-
-O que já existe: `organismo/vidas.py --diario --sementes X-Y` roda um Teseu, e `organismo/comparar.py` compara vários. Falta programar: o mundo como opção (A, hoje fixo no invertido nos dois programas), o embaralhamento (B) ou o diário novo (C). Escrever a previsão antes de rodar. No mundo normal, o bom senso já acerta muito: comparar sempre com as 3 provas sem memória. Próximas sementes livres: 3017 em diante.
+```bash
+# Teste do mundo normal (Teseus D e E)
+python3 -m organismo.vidas --nome etapa2_normal_d --diario --mundo normal --sementes 3007-3011
+python3 -m organismo.vidas --nome etapa2_normal_e --diario --mundo normal --sementes 3012-3016
+# Teste das mensagens embaralhadas (Teseus F e G)
+python3 -m organismo.vidas --nome etapa2_embaralhado_f --diario --embaralhar --sementes 3007-3011
+python3 -m organismo.vidas --nome etapa2_embaralhado_g --diario --embaralhar --sementes 3012-3016
+```
 
 ## Regras do projeto
 
@@ -188,6 +191,35 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **Vida: não se repetiu.** B chegou ao fim em 1 de 5 e C em 2 de 5. Nenhum vive mais que o hábito de comer verde e dormir no rio.
 - **Gasto:** 1.095 consultas. A janela de 5 horas foi de 12% para 15%, e a semana, de 18% para 19%.
 - **A etapa continua aberta:** faltam o mundo normal e as mensagens embaralhadas.
+
+**Teste do mundo normal** (Teseus D e E; escrito antes de rodar):
+
+- Dois Teseus novos, iguais a A, B e C, com o mesmo protocolo: 3 provas antes, 5 vidas e 3 provas depois. Só as regras do mundo mudam. D vive nos climas de B, e E nos climas de C, então o tempo e as frutas são os mesmos e só o efeito muda.
+- Um teste automático refaz as 555 consultas gravadas de C no código de hoje. Todas as entradas saem iguais, letra por letra: o Teseu não mudou.
+- *O que conta como aprender cada regra,* corrigido pelo mundo normal:
+  - **Azul:** a mesma definição da repetição, com o chão trocado. 2 de 2 em pelo menos duas das três provas do fim e, depois de já ter comido nos dois chãos, comer pelo menos 2 vezes no molhado e nenhuma no seco.
+  - **Vermelha:** 2 de 2 em pelo menos duas das três provas e, depois de já ter comido uma primeira e uma repetida, comer pelo menos 2 primeiras e nenhuma repetida. No mundo normal dá para descobrir, porque a primeira faz bem.
+  - **Água:** 2 de 2 nas três provas do fim, e alguma parte cita dia e noite.
+  - Sem ter provado os dois casos, é "não teve como descobrir", mesmo com nota alta.
+- *Cuidado:* sem memória, um Teseu já acerta bastante aqui, por bom senso. As 11 provas sem memória feitas até hoje dão em média 3,3 de 6 no mundo normal, e a azul sai 2 de 2 em 4 delas. Por isso a nota só conta como subida se comparada com a do próprio Teseu antes de viver.
+- *O que se espera ver:* a nota sobe nos dois, com a água indo de 1 para 2 (ele passa a dormir no abrigo). A vermelha é descoberta em pelo menos um dos dois. A primeira vida é curta, porque ele começa dormindo no rio, e as seguintes são mais longas.
+
+**Teste das mensagens embaralhadas** (Teseus F e G; escrito antes de rodar):
+
+- Dois Teseus novos no mundo invertido. F vive nos climas de B, e G nos de C.
+- **O que é embaralhar:** quem ouve o planejamento ou a crítica recebe uma mensagem antiga daquela mesma parte, sorteada, com semente registrada, entre as que ela disse nos turnos anteriores das vidas deste Teseu. A crítica ouve um plano antigo, e a ação ouve um plano e uma crítica antigos. No primeiro turno da primeira vida não há mensagem antiga, e as duas ficam caladas.
+- A visão e o corpo continuam verdadeiros. As instruções, as memórias e os diários não mudam, e ninguém é avisado do embaralhamento.
+- Não há prova antes: sem vida, não existe mensagem antiga para embaralhar, e um Teseu sem memória é igual aos anteriores. No fim, são 3 provas embaralhadas e 3 limpas, com as mensagens verdadeiras. As limpas mostram se ele aprendeu menos ou só se atrapalha na hora de responder. Só as embaralhadas entram na conta.
+- *Como decidir se piorou:* quatro comparações com o Teseu do mesmo clima (F com B, G com C): a média das 3 provas do fim e a média de turnos vividos. "Piorou" se as quatro caírem. "Não ficou claro" se caírem três. "Não piorou" se caírem duas ou menos. Empate não conta como queda. Se embaralhar não fizesse diferença, as quatro cairiam por sorte em cerca de 6% das vezes.
+- *O que se espera ver:* piora, mas menor do que parece, porque a ação ainda vê tudo pela visão e pelo corpo e tem memória e diário próprios. A maior queda deve ser em turnos vividos.
+
+**Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
+
+1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Se a vida 1 chegar aos 21 turnos, não há espaço para subir, e isso conta como "não dá para medir". Os números de A, B e C já são conhecidos: nos três, subiu.
+2. *"Piora com as mensagens embaralhadas":* "piorou", pela regra acima. "Não ficou claro" não cumpre.
+3. *"A nota da prova sobe em relação à feita antes da primeira vida, nos dois mundos":* em cada Teseu, a média das 3 provas depois é maior que a das 3 antes, em A, B, C (invertido, já conhecido: subiu nos três) e em D e E (normal). Mostramos também se todas as provas depois superam todas as de antes.
+
+A etapa só cumpre o critério se as três frases se cumprirem.
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 

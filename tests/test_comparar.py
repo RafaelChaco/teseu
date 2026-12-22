@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from organismo.comparar import comparar, julgar_azul, turno_da_descoberta
+from organismo.comparar import (comparar, julgar, turno_da_descoberta, vermelha_depois,
+                                vidas_do_habito)
 from organismo.vidas import RESULTADOS
 
 
@@ -28,8 +29,8 @@ def test_teseu_a_bate_com_a_analise():
     (3, (1, 0), 5, 1, "em parte"),  # voltou a comer no molhado
     (1, (1, 0), 2, 0, "em parte"),
     (1, (1, 0), 0, 0, "não se repetiu")])
-def test_julgar_azul(certas, descoberta, seco, molhado, esperado):
-    assert julgar_azul(certas, descoberta, seco, molhado) == esperado
+def test_julgar(certas, descoberta, seco, molhado, esperado):
+    assert julgar(certas, descoberta, seco, molhado) == esperado
 
 
 def test_descoberta_pede_os_dois_chaos():
@@ -38,3 +39,18 @@ def test_descoberta_pede_os_dois_chaos():
                                       for i, m in enumerate(chaos)]}
     assert turno_da_descoberta([vida(1, False, False)]) is None
     assert turno_da_descoberta([vida(1, True), vida(2, True, False)]) == (2, 1)
+
+
+def test_vermelha_pede_a_primeira_e_a_repetida():
+    def turno(i, ultima, acao):
+        return {"turno": i, "ultima_fruta": ultima, "acao": acao, "frutas": ["vermelha"]}
+    v = {"vida": 1, "turnos": [turno(0, None, "comer_vermelha"),
+                               turno(1, "vermelha", "comer_vermelha"),
+                               turno(2, "vermelha", "esperar"), turno(3, "verde", "comer_vermelha")]}
+    assert vermelha_depois([v]) == ((1, 1), {"primeira": [1, 1], "repetida": [0, 1]})
+    assert vermelha_depois([{**v, "turnos": v["turnos"][:1]}])[0] is None
+
+
+def test_habito_de_cada_mundo_nao_perde_energia_com_a_agua():
+    assert min(vidas_do_habito(range(3007, 3017))) >= 20
+    assert min(vidas_do_habito(range(3007, 3017), "normal")) >= 12
