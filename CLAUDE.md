@@ -39,5 +39,5 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `mundo/jogadores.py`: os quatro jogadores e os atalhos
 - `mundo/prova.py`: a prova que mede se alguém conhece as regras
 - `mundo/relatorio.py`: roda as vidas e a prova e compara com o critério
-- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`), o piloto (`piloto.py`) as 5 vidas, com ou sem diário (`vidas.py`), a comparação entre Teseus (`comparar.py`), as mensagens embaralhadas (`embaralhar.py`) e a conta do critério da etapa 2 (`criterio.py`)
+- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`), o piloto (`piloto.py`) as 5 vidas, com ou sem diário (`vidas.py`), a comparação entre Teseus (`comparar.py`), as mensagens embaralhadas (`embaralhar.py`), a conta do critério da etapa 2 (`criterio.py`) e o que o Teseu esqueceu (`esquecidos.py`)
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões

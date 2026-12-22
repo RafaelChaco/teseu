@@ -8,15 +8,17 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**A etapa 2 continua aberta: os testes terminaram e ela não cumpre o critério** (`resultados/etapa2_embaralhado_analise.md`, no fim, e `resultados/etapa2_veredito.txt`). Sobreviver mais: cumpre. Piorar embaralhado: não cumpre. Nota subir nos dois mundos: não cumpre, porque E ficou igual. O critério não muda. Falta o Rafael escolher o ajuste. Até lá, não rodar consultas.
+O Rafael escolheu o diário que não esquece (22/12/2026). Rodar dois Teseus novos, H e I, no mundo normal, com até 1.400 consultas no total. O desenho está em "Teste do diário completo". Se uma rodada parar no meio ou o limite do plano ficar apertado, parar e avisar. No fim, parar e mostrar o resultado.
 
-O defeito que mais se repete: as partes reescrevem a memória a cada turno e perdem ou distorcem o que já viveram. O diário guarda só as últimas 21 ações.
+```bash
+python3 -m organismo.vidas --nome etapa2_completo_h --diario --completo --mundo normal --sementes 3017-3021
+python3 -m organismo.vidas --nome etapa2_completo_i --diario --completo --mundo normal --sementes 3022-3026
+python3 -m organismo.criterio etapa2_completo_h etapa2_completo_i
+python3 -m organismo.comparar etapa2_completo_h etapa2_completo_i
+python3 -m organismo.esquecidos etapa2_completo_h etapa2_completo_i
+```
 
-- **A (recomendada): um diário que não esquece.** Cada parte passa a ler todas as ações das 5 vidas (até 105 linhas), sem nenhuma dica. Ataca o defeito direto. Vira outro Teseu, então as três frases precisam ser medidas de novo. Começar por dois Teseus no mundo normal, onde a nota falhou, com até 1.400 consultas e climas novos. As entradas ficam maiores e gastam um pouco mais do plano por consulta.
-- **B: ajustar o mundo** para as pistas aparecerem melhor. Hoje a energia para em 100 e esconde ganhos. Exige confirmar a etapa 1 de novo.
-- **C: usar um modelo de IA mais forte,** sem mudar o Teseu. Gasta mais do plano.
-
-Antes de rodar qualquer opção: escrever o critério e a previsão, e pedir a revisão do cético. Próximas sementes livres: 3017 em diante. As contas prontas: `organismo/comparar.py` e `organismo/criterio.py` (os nomes dos Teseus estão no começo do arquivo).
+Depois deste teste, as próximas sementes livres são 3027 em diante.
 
 ## Regras do projeto
 
@@ -230,6 +232,20 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **Pista não prevista:** embaralhados, F e G não acertaram a azul em nenhuma das 6 provas; A, B e C acertaram em 8 de 9. Não é conclusão.
 - **Gasto:** 1.110 consultas. A semana do plano foi de 21% para 22%.
 
+**Teste do diário completo** (Teseus H e I; escrito antes de rodar):
+
+- *O que muda:* o diário guarda todas as ações das 5 vidas, em vez das últimas 21. Cada linha é escrita do mesmo jeito, sem explicação e sem dica. Nas instruções, só uma frase muda: "guarda as últimas 21 ações" vira "guarda todas as ações de todas as suas vidas". A memória livre, as partes, o modelo e a prova continuam iguais.
+- *É outro Teseu.* As três frases do critério da etapa precisam ser medidas de novo com ele. Este teste mede a 1 e a 3, só no mundo normal, onde a nota falhou.
+- *Protocolo:* igual ao de D e E, com 3 provas antes, 5 vidas e 3 provas depois. Os climas são novos: 3017 a 3021 para H e 3022 a 3026 para I. Os dois conjuntos têm azul com chão seco e com chão molhado.
+- *O que conta como passar:* em H **e** em I, a média das 3 provas depois é maior que a das 3 antes, e a média de turnos das vidas 2 a 5 é maior que a da vida 1. São as mesmas contas de D e E, em `organismo/criterio.py`. Empate não passa. Vida 1 com 21 turnos não passa.
+  - Se passar, o próximo passo é medir este Teseu no invertido e com as mensagens embaralhadas.
+  - Se não passar, parar e mostrar. Não rodar os outros testes com ele.
+- *Aprender cada regra:* as definições do teste do mundo normal, sem mudança.
+- *O defeito que queremos consertar também tem medida.* Contamos quantas das cinco partes dizem, na memória do fim da vida 5, que algo nunca foi testado, quando o Teseu já fez aquilo. `organismo/esquecidos.py` acha as frases, e eu leio uma a uma. Nos Teseus de A a G, foram 3, 1, 0, 0, 4, 2 e 1: 11 de 35 partes. Esta medida não decide se passou.
+- *O que se espera ver:* a nota sobe nos dois, com a água em 2. Pelo menos um descobre a azul e tira 2 de 2 em duas das três provas. Quase nenhuma parte diz "nunca testado" sobre algo que fez: no máximo 1 em cada Teseu. A vermelha continua difícil, porque o diário não diz qual foi a última fruta; é preciso olhar as linhas de cima.
+- *O que pode dar errado:* com até 105 linhas, a parte pode se perder no texto ou continuar confiando na própria memória errada.
+- *O que não dá para concluir:* mesmo que H e I passem, isso não prova que o diário completo é melhor que o curto. Com o curto, D passou e E não. Dois acertos em dois podem ser sorte. Sem aprender nada, a frase 3 se cumpriria nos dois em cerca de 16% das vezes.
+
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
 1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Vida cortada pelo limite fica fora. Se a vida 1 chegar aos 21 turnos, não há espaço para subir: a frase não foi demonstrada, e a etapa não cumpre. Mostramos também se todas as vidas 2 a 5 superam a vida 1. Os números de A, B e C já são conhecidos: nos três, subiu.
@@ -333,3 +349,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Teste do mundo normal feito com 1.085 consultas. A nota subiu em D e ficou igual em E, então a etapa 2 não cumpre o critério. O trabalho para antes das mensagens embaralhadas, até o Rafael decidir |
 | 22/12/2026 | O Rafael libera as mensagens embaralhadas, com até 1.400 consultas, sabendo que o veredito da etapa 2 não muda |
 | 22/12/2026 | Mensagens embaralhadas: 1.110 consultas, não mostrou piora. A etapa 2 não cumpre o critério: falham duas das três frases. O critério não muda, e o trabalho para até o Rafael escolher o ajuste |
+| 22/12/2026 | O Rafael escolhe o diário que não esquece, começando por dois Teseus no mundo normal, com até 1.400 consultas |

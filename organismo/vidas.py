@@ -5,6 +5,7 @@
     python3 -m organismo.vidas --nome outro --diario --sementes 3007-3011   # em outros climas
     ... --diario --mundo normal    # no mundo normal
     ... --diario --embaralhar      # mensagens do planejamento e da crítica embaralhadas
+    ... --diario --completo        # diário com todas as ações, em vez das últimas 21
 
 Ordem: provas de um Teseu sem memória, as 5 vidas e 3 provas do Teseu que viveu. As provas
 usam uma cópia das memórias, e o programa confere cada vez que nada mudou.
@@ -91,12 +92,12 @@ def provar(teseu: Teseu, fase: str, vezes: int, guardar) -> None:
 
 def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE,
           com_diario=False, provas_antes=2, primeira_vida=2, nome_do_mundo="invertido",
-          embaralhar=False) -> dict:
+          embaralhar=False, diario_completo=False) -> dict:
     pasta.mkdir(parents=True)
     trava, consultas = threading.Lock(), []
     contador = Contador(limite)
     r = {"mundo": nome_do_mundo, "sementes": list(sementes), "limite": limite, "com_diario": com_diario,
-         "embaralhado": embaralhar,
+         "embaralhado": embaralhar, "diario_completo": diario_completo,
          "interrompido": None,
          "provas_sem_memoria": [], "vidas": [], "provas_depois": []}
 
@@ -128,14 +129,15 @@ def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE
         return lambda nota: (r[lista].append(nota), salvar())
 
     (pasta / "instrucoes.json").write_text(
-        json.dumps({n: instrucoes(n, com_diario) for n in ORDEM}, ensure_ascii=False, indent=2) + "\n")
+        json.dumps({n: instrucoes(n, com_diario, diario_completo) for n in ORDEM},
+                   ensure_ascii=False, indent=2) + "\n")
     teseu = (TeseuEmbaralhado if embaralhar else Teseu)(
-        cerebro, contador, sementes[0], anotar, com_diario)
+        cerebro, contador, sementes[0], anotar, com_diario, diario_completo)
     reserva = RESERVA + (PROVAS_NO_FIM * PROVA if embaralhar else 0)
     teseu.memorias = dict(memorias)
     guardar_memorias("no_comeco")
     try:
-        sem_memoria = Teseu(cerebro, contador, sementes[0], anotar, com_diario)
+        sem_memoria = Teseu(cerebro, contador, sementes[0], anotar, com_diario, diario_completo)
         provar(sem_memoria, "prova_sem_memoria", provas_antes,
                guardar_prova("provas_sem_memoria"))
         for numero, semente in enumerate(sementes, primeira_vida):
@@ -181,17 +183,19 @@ def main() -> None:
                    help="climas das vidas, só com --diario. Exemplo: 3007-3011")
     a.add_argument("--mundo", choices=MUNDOS, default="invertido")
     a.add_argument("--embaralhar", action="store_true")
+    a.add_argument("--completo", action="store_true")
     args = a.parse_args()
     if not args.diario and (args.sementes != SEMENTES_DO_DIARIO or args.mundo != "invertido"
-                            or args.embaralhar):
-        a.error("--sementes, --mundo e --embaralhar só valem com --diario")
+                            or args.embaralhar or args.completo):
+        a.error("--sementes, --mundo, --embaralhar e --completo só valem com --diario")
     pasta = RESULTADOS / args.nome
     if pasta.exists():
         a.error(f"{args.nome} já existe. Resultado antigo não se apaga: use outro nome.")
     if args.diario:
         r = rodar(CerebroClaude(), pasta, dict.fromkeys(ORDEM, ""), args.sementes,
                   com_diario=True, provas_antes=0 if args.embaralhar else 3, primeira_vida=1,
-                  nome_do_mundo=args.mundo, embaralhar=args.embaralhar)
+                  nome_do_mundo=args.mundo, embaralhar=args.embaralhar,
+                  diario_completo=args.completo)
     else:  # a vida 1 foi a do piloto
         r = rodar(CerebroClaude(), pasta, ler_memorias(PILOTO / "memorias" / "depois_da_vida"))
     print(json.dumps({k: r[k] for k in ("tentativas", "consultas", "interrompido", "gasto")},

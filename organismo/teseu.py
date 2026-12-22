@@ -34,17 +34,18 @@ def ler_json(texto: str) -> dict:
 
 class Teseu:
     def __init__(self, cerebro, contador: Contador, semente: int, anotar=lambda registro: None,
-                 com_diario: bool = False):
+                 com_diario: bool = False, diario_completo: bool = False):
         self.cerebro, self.contador, self.semente, self.anotar = cerebro, contador, semente, anotar
         self.memorias = dict.fromkeys(ORDEM, "")
-        self.com_diario = com_diario
+        self.com_diario, self.diario_completo = com_diario, diario_completo
         self.diarios: dict[str, list[str]] = {parte: [] for parte in ORDEM}
 
     def escrever_diario(self, vida: int, p: Percepcao, decisao: dict, variacao: int) -> None:
         """Só a vida escreve no diário. A prova lê, mas não passa por aqui."""
         for parte in ORDEM:
             linha = linha_do_diario(parte, vida, p, decisao["mensagens"], decisao["acao"], variacao)
-            self.diarios[parte] = [*self.diarios[parte], linha][-DIARIO_MAXIMO:]
+            linhas = [*self.diarios[parte], linha]
+            self.diarios[parte] = linhas if self.diario_completo else linhas[-DIARIO_MAXIMO:]
 
     # --- uma parte ---
 
@@ -58,7 +59,8 @@ class Teseu:
             numero = self.contador.gastar()
             registro = {"consulta": numero, **onde, "parte": parte, "entrada": entrada}
             try:
-                texto, medidas = self.cerebro(instrucoes(parte, self.com_diario), entrada)
+                texto, medidas = self.cerebro(
+                    instrucoes(parte, self.com_diario, self.diario_completo), entrada)
                 break
             except Exception as erro:
                 # Só o tipo e o texto curto: o comando inteiro não ajuda a entender o erro.
