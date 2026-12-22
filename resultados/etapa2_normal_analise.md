@@ -59,3 +59,12 @@ A sobrevivência subiu nos dois, pela conta escrita antes. Mas uma das vidas seg
 - São dois Teseus. Em E, 1 acerto a mais em 18 respostas já faria a média subir, e 1 a menos já a faria cair. O empate mostra que a subida não é garantida, e não que E piorou.
 - Se eles não aprendessem nada, a sobrevivência subiria nos dois por sorte em cerca de 12% a 23% das vezes. Essa subida é uma prova fraca.
 - O cético revisou o desenho, mas não estes resultados.
+
+## Correções depois da revisão do cético
+
+O cético revisou D e E em 22/12/2026. As contas e o veredito bateram. Quatro frases acima estavam erradas ou fortes demais. O texto original fica como estava, e estas valem no lugar:
+
+- **"A água foi aprendida pelos dois" vale para a nota, não para a regra.** A definição pedia que alguma parte citasse dia e noite. E cita de forma indireta ("manhã beber -11 [...] noite abrigo -11"). D não mostrou isso: ligou o custo ao rio e à energia ("rio = -61 fixo, então só usar com E>70"). No mundo normal, basta saber que o rio é caro para tirar 2. Pela definição escrita antes, a água de D é "nota sim, regra não mostrada".
+- **D dormiu no rio três vezes depois de saber do -61, e não quatro.** A primeira foi a descoberta. E houve esquecimento: na última, a ação disse que "o custo do rio com energia baixa ainda é desconhecido", depois de já ter perdido 61 com energia 1.
+- **A subida da água em E foi comida pela azul e pela vermelha.** Somando as três provas: água +3, azul -2, vermelha -1.
+- **Uma parte de E chegou perto da vermelha.** A visão escreveu que ela "pode piorar com uso repetido".

@@ -2,7 +2,8 @@
 
     python3 -m organismo.esquecidos etapa2_normal_e
 
-O programa só acha as frases. Dizer se a frase é falsa é uma leitura, com a regra do ROADMAP.md.
+O programa só ajuda a achar as frases. A conta é uma leitura da memória inteira, com a regra do
+ROADMAP.md.
 """
 
 import json
@@ -14,7 +15,9 @@ from organismo.partes import ORDEM
 from organismo.vidas import RESULTADOS
 
 NUNCA = re.compile(r"[^.;\n]*?(?:n[ãa]o testad|nunca testad|sem teste|n[ãa]o observad|nunca foi|"
-                   r"nunca comid|n[ãa]o foi (?:testad|medid)|nunca medid)[^.;\n]*", re.IGNORECASE)
+                   r"nunca comid|n[ãa]o foi (?:testad|medid)|nunca medid|nunca confirmad|"
+                   r"n[ãa]o testei|experimentad|pendente|falta testar|sem dados|desconhecid)"
+                   r"[^.;\n]*", re.IGNORECASE)
 
 
 def frases(memoria: str) -> list[str]:
@@ -31,8 +34,11 @@ def main() -> None:
     for nome in sys.argv[1:]:
         vidas = json.loads((RESULTADOS / nome / "resumo.json").read_text())["vidas"]
         print(f"=== {nome}\nfez: {dict(o_que_fez(vidas))}")
+        # Vida cortada pelo limite não guarda memória: vale a da última vida que acabou.
+        ultima = max(v["vida"] for v in vidas if not v["cortada_pelo_limite"])
+        print(f"memória do fim da vida {ultima}")
         for parte in ORDEM:
-            fim = RESULTADOS / nome / "memorias" / f"depois_da_vida_{len(vidas)}" / f"{parte}.md"
+            fim = RESULTADOS / nome / "memorias" / f"depois_da_vida_{ultima}" / f"{parte}.md"
             for frase in frases(fim.read_text()):
                 print(f"{parte}: {frase}")
 

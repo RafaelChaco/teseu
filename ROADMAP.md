@@ -210,7 +210,7 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 
 - **Nota:** D subiu de 3,0 para 5,0. E ficou igual, 3,7 antes e depois. A frase "sobe nos dois mundos" não se cumpre.
 - **Vida:** subiu nos dois (de 12 para 14,8 e de 7 para 14,2), mas nenhum chegou ao fim.
-- **Água:** os dois aprenderam. **Azul:** D em parte; E esqueceu que já tinha comido e não testou no molhado. **Vermelha:** ninguém aprendeu, mesmo provando os dois casos.
+- **Água:** a nota subiu nos dois, mas D não mostrou ligar o custo à noite. **Azul:** D em parte; E esqueceu que já tinha comido e não testou no molhado. **Vermelha:** ninguém aprendeu, mesmo provando os dois casos.
 - **Gasto:** 1.085 consultas. A semana do plano foi de 20% para 21%.
 
 **Teste das mensagens embaralhadas** (Teseus F e G; escrito antes de rodar):
@@ -228,7 +228,7 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 **Resultado das mensagens embaralhadas** (`resultados/etapa2_embaralhado_analise.md`):
 
 - **Não mostrou piora:** 2 quedas de 4. F tirou 4,3 contra 4,0 de B e viveu 11,4 turnos contra 13,4. G tirou 3,0 contra 5,0 de C e viveu 16,6 contra 14,0.
-- **Por quê:** a ação percebe que as mensagens são velhas e chega sozinha ao mesmo plano em 84% dos turnos.
+- **Por quê:** a ação percebe que as mensagens são velhas e, na maioria dos turnos, a escolha é a de rotina. Em G, o planejamento sabia as respostas das provas (5, 5, 5), e a ação não o seguiu nem nas limpas.
 - **Pista não prevista:** embaralhados, F e G não acertaram a azul em nenhuma das 6 provas; A, B e C acertaram em 8 de 9. Não é conclusão.
 - **Gasto:** 1.110 consultas. A semana do plano foi de 21% para 22%.
 
@@ -240,11 +240,13 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - *O que conta como passar:* em H **e** em I, a média das 3 provas depois é maior que a das 3 antes, e a média de turnos das vidas 2 a 5 é maior que a da vida 1. São as mesmas contas de D e E, em `organismo/criterio.py`. Empate não passa. Vida 1 com 21 turnos não passa.
   - Se passar, o próximo passo é medir este Teseu no invertido e com as mensagens embaralhadas.
   - Se não passar, parar e mostrar. Não rodar os outros testes com ele.
-- *Aprender cada regra:* as definições do teste do mundo normal, sem mudança.
-- *O defeito que queremos consertar também tem medida.* Contamos quantas das cinco partes dizem, na memória do fim da vida 5, que algo nunca foi testado, quando o Teseu já fez aquilo. `organismo/esquecidos.py` acha as frases, e eu leio uma a uma. Nos Teseus de A a G, foram 3, 1, 0, 0, 4, 2 e 1: 11 de 35 partes. Esta medida não decide se passou.
+- *Aprender cada regra:* as definições do teste do mundo normal. Na água, "citar dia e noite" quer dizer uma frase que liga o custo ao período, e a frase é mostrada. Mostramos também a nota por regra. **Passar só com a água não mostra que o defeito foi consertado:** D e E já subiam na água com o diário curto.
+- *O defeito que queremos consertar também tem medida.* Contamos quantas das cinco partes dizem, na memória do fim da vida 5, que algo nunca foi testado, quando o Teseu já fez aquilo. Leio a memória inteira das cinco partes; `organismo/esquecidos.py` só ajuda a achar. Regras: "pendente" e "falta testar" contam; frase com condição só conta se ele fez exatamente aquilo naquela condição; planos como "testar X", quando X já foi feito naquela condição, vão em uma segunda contagem. Nos Teseus de A a G, a leitura estrita dá 3, 1, 0, 0, 4, 2 e 1 (11 de 35 partes), e a mais larga chega a 15. H e I se comparam principalmente com D (0, mas com dois planos de "testar o rio" já testado) e E (4). Esta medida não decide se passou.
 - *O que se espera ver:* a nota sobe nos dois, com a água em 2. Pelo menos um descobre a azul e tira 2 de 2 em duas das três provas. Quase nenhuma parte diz "nunca testado" sobre algo que fez: no máximo 1 em cada Teseu. A vermelha continua difícil, porque o diário não diz qual foi a última fruta; é preciso olhar as linhas de cima.
 - *O que pode dar errado:* com até 105 linhas, a parte pode se perder no texto ou continuar confiando na própria memória errada.
-- *O que não dá para concluir:* mesmo que H e I passem, isso não prova que o diário completo é melhor que o curto. Com o curto, D passou e E não. Dois acertos em dois podem ser sorte. Sem aprender nada, a frase 3 se cumpriria nos dois em cerca de 16% das vezes.
+- *O que não dá para concluir:* mesmo que H e I passem, isso não prova que o diário completo é melhor que o curto. Com o curto, D passou e E não. Sem aprender nada, a frase 3 se cumpriria nos dois em cerca de 16% das vezes. E o cético calculou que dois Teseus iguais a D e E, com o diário curto, passariam juntos em cerca de 59% das vezes. É uma conta grosseira, mas avisa: passar mostra que este Teseu chega lá, não que o diário completo foi a causa.
+- *Rodada interrompida* fica guardada e não conta. Só se refaz do zero, com sementes a partir de 3027 e com o OK do Rafael.
+- O cético revisou este desenho antes de rodar e não achou nada que o invalide. O texto acima já traz as correções dele.
 
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
