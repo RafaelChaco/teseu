@@ -8,8 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from mundo.mundo import Percepcao
 from mundo.prova import PERGUNTAS
 from organismo.cerebro import Contador
-from organismo.partes import (MEMORIA_MAXIMA, ORDEM, instrucoes, o_que_a_visao_ve,
-                              o_que_o_corpo_sente)
+from organismo.partes import (DIARIO_MAXIMO, MEMORIA_MAXIMA, ORDEM, instrucoes, linha_do_diario,
+                              o_que_a_visao_ve, o_que_o_corpo_sente)
 
 
 # Na prova, a pergunta é o que é melhor agora, porque o gabarito olha só a próxima energia.
@@ -33,20 +33,32 @@ def ler_json(texto: str) -> dict:
 
 
 class Teseu:
-    def __init__(self, cerebro, contador: Contador, semente: int, anotar=lambda registro: None):
+    def __init__(self, cerebro, contador: Contador, semente: int, anotar=lambda registro: None,
+                 com_diario: bool = False):
         self.cerebro, self.contador, self.semente, self.anotar = cerebro, contador, semente, anotar
         self.memorias = dict.fromkeys(ORDEM, "")
+        self.com_diario = com_diario
+        self.diarios: dict[str, list[str]] = {parte: [] for parte in ORDEM}
+
+    def escrever_diario(self, vida: int, p: Percepcao, decisao: dict, variacao: int) -> None:
+        """Só a vida escreve no diário. A prova lê, mas não passa por aqui."""
+        for parte in ORDEM:
+            linha = linha_do_diario(parte, vida, p, decisao["mensagens"], decisao["acao"], variacao)
+            self.diarios[parte] = [*self.diarios[parte], linha][-DIARIO_MAXIMO:]
 
     # --- uma parte ---
 
     def _consultar(self, parte, situacao, memorias, onde) -> dict:
         """Pergunta a uma parte. Em `memorias` vale o que ela lembra e o que ela regravar."""
-        entrada = f"Sua memória:\n{memorias[parte] or '(vazia)'}\n\n{situacao}"
+        entrada = f"Sua memória:\n{memorias[parte] or '(vazia)'}\n\n"
+        if self.com_diario:
+            entrada += "Seu diário:\n" + ("\n".join(self.diarios[parte]) or "(vazio)") + "\n\n"
+        entrada += situacao
         for tentativa in (1, 2):
             numero = self.contador.gastar()
             registro = {"consulta": numero, **onde, "parte": parte, "entrada": entrada}
             try:
-                texto, medidas = self.cerebro(instrucoes(parte), entrada)
+                texto, medidas = self.cerebro(instrucoes(parte, self.com_diario), entrada)
                 break
             except Exception as erro:
                 # Só o tipo e o texto curto: o comando inteiro não ajuda a entender o erro.

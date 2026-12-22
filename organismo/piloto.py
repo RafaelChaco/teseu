@@ -45,6 +45,8 @@ def viver(teseu: Teseu, mundo: Mundo, reserva: int = RESERVA, onde: dict | None 
         decisao = teseu.decidir(p, {"fase": "vida", **(onde or {}), "turno": turno})
         regras = olhar_regras(mundo.regras, mundo, p, decisao["acao"])
         mundo.agir(decisao["acao"])
+        if teseu.com_diario:
+            teseu.escrever_diario(onde["vida"], p, decisao, mundo.ultima_variacao)
         turnos.append({"turno": turno, "dia": p.dia, "periodo": p.periodo,
                        "chao_molhado": p.chao_molhado, "frutas": p.frutas,
                        "ultima_fruta": ultima_fruta, "sede": p.sede,

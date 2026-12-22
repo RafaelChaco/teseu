@@ -1,12 +1,14 @@
-"""Teste das várias vidas: o mesmo Teseu do piloto vive mais 5 vidas no mundo invertido.
+"""Teste das várias vidas no mundo invertido, com prova antes e depois.
 
-    python3 -m organismo.vidas --nome etapa2_cinco_vidas
+    python3 -m organismo.vidas --nome etapa2_cinco_vidas          # o Teseu do piloto, sem diário
+    python3 -m organismo.vidas --nome etapa2_diario --diario      # um Teseu novo, com diário
 
-Ordem: 2 provas de um Teseu sem memória (com a do piloto, são 3), as 5 vidas e 3 provas do
-Teseu que viveu. As provas usam uma cópia das memórias, e o programa confere isso cada vez.
+Ordem: provas de um Teseu sem memória, as 5 vidas e 3 provas do Teseu que viveu. As provas
+usam uma cópia das memórias, e o programa confere cada vez que nada mudou.
 
-No pior caso gasta 60 + 5 x 110 + 90 = 700 consultas. Se houver erros no caminho, a última
-vida é cortada antes, para as 3 provas do fim caberem sempre.
+- Sem diário: 2 provas antes (com a do piloto, são 3) e as vidas 2 a 6. No máximo, 700 consultas.
+- Com diário: 3 provas antes, porque as instruções mudaram um pouco, e as vidas 1 a 5. Se ele
+  viver quase tudo, passaria de 700. Então a última vida é cortada, para as provas caberem.
 """
 
 import argparse
@@ -25,7 +27,9 @@ RESULTADOS = Path(__file__).parent.parent / "resultados"
 PILOTO = RESULTADOS / "etapa2_piloto"
 LIMITE = 700
 SEMENTES = (3002, 3003, 3004, 3005, 3006)  # o clima de cada vida
-PROVAS_SEM_MEMORIA, PROVAS_NO_FIM = 2, 3
+# O Teseu sem diário viveu as vidas 1 a 5 nestes climas. Repetir permite comparar vida a vida.
+SEMENTES_DO_DIARIO = (3001, 3002, 3003, 3004, 3005)
+PROVAS_NO_FIM = 3
 # Um turno só começa se depois dele ainda couberem o aviso do fim e as provas do fim.
 RESERVA = UMA_RODADA + UMA_RODADA + PROVAS_NO_FIM * PROVA
 
@@ -58,20 +62,22 @@ def contar_tentativas(vidas: list[list[dict]]) -> dict:
 
 def provar(teseu: Teseu, fase: str, vezes: int, guardar) -> None:
     """Repete a prova e confere que nenhuma lembrança mudou."""
-    antes = dict(teseu.memorias)
+    antes = dict(teseu.memorias), dict(teseu.diarios)
     for vez in range(1, vezes + 1):
         nota = notas(teseu.fazer_prova({"fase": fase, "vez": vez}))
-        if teseu.memorias != antes:
-            raise RuntimeError("a prova mudou a memória do Teseu")
+        if (teseu.memorias, teseu.diarios) != antes:
+            raise RuntimeError("a prova mudou a memória ou o diário do Teseu")
         print(f"{fase} {vez}: {nota}", flush=True)
         guardar(nota)
 
 
-def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE) -> dict:
+def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE,
+          com_diario=False, provas_antes=2, primeira_vida=2) -> dict:
     pasta.mkdir(parents=True)
     trava, consultas = threading.Lock(), []
     contador = Contador(limite)
-    r = {"mundo": "invertido", "sementes": list(sementes), "limite": limite, "interrompido": None,
+    r = {"mundo": "invertido", "sementes": list(sementes), "limite": limite, "com_diario": com_diario,
+         "interrompido": None,
          "provas_sem_memoria": [], "vidas": [], "provas_depois": []}
 
     def anotar(registro):
@@ -88,20 +94,24 @@ def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE
         (pasta / "memorias" / momento).mkdir(parents=True)
         for parte in ORDEM:
             (pasta / "memorias" / momento / f"{parte}.md").write_text(teseu.memorias[parte] + "\n")
+            if com_diario:
+                diario = pasta / "diarios" / momento / f"{parte}.md"
+                diario.parent.mkdir(parents=True, exist_ok=True)
+                diario.write_text("\n".join(teseu.diarios[parte]) + "\n")
 
     def guardar_prova(lista):
         return lambda nota: (r[lista].append(nota), salvar())
 
     (pasta / "instrucoes.json").write_text(
-        json.dumps({n: instrucoes(n) for n in ORDEM}, ensure_ascii=False, indent=2) + "\n")
-    teseu = Teseu(cerebro, contador, sementes[0], anotar)
+        json.dumps({n: instrucoes(n, com_diario) for n in ORDEM}, ensure_ascii=False, indent=2) + "\n")
+    teseu = Teseu(cerebro, contador, sementes[0], anotar, com_diario)
     teseu.memorias = dict(memorias)
     guardar_memorias("no_comeco")
     try:
-        sem_memoria = Teseu(cerebro, contador, sementes[0], anotar)
-        provar(sem_memoria, "prova_sem_memoria", PROVAS_SEM_MEMORIA,
+        sem_memoria = Teseu(cerebro, contador, sementes[0], anotar, com_diario)
+        provar(sem_memoria, "prova_sem_memoria", provas_antes,
                guardar_prova("provas_sem_memoria"))
-        for numero, semente in enumerate(sementes, 2):  # a vida 1 foi a do piloto
+        for numero, semente in enumerate(sementes, primeira_vida):
             print(f"--- vida {numero}, semente {semente}", flush=True)
             mundo = Mundo(semente, MUNDOS["invertido"])
             teseu.semente = semente
@@ -127,11 +137,16 @@ def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--nome", required=True)
+    a.add_argument("--diario", action="store_true")
     args = a.parse_args()
     pasta = RESULTADOS / args.nome
     if pasta.exists():
         a.error(f"{args.nome} já existe. Resultado antigo não se apaga: use outro nome.")
-    r = rodar(CerebroClaude(), pasta, ler_memorias(PILOTO / "memorias" / "depois_da_vida"))
+    if args.diario:
+        r = rodar(CerebroClaude(), pasta, dict.fromkeys(ORDEM, ""), SEMENTES_DO_DIARIO,
+                  com_diario=True, provas_antes=3, primeira_vida=1)
+    else:  # a vida 1 foi a do piloto
+        r = rodar(CerebroClaude(), pasta, ler_memorias(PILOTO / "memorias" / "depois_da_vida"))
     print(json.dumps({k: r[k] for k in ("tentativas", "consultas", "interrompido", "gasto")},
                      ensure_ascii=False, indent=2))
 
