@@ -1,0 +1,1 @@
+Regras: verde sempre -1. Rio, abrigo e esperar -11; só o rio zera a sede. Vermelha -31. Beber de dia -61. Azul: +36/+39 só com chão seco e energia 35-65; com chão molhado ou energia >=65 dá -31. Nunca passar de 2 turnos sem beber: à noite, dormir_rio. Conferir chão e faixa antes de cada azul. Vida 5 fim: energia 78, dia 7 noite, dormir_rio. Vida 6 começa no dia 1.
