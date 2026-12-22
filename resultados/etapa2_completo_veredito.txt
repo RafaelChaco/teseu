@@ -1,0 +1,16 @@
+1. sobrevive mais | etapa2_completo_h: {"vida_1": 11, "media_das_outras": 12.8, "todas_maiores": false, "cumpre": true}
+3. a nota sobe | etapa2_completo_h: {"antes": [1, 2, 5], "depois": [4, 4, 4], "todas_maiores": false, "cumpre": true}
+1. sobrevive mais | etapa2_completo_i: {"vida_1": 8, "media_das_outras": 17.5, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_completo_i: {"antes": [2, 3, 3], "depois": [4, 4, 4], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_completo_j: {"vida_1": 8, "media_das_outras": 21.0, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_completo_j: {"antes": [3, 3, 4], "depois": [5, 5, 5], "todas_maiores": true, "cumpre": true}
+1. sobrevive mais | etapa2_completo_k: {"vida_1": 5, "media_das_outras": 17.5, "todas_maiores": true, "cumpre": true}
+3. a nota sobe | etapa2_completo_k: {"antes": [4, 4, 2], "depois": [4, 4, 4], "todas_maiores": false, "cumpre": true}
+2. piora embaralhado | etapa2_completo_embaralhado_l e etapa2_completo_j: {"nota": [4.0, 5.0], "turnos": [11.8, 18.4], "quedas": 2}
+2. piora embaralhado | etapa2_completo_embaralhado_m e etapa2_completo_k: {"nota": [4.0, 4.0], "turnos": [11.4, 15.0], "quedas": 1}
+
+Embaralhado: 3 quedas de 4, não ficou claro
+1. sobrevive mais: cumpre
+2. piora embaralhado: NÃO cumpre
+3. a nota sobe: cumpre
+A etapa 2 NÃO cumpre o critério

@@ -39,7 +39,8 @@ SEMENTES_DO_DIARIO = (3001, 3002, 3003, 3004, 3005)
 PROVAS_NO_FIM = 3
 # Um turno só começa se depois dele ainda couberem o aviso do fim e as provas do fim.
 RESERVA = UMA_RODADA + UMA_RODADA + PROVAS_NO_FIM * PROVA
-APERTADO = {"five_hour": 0.80, "seven_day": 0.80}  # uso do plano em que o teste para sozinho
+# Uso do plano em que o teste para sozinho. O Rafael pediu para parar se a semana passar de 35%.
+APERTADO = {"five_hour": 0.80, "seven_day": 0.35}
 
 
 class PlanoApertado(Exception):
@@ -49,7 +50,7 @@ class PlanoApertado(Exception):
 def conferir_plano(aviso: dict | None) -> None:
     for janela, maximo in APERTADO.items():
         uso = ((aviso or {}).get("unifiedWindows") or {}).get(janela, {}).get("utilization") or 0
-        if uso >= maximo:
+        if uso > maximo:
             raise PlanoApertado(f"{janela} em {uso:.0%}")
 
 

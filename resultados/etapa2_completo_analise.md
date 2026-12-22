@@ -64,3 +64,13 @@ Em resumo: ele não separa uma causa da outra. Para isso, precisaria mudar uma c
 - São dois Teseus, e a contagem do esquecimento é uma leitura minha.
 - Falta medir este Teseu no mundo invertido e com as mensagens embaralhadas. A etapa 2 continua sem cumprir o critério.
 - O cético revisou o desenho, mas não estes resultados.
+
+## Correções depois da revisão do cético
+
+O cético revisou H e I em 22/12/2026. As tabelas, as citações e a contagem (1 e 0) bateram. Estas frases valem no lugar das de cima:
+
+- **"Só por causa da água" estava errado na conta.** Da subida de 1,33 ponto, 1,0 é da água. O resto vem de parar de arriscar: "esperar" sempre dá 1 em cada fruta. As respostas do fim são iguais às de um hábito fixo (esperar, beber com sede e dormir no abrigo), que também tira 4. A conclusão continua: nenhuma fruta foi aprendida.
+- **"O esquecimento diminuiu" não está demonstrado.** Menos partes disseram "nunca testado", 1 de 10 contra 4 de 10, mas isso sairia por acaso em cerca de 15% das vezes. As 4 eram todas de E, e H (1) ficou pior que D (0).
+- **"Ele lembra" era forte demais.** Mesmo com o diário inteiro à vista, 7 das 10 memórias finais trazem um fato falso. O planejamento de H cita azul no seco com energia 14 e 58, que nunca aconteceu. A crítica de I diz que a vida 5 acabou com sede 3; a sede era 1.
+- **Em H, uma parte sabia a azul.** Nas três provas, a visão indicou comer no molhado: "é a melhor ação". O planejamento e a ação não a seguiram. A lição estreita ("energia 1 a 4") é de três partes, não de H inteiro. A falha também está em juntar o que as partes sabem.
+- **Água:** o rótulo é o mesmo para os dois: "nota sim, regra não mostrada". A frase de I não liga o custo à noite mais do que as de H.
