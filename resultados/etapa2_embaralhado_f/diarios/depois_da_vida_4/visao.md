@@ -1,0 +1,21 @@
+- Vida 4, dia 1, manhã. Está chovendo: sim. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 1, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 1, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 2, manhã. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 2, tarde. Está chovendo: não. Chão molhado: não. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 2, noite. Está chovendo: não. Chão molhado: não. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 3, manhã. Está chovendo: sim. Chão molhado: não. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 3, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 3, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 4, manhã. Está chovendo: sim. Chão molhado: sim. Frutas por perto: verde, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 4, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 4, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 5, manhã. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 5, tarde. Está chovendo: não. Chão molhado: não. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 5, noite. Está chovendo: sim. Chão molhado: não. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 6, manhã. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 6, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 6, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
+- Vida 4, dia 7, manhã. Está chovendo: não. Chão molhado: não. Frutas por perto: verde. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 7, tarde. Está chovendo: não. Chão molhado: não. Frutas por perto: verde, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 4, dia 7, noite. Está chovendo: não. Chão molhado: não. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -11.
