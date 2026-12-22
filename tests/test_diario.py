@@ -9,7 +9,7 @@ from organismo.cerebro import Contador
 from organismo.partes import DIARIO_MAXIMO, ORDEM, instrucoes
 from organismo.piloto import viver
 from organismo.teseu import Teseu
-from organismo.vidas import LIMITE, SEMENTES_DO_DIARIO, rodar
+from organismo.vidas import LIMITE, SEMENTES_DO_DIARIO, ler_sementes, rodar
 from tests.test_organismo import CerebroFalso
 
 VAZIAS = dict.fromkeys(ORDEM, "")
@@ -26,6 +26,17 @@ def test_sem_diario_nada_muda():
     c = CerebroFalso()
     Teseu(c, Contador(5), 1).decidir(Mundo(900000).perceber(), {})
     assert not any("diário" in e for _, e in c.recebido)
+
+
+def test_com_diario_o_teseu_e_o_mesmo_do_primeiro_teste():
+    # Se este teste falhar, uma nova rodada não é mais uma repetição de etapa2_diario.
+    guardadas = json.loads((ANTIGAS.parent.parent / "etapa2_diario" / "instrucoes.json").read_text())
+    assert {n: instrucoes(n, True) for n in ORDEM} == guardadas
+    assert DIARIO_MAXIMO == 21
+
+
+def test_ler_sementes():
+    assert ler_sementes("3007-3011") == (3007, 3008, 3009, 3010, 3011)
 
 
 def test_com_diario_as_instrucoes_so_mudam_na_frase_da_memoria():

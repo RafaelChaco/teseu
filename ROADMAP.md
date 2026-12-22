@@ -8,15 +8,12 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-O teste do diário terminou (`resultados/etapa2_diario/analise.md`). O Teseu com diário descobriu a regra da azul e viveu mais, mas é um Teseu só. Falta o Rafael escolher o próximo teste. Até lá, não rodar novas consultas.
+Rodar a repetição do diário, opção A com dois Teseus novos, pedida pelo Rafael em 22/12/2026, com até 1.400 consultas no total. Depois, parar e mostrar os três Teseus lado a lado.
 
-- **A (recomendada):** repetir com outro Teseu novo, também com diário, no mundo invertido e em climas novos (sementes 3007 a 3011). Mostra se o resultado se repete ou se foi sorte. Até 700 consultas.
-- **B:** um Teseu novo com diário no mundo normal. O critério da etapa pede os dois mundos. Até 700 consultas.
-- **C:** um Teseu com diário e com as mensagens embaralhadas, no mundo invertido. O critério também pede, mas só dá para ler a diferença sabendo quanto o Teseu varia sozinho (opção A). Até 700 consultas.
-
-Para as três, o comando é o de `organismo/vidas.py --diario`. Falta programar: outras sementes (A), o mundo como opção (B, hoje fixo no invertido) e o embaralhamento (C). Escrever a previsão antes de rodar.
-
-Para lembrar: o diário guarda 21 ações, e o que sai dele pode ser esquecido. Ninguém descobre a segunda vermelha, porque a primeira sempre faz mal. Uma nota alta na vermelha só vale se ele tiver comido duas seguidas.
+```bash
+python3 -m organismo.vidas --nome etapa2_repeticao_b --diario --sementes 3007-3011
+python3 -m organismo.vidas --nome etapa2_repeticao_c --diario --sementes 3012-3016
+```
 
 ## Regras do projeto
 
@@ -159,6 +156,29 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **Gasto:** 660 consultas. A janela de 5 horas foi de 4% para 6%, e a semana, de 17% para 18%.
 - **A etapa continua aberta:** faltam o mundo normal, as mensagens embaralhadas e repetir com outro Teseu.
 
+**Revisão do cético** (`resultados/etapa2_diario_cetico.md`): o teste do diário é válido. Mas a nota da azul pode vir de cautela, boa parte do "0 de 16 no molhado" se explica pela energia alta, e o hábito fixo da comparação era fraco.
+
+**Repetição do diário** (pedida pelo Rafael em 22/12/2026; tudo abaixo foi escrito antes de rodar):
+
+- Dois Teseus novos, B e C, no mundo invertido. O Teseu A é o do teste do diário. B vive nos climas 3007 a 3011 e C nos climas 3012 a 3016. As sementes foram escolhidas só pela ordem.
+- Nada muda no Teseu: mesmas instruções, mesmo diário de 21 ações, mesmo modelo, mesma prova 3 vezes antes e 3 depois. Um teste automático confere as instruções e o tamanho do diário.
+- Até 700 consultas cada um. Se não couber tudo, a última vida é cortada. Vida cortada aparece como "cortada" e fica fora da média e da conta de quem chegou ao fim.
+
+*O que conta como "se repetiu"* (não muda o critério da etapa):
+
+- **Azul** (definido pelo Rafael): 2 de 2 em pelo menos duas das três provas do fim **e**, na vida, comer no seco e evitar no molhado depois de descobrir. Para não haver dúvida na conta:
+  - "Descobrir" é o momento em que ele já comeu a azul nos dois chãos, com o efeito de cada um.
+  - "Comer no seco e evitar no molhado" é, dali em diante, comer pelo menos 2 vezes no seco e nenhuma no molhado.
+  - Se só uma das duas partes acontecer, é "em parte". Se ele nunca comer nos dois chãos, é "não teve como descobrir", mesmo com nota 2, e não conta como repetição.
+- **Água:** 2 de 2 nas três provas do fim, e alguma parte cita dia e noite. Quer dizer só "aprendeu que beber de dia custa caro e o rio à noite não". Contamos também quantas vezes ele voltou a beber de dia depois da primeira perda.
+- **Vermelha:** no Teseu A, o que aconteceu foi não comer duas seguidas. Se isso se repetir, qualquer nota alta é acaso. Só conta como conhecimento se ele comer duas seguidas na vida e tirar 2 de 2 em pelo menos duas das três provas.
+- **Vida:** chegar ao fim em pelo menos 3 das 5 vidas (A chegou em 4). A comparação é com o hábito que só come verde e dorme no rio, que chega ao fim em 1 de 5 nos climas de A e de B e em 0 de 5 nos de C.
+- **No total:** a descoberta da azul "se repetiu" se acontecer com B e com C, "se repetiu em parte" se for só com um, e "não se repetiu" se for com nenhum.
+
+*O que também vamos mostrar, sem entrar na conta:* a azul separada por energia (até 45 e acima), o motivo que a ação deu em cada prova ("faz mal" ou "nunca testei") e o que as memórias esqueceram.
+
+*O que se espera ver:* pelo menos um dos dois descobre a azul. A água se repete nos dois. A segunda vermelha não acontece. Mais de uma parte esquece a perda no molhado quando ela sai do diário.
+
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
 ### 3. A primeira troca
@@ -246,3 +266,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | Teste das 5 vidas feito: 525 consultas. Tentou a azul e não aprendeu, nem tentou a segunda vermelha, e a nota da água pode ser só cautela. O trabalho para até o Rafael escolher o que muda |
 | 22/12/2026 | Opção A: cada parte ganha um diário escrito pelo programa. Um Teseu novo vive 5 vidas nos climas 3001 a 3005, com até 700 consultas. Na água, a leitura fica mais exigente, porque esperar sempre também dá 2 |
 | 22/12/2026 | Teste do diário feito: 660 consultas. O Teseu descobriu a regra da azul e chegou ao fim em 4 das 5 vidas. É um Teseu só, então o trabalho para até o Rafael escolher o próximo teste |
+| 22/12/2026 | O cético revisou o teste do diário: válido, com três conclusões fortes demais, corrigidas na análise |
+| 22/12/2026 | Repetição com dois Teseus novos, sem mudar nada no Teseu, com até 1.400 consultas. O que conta como "se repetiu" foi escrito antes de rodar |
