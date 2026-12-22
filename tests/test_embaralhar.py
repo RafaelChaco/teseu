@@ -112,7 +112,7 @@ def test_para_se_o_plano_ficar_apertado(tmp_path):
 
 
 def test_embaralhado_com_diario_completo(tmp_path):
-    r = rodar(Numerado(acao="esperar"), tmp_path / "ec", VAZIAS, range(900001, 900004),
+    r = rodar(Numerado(acao="esperar"), tmp_path / "ec", VAZIAS, range(900001, 900006),
               com_diario=True, provas_antes=0, primeira_vida=1, embaralhar=True,
               diario_completo=True)
     assert r["interrompido"] is None and r["embaralhado"] and r["diario_completo"]
