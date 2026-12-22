@@ -39,5 +39,5 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `mundo/jogadores.py`: os quatro jogadores e os atalhos
 - `mundo/prova.py`: a prova que mede se alguém conhece as regras
 - `mundo/relatorio.py`: roda as vidas e a prova e compara com o critério
-- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`) e o piloto (`piloto.py`)
+- `organismo/`: as cinco partes (`partes.py`), a consulta à IA (`cerebro.py`), a conversa (`teseu.py`), o piloto (`piloto.py`) e as 5 vidas (`vidas.py`)
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões

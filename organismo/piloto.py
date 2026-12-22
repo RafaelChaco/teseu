@@ -37,15 +37,17 @@ def olhar_regras(regras: Regras, mundo: Mundo, p, acao: str) -> dict:
     return visto
 
 
-def viver(teseu: Teseu, mundo: Mundo, reserva: int = RESERVA) -> list[dict]:
+def viver(teseu: Teseu, mundo: Mundo, reserva: int = RESERVA, onde: dict | None = None
+          ) -> list[dict]:
     turnos = []
     while not mundo.acabou and teseu.contador.restantes >= reserva:
-        p, turno = mundo.perceber(), mundo.turno
-        decisao = teseu.decidir(p, {"fase": "vida", "turno": turno})
+        p, turno, ultima_fruta = mundo.perceber(), mundo.turno, mundo.ultima_fruta
+        decisao = teseu.decidir(p, {"fase": "vida", **(onde or {}), "turno": turno})
         regras = olhar_regras(mundo.regras, mundo, p, decisao["acao"])
         mundo.agir(decisao["acao"])
         turnos.append({"turno": turno, "dia": p.dia, "periodo": p.periodo,
-                       "chao_molhado": p.chao_molhado, "frutas": p.frutas, "sede": p.sede,
+                       "chao_molhado": p.chao_molhado, "frutas": p.frutas,
+                       "ultima_fruta": ultima_fruta, "sede": p.sede,
                        "energia_antes": p.energia, "acao": decisao["acao"],
                        "variacao": mundo.ultima_variacao, "energia_depois": mundo.energia,
                        "quem_decidiu": decisao["quem_decidiu"], "regras": regras})
