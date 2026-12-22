@@ -1,0 +1,5 @@
+- Vida 1, dia 1, manhã. Energia: 100 de 100. Turnos sem beber: 0. Ação: comer_verde. A energia mudou -1.
+- Vida 1, dia 1, tarde. Energia: 99 de 100. Turnos sem beber: 1. Ação: esperar. A energia mudou -11.
+- Vida 1, dia 1, noite. Energia: 88 de 100. Turnos sem beber: 2. Ação: dormir_rio. A energia mudou -11.
+- Vida 1, dia 2, manhã. Energia: 77 de 100. Turnos sem beber: 0. Ação: comer_vermelha. A energia mudou -31.
+- Vida 1, dia 2, tarde. Energia: 46 de 100. Turnos sem beber: 1. Ação: beber. A energia mudou -61.
