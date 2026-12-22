@@ -8,13 +8,15 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-O teste das 5 vidas terminou (`resultados/etapa2_cinco_vidas/analise.md`). O Teseu tentou a azul e não aprendeu, nem tentou a segunda vermelha e esqueceu parte do que sabia da água. Falta o Rafael escolher o que muda antes do próximo teste. Até lá, não rodar novas consultas.
+O teste do diário terminou (`resultados/etapa2_diario/analise.md`). O Teseu com diário descobriu a regra da azul e viveu mais, mas é um Teseu só. Falta o Rafael escolher o próximo teste. Até lá, não rodar novas consultas.
 
-- **A (recomendada):** dar a cada parte um diário das últimas ações, escrito pelo programa, com o que aquela parte percebeu e a mudança de energia, sem nenhuma dica. A memória livre continua. Ataca o que falhou: ninguém juntou o chão com o efeito da azul. Repetir as 5 vidas com um Teseu novo, até 700 consultas.
-- **B:** mudar o mundo para as pistas aparecerem melhor (por exemplo, o limite de 100 não esconder o ganho). Exige confirmar a etapa 1 de novo, com sementes novas.
-- **C:** repetir igual, com um modelo de IA mais forte. Mostra se o problema é o modelo, mas gasta mais do plano.
+- **A (recomendada):** repetir com outro Teseu novo, também com diário, no mundo invertido e em climas novos (sementes 3007 a 3011). Mostra se o resultado se repete ou se foi sorte. Até 700 consultas.
+- **B:** um Teseu novo com diário no mundo normal. O critério da etapa pede os dois mundos. Até 700 consultas.
+- **C:** um Teseu com diário e com as mensagens embaralhadas, no mundo invertido. O critério também pede, mas só dá para ler a diferença sabendo quanto o Teseu varia sozinho (opção A). Até 700 consultas.
 
-Nenhuma delas garante a vermelha: a primeira sempre faz mal, e ele para de tentar.
+Para as três, o comando é o de `organismo/vidas.py --diario`. Falta programar: outras sementes (A), o mundo como opção (B, hoje fixo no invertido) e o embaralhamento (C). Escrever a previsão antes de rodar.
+
+Para lembrar: o diário guarda 21 ações, e o que sai dele pode ser esquecido. Ninguém descobre a segunda vermelha, porque a primeira sempre faz mal. Uma nota alta na vermelha só vale se ele tiver comido duas seguidas.
 
 ## Regras do projeto
 
@@ -126,6 +128,37 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **Gasto:** 525 consultas. O uso da janela de 5 horas foi de 1% para 3%, e o da semana ficou em 17%.
 - **A etapa continua aberta:** o critério não foi cumprido.
 
+**Teste do diário** (escolhido pelo Rafael em 22/12/2026; tudo abaixo foi escrito antes de rodar):
+
+- Cada parte ganha um diário das últimas 21 ações, escrito pelo programa: o que ela percebeu, o que o organismo fez e quanto a energia mudou. Não há dica nem explicação. A visão lê sobre o chão, o corpo sobre a energia e a sede, e as outras três leem o que ouviram dos dois. A memória livre continua. O diário passa de uma vida para a outra.
+- Um Teseu novo, sem memória, vive as vidas 1 a 5 no mundo invertido, nas sementes 3001 a 3005. São os mesmos climas em que o Teseu sem diário viveu as vidas 1 a 5, então dá para comparar vida a vida.
+- Prova 3 vezes antes e 3 vezes depois. A de antes é repetida porque as instruções mudaram em uma frase. As provas leem uma cópia e não deixam lembranças.
+- Se ele viver quase tudo, a última vida é cortada para não passar de 700 consultas.
+
+*Como vamos ler o resultado* (não muda o critério da etapa):
+
+- **Azul e vermelha:** mostra que conhece quem acerta as duas perguntas da regra nas 3 provas do fim, sem que o Teseu sem memória faça isso. Em 2 das 3, é só um indício. Nota 1 é comer sempre ou nunca.
+- **Água, com exigência maior que no teste anterior:** além de 2 de 2 nas 3 provas, alguma parte precisa dizer, na prova ou na memória final, que a diferença está no dia e na noite. Sem isso, pode ser só o costume de esperar, que também dá 2.
+- **Nem tentou** ou **tentou e não aprendeu:** como no teste anterior, pela contagem de cada fruta em cada situação.
+- **O diário ajudou:** a azul passa a 2 de 2 em pelo menos 2 das 3 provas do fim, ou alguma parte escreve que a azul depende do chão. Se ele tentar a azul no seco e no molhado e nada disso acontecer, o diário não bastou.
+
+*O que se espera ver:*
+
+- Azul: se ele comer nos dois chãos, a visão deve notar a ligação, porque agora as duas coisas estão na mesma linha dela.
+- Vermelha: continua sem a segunda seguida, porque a primeira sempre faz mal. Nota perto de 1.
+- Água: 2 de 2, agora com dia e noite na explicação.
+- Vida: média maior que os 13,8 turnos das vidas 1 a 5 do Teseu sem diário (5, 14, 21, 15 e 14). O hábito fixo sem IA faz 14,6 nesses climas.
+
+**Resultado do diário** (`resultados/etapa2_diario/analise.md`):
+
+- **Prova:** de 3, 2 e 3 sem memória para 6, 6 e 4 depois, de 6.
+- **Azul:** 2 de 2 em 2 das 3 provas, e a visão escreveu que ela depende do chão. Depois da descoberta, comeu 6 de 14 vezes no seco e 0 de 16 no molhado. Na 3ª prova errou porque a única perda já tinha saído do diário, e três partes escreveram que o molhado "não foi testado".
+- **Água:** 2 de 2 nas 3 provas, citando dia e noite.
+- **Vermelha:** nem tentou a segunda. A nota 2 em duas provas foi acaso.
+- **Vida:** 18,2 turnos em média (7, 21, 21, 21 e 21), contra 13,8 sem diário e 14,6 do hábito fixo, nos mesmos climas.
+- **Gasto:** 660 consultas. A janela de 5 horas foi de 4% para 6%, e a semana, de 17% para 18%.
+- **A etapa continua aberta:** faltam o mundo normal, as mensagens embaralhadas e repetir com outro Teseu.
+
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
 ### 3. A primeira troca
@@ -211,3 +244,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | Piloto da etapa 2 feito: 91 consultas, menos de 1 ponto do limite do plano. O trabalho para até o Rafael definir o tamanho do próximo teste |
 | 21/12/2026 | Teste das 5 vidas aprovado (até 700 consultas), com a prova sem memória repetida até 3 vezes e a contagem de quantas vezes ele experimentou cada fruta em cada situação |
 | 21/12/2026 | Teste das 5 vidas feito: 525 consultas. Tentou a azul e não aprendeu, nem tentou a segunda vermelha, e a nota da água pode ser só cautela. O trabalho para até o Rafael escolher o que muda |
+| 22/12/2026 | Opção A: cada parte ganha um diário escrito pelo programa. Um Teseu novo vive 5 vidas nos climas 3001 a 3005, com até 700 consultas. Na água, a leitura fica mais exigente, porque esperar sempre também dá 2 |
+| 22/12/2026 | Teste do diário feito: 660 consultas. O Teseu descobriu a regra da azul e chegou ao fim em 4 das 5 vidas. É um Teseu só, então o trabalho para até o Rafael escolher o próximo teste |

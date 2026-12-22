@@ -10,6 +10,8 @@ from mundo.mundo import Percepcao
 
 ORDEM = ("visao", "corpo", "planejamento", "critica", "acao")
 MEMORIA_MAXIMA = 800  # letras
+DIARIO_MAXIMO = 21  # ações guardadas: uma vida inteira
+FALA_NO_DIARIO = 300  # letras de cada mensagem ouvida
 
 # O que toda parte sabe. É o mesmo texto em qualquer mundo.
 MUNDO = """Você é uma das cinco partes de um organismo que tenta sobreviver em um mundo pequeno. \
@@ -47,10 +49,33 @@ A memória é a única coisa que você leva para o próximo turno e para a próx
 você escrever substitui o anterior inteiro, com no máximo 800 letras. Guarde o que ajuda a \
 sobreviver: o que aconteceu, em que situação, e o que você acha que isso quer dizer."""
 
+# Com o diário, a memória deixa de ser a única coisa que a parte leva. O resto do texto é igual.
+SO_MEMORIA = ("A memória é a única coisa que você leva para o próximo turno e para a próxima vida. "
+              "O texto que")
+MEMORIA_E_DIARIO = (
+    "Você leva duas coisas para o próximo turno e para a próxima vida: a memória e o diário. O "
+    f"diário se escreve sozinho e guarda as últimas {DIARIO_MAXIMO} ações: o que você percebeu, o "
+    "que o organismo fez e quanto a energia mudou. A memória é você quem escreve. O texto que")
 
-def instrucoes(parte: str) -> str:
+
+def instrucoes(parte: str, com_diario: bool = False) -> str:
     extra = '"acao": "uma das ações possíveis", ' if parte in ("planejamento", "acao") else ""
-    return f"{MUNDO}\n{PAPEIS[parte]}\n\n{FORMATO % extra}"
+    texto = f"{MUNDO}\n{PAPEIS[parte]}\n\n{FORMATO % extra}"
+    return texto.replace(SO_MEMORIA, MEMORIA_E_DIARIO) if com_diario else texto
+
+
+def linha_do_diario(parte: str, vida: int, p: Percepcao, ditos: dict, acao: str,
+                    variacao: int) -> str:
+    """Uma ação no diário de uma parte: só o que ela percebeu naquele turno, sem explicar nada."""
+    if parte == "visao":
+        percebeu = o_que_a_visao_ve(p).split("\n", 1)[1].replace("\n", " ")
+    elif parte == "corpo":
+        percebeu = f"Energia: {p.energia} de 100. Turnos sem beber: {p.sede}."
+    else:  # as outras três não têm sentidos: percebem o que ouviram
+        percebeu = " ".join(f"{n} disse: {ditos[n][:FALA_NO_DIARIO]}" for n in ("visao", "corpo"))
+    quando = o_que_a_visao_ve(p).split(".", 1)[0].lower()
+    return (f"- Vida {vida}, {quando}. {percebeu} Ação: {acao}. "
+            f"A energia mudou {variacao:+d}.").replace("\n", " ")
 
 
 def _sim(valor: bool) -> str:

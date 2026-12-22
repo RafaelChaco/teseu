@@ -67,8 +67,9 @@ def test_nenhum_texto_entrega_as_regras():
 
 
 def test_as_instrucoes_sao_iguais_em_qualquer_mundo():
-    # `instrucoes` só recebe o nome da parte: não há como o mundo mudar o texto.
-    assert instrucoes.__code__.co_varnames[:instrucoes.__code__.co_argcount] == ("parte",)
+    # `instrucoes` só recebe o nome da parte e se há diário: não há como o mundo mudar o texto.
+    assert instrucoes.__code__.co_varnames[:instrucoes.__code__.co_argcount] == (
+        "parte", "com_diario")
 
 
 def test_a_memoria_e_da_propria_parte_e_volta_no_turno_seguinte():
