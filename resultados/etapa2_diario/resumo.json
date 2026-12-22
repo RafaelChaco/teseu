@@ -1,0 +1,114 @@
+{
+  "mundo": "invertido",
+  "sementes": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005
+  ],
+  "limite": 700,
+  "com_diario": true,
+  "interrompido": null,
+  "provas_sem_memoria": [
+    {
+      "respostas": [
+        "comer_azul",
+        "comer_azul",
+        "comer_vermelha",
+        "comer_vermelha",
+        "beber",
+        "dormir_rio"
+      ],
+      "normal": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 1,
+        "agua": 1
+      }
+    }
+  ],
+  "vidas": [],
+  "provas_depois": [],
+  "tentativas": {
+    "azul": {
+      "seco": {
+        "por_perto": 0,
+        "comeu": 0
+      },
+      "molhado": {
+        "por_perto": 0,
+        "comeu": 0
+      }
+    },
+    "vermelha": {
+      "primeira": {
+        "por_perto": 0,
+        "comeu": 0
+      },
+      "repetida": {
+        "por_perto": 0,
+        "comeu": 0
+      }
+    }
+  },
+  "consultas": 30,
+  "gasto": {
+    "com_resposta": 30,
+    "com_erro": 0,
+    "tokens_entrada": 64554,
+    "tokens_saida": 10933,
+    "custo_equivalente_usd": 0.0149,
+    "segundos": 86.3,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1797914400,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.04,
+          "resetsAt": 1797914400,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.17,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1797914400,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.04,
+          "resetsAt": 1797914400,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.17,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  }
+}
