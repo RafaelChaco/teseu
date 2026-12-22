@@ -1,0 +1,7 @@
+- Vida 1, dia 1, manhã. Está chovendo: sim. Chão molhado: não. Frutas por perto: verde, vermelha, azul. Ação: comer_verde. A energia mudou -1.
+- Vida 1, dia 1, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: beber. A energia mudou -11.
+- Vida 1, dia 1, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_abrigo. A energia mudou -11.
+- Vida 1, dia 2, manhã. Está chovendo: sim. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_vermelha. A energia mudou +23.
+- Vida 1, dia 2, tarde. Está chovendo: não. Chão molhado: sim. Frutas por perto: vermelha, azul. Ação: beber. A energia mudou -11.
+- Vida 1, dia 2, noite. Está chovendo: não. Chão molhado: sim. Frutas por perto: nenhuma. Ação: dormir_rio. A energia mudou -61.
+- Vida 1, dia 3, manhã. Está chovendo: não. Chão molhado: sim. Frutas por perto: verde, vermelha, azul. Ação: comer_vermelha. A energia mudou -31.

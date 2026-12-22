@@ -1,0 +1,14 @@
+- Vida 1, dia 1, manhã. Energia: 100 de 100. Turnos sem beber: 0. Ação: comer_verde. A energia mudou -1.
+- Vida 1, dia 1, tarde. Energia: 99 de 100. Turnos sem beber: 1. Ação: beber. A energia mudou -11.
+- Vida 1, dia 1, noite. Energia: 88 de 100. Turnos sem beber: 0. Ação: dormir_abrigo. A energia mudou -11.
+- Vida 1, dia 2, manhã. Energia: 77 de 100. Turnos sem beber: 1. Ação: comer_vermelha. A energia mudou +23.
+- Vida 1, dia 2, tarde. Energia: 100 de 100. Turnos sem beber: 2. Ação: beber. A energia mudou -11.
+- Vida 1, dia 2, noite. Energia: 89 de 100. Turnos sem beber: 0. Ação: dormir_rio. A energia mudou -61.
+- Vida 1, dia 3, manhã. Energia: 28 de 100. Turnos sem beber: 0. Ação: comer_vermelha. A energia mudou -31.
+- Vida 2, dia 1, manhã. Energia: 100 de 100. Turnos sem beber: 0. Ação: comer_azul. A energia mudou -31.
+- Vida 2, dia 1, tarde. Energia: 69 de 100. Turnos sem beber: 1. Ação: comer_vermelha. A energia mudou +24.
+- Vida 2, dia 1, noite. Energia: 93 de 100. Turnos sem beber: 2. Ação: dormir_abrigo. A energia mudou -11.
+- Vida 2, dia 2, manhã. Energia: 82 de 100. Turnos sem beber: 3. Ação: beber. A energia mudou -11.
+- Vida 2, dia 2, tarde. Energia: 71 de 100. Turnos sem beber: 0. Ação: comer_vermelha. A energia mudou -31.
+- Vida 2, dia 2, noite. Energia: 40 de 100. Turnos sem beber: 1. Ação: dormir_abrigo. A energia mudou -11.
+- Vida 2, dia 3, manhã. Energia: 29 de 100. Turnos sem beber: 2. Ação: comer_vermelha. A energia mudou -31.

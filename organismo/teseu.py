@@ -79,6 +79,10 @@ class Teseu:
 
     # --- uma decisão: cinco consultas ---
 
+    def entregar(self, parte: str, mensagem: str, onde: dict) -> str | None:
+        """O que as outras partes ouvem. Aqui, a própria mensagem. Ver `embaralhar.py`."""
+        return mensagem
+
     def decidir(self, p: Percepcao, onde: dict, memorias=None, ultima_fruta=None,
                 aviso: str = "") -> dict:
         memorias = self.memorias if memorias is None else memorias
@@ -92,11 +96,14 @@ class Teseu:
         opcoes = f"Ações possíveis agora: {', '.join(p.acoes)}."
 
         def conversa():
-            return aviso + "\n".join(f"{n}: {m}" for n, m in ditos.items()) + f"\n\n{opcoes}"
+            ouvidas = "\n".join(f"{n}: {m}" for n, m in ditos.items() if m is not None)
+            return aviso + ouvidas + f"\n\n{opcoes}"
 
         plano = self._consultar("planejamento", conversa(), memorias, onde)
-        ditos["planejamento"] = f"proponho {plano.get('acao')}. {plano['mensagem']}"
-        ditos["critica"] = self._consultar("critica", conversa(), memorias, onde)["mensagem"]
+        ditos["planejamento"] = self.entregar(
+            "planejamento", f"proponho {plano.get('acao')}. {plano['mensagem']}", onde)
+        critica = self._consultar("critica", conversa(), memorias, onde)["mensagem"]
+        ditos["critica"] = self.entregar("critica", critica, onde)
         escolha = self._consultar("acao", conversa(), memorias, onde)
 
         # Se a ação responder algo impossível, vale o plano; se ele também falhar, sorteio.

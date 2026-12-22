@@ -83,3 +83,14 @@ Nos três Teseus, toda vida depois da primeira foi mais longa que a primeira. Ma
 - São três Teseus, todos no mundo invertido, e cada um viveu em climas diferentes.
 - As 3 provas de cada Teseu saem da mesma memória. Mostram que a resposta é estável, não valem como três Teseus.
 - O cético revisou o teste A, mas não estes resultados.
+
+## Correções depois da revisão do cético
+
+O cético revisou B e C em 22/12/2026. As contas, os vereditos e as citações bateram. Quatro frases acima estavam fortes demais. O texto original fica como estava, e estas valem no lugar:
+
+- **"C guardou a regra sem ajuda do diário" está errado.** A linha da perda saiu do diário, mas a regra continuou lá, nas falas da visão que o diário copia: "Pela regra aprendida (chão molhado: azul dá -31)". A memória e o diário levaram a regra juntos, e o teste não separa os dois.
+- **"Mesmo sabendo do custo, eles bebem" só vale para parte dos goles.** Dos quatro goles depois da primeira perda, no da vida 2 de C todas as partes sabiam. No da vida 5 de B, a crítica chamou o -61 de "dado inventado". No da vida 4 de A, a ação dizia que beber de dia "ainda não foi testado", embora duas partes tivessem o -61 na memória. No da vida 5 de C, só a visão ainda tinha o -61, e não avisou. O problema maior é a informação não chegar a quem decide.
+- **O "sim" de C na água é mais fraco do que parece.** Ele levou a perda de novo um turno antes de morrer, logo antes das provas.
+- **B, vida 3: a noite no abrigo só adiantou a morte.** Refazendo a vida com o rio no lugar do abrigo, ele viveria só 1 turno a mais.
+
+A visão de C também terminou com uma regra errada, que a prova não pega: "chão seco ou chuva -> comer azul". Com chuva e chão molhado, a azul faz mal.
