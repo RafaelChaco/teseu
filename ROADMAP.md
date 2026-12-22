@@ -8,16 +8,20 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-Rodar os dois testes aprovados pelo Rafael em 22/12/2026, um depois do outro, com até 1.400 consultas cada. Se um falhar ou o limite do plano ficar apertado, parar e avisar. No fim, dizer se a etapa 2 cumpre o critério, com `python3 -m organismo.criterio`. O cético já revisou o desenho (`resultados/etapa2_normal_embaralhado_cetico.md`), e o texto abaixo já traz as correções.
+**Parado em 22/12/2026, esperando o Rafael.** O teste do mundo normal terminou (`resultados/etapa2_normal_analise.md`), e a nota não subiu nos dois Teseus. A regra dele era parar se um teste falhasse. O teste das mensagens embaralhadas está aprovado e pronto, mas não começou.
+
+A etapa 2 já não cumpre o critério, porque a nota precisava subir nos dois mundos e ficou igual em E. As mensagens embaralhadas não mudam esse veredito, mas ainda respondem se a conversa entre as partes importa.
+
+- **A (recomendada):** rodar as mensagens embaralhadas como está escrito abaixo. Até 1.400 consultas. Só o Rafael libera.
+- **B:** pular esse teste e mudar o Teseu para ele não perder os resultados que já viu. Deixa de ser o mesmo Teseu, e as comparações recomeçam, inclusive nos dois mundos.
 
 ```bash
-# Teste do mundo normal (Teseus D e E)
-python3 -m organismo.vidas --nome etapa2_normal_d --diario --mundo normal --sementes 3007-3011
-python3 -m organismo.vidas --nome etapa2_normal_e --diario --mundo normal --sementes 3012-3016
-# Teste das mensagens embaralhadas (Teseus F e G)
 python3 -m organismo.vidas --nome etapa2_embaralhado_f --diario --embaralhar --sementes 3007-3011
 python3 -m organismo.vidas --nome etapa2_embaralhado_g --diario --embaralhar --sementes 3012-3016
+python3 -m organismo.criterio   # a conta do critério, depois dos dois
 ```
+
+Próximas sementes livres: 3017 em diante.
 
 ## Regras do projeto
 
@@ -205,6 +209,13 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - *Cuidado:* sem memória, um Teseu já acerta bastante aqui, por bom senso. As 12 provas sem memória feitas até hoje dão em média 3,25 de 6 no mundo normal, e a azul sai 2 de 2 em 4 delas. Mesmo a metade da vida pode sair por sorte: jogadores simulados que não aprendem passam nela em 15% a 31% das vezes. Por isso mostramos também o motivo que a ação dá. Por isso a nota só conta como subida se comparada com a do próprio Teseu antes de viver.
 - *O que se espera ver:* a nota sobe nos dois, com a água indo de 1 para 2 (ele passa a dormir no abrigo). A vermelha é descoberta em pelo menos um dos dois. A primeira vida é curta, porque ele começa dormindo no rio, e as seguintes são mais longas.
 
+**Resultado do teste do mundo normal** (`resultados/etapa2_normal_analise.md`):
+
+- **Nota:** D subiu de 3,0 para 5,0. E ficou igual, 3,7 antes e depois. A frase "sobe nos dois mundos" não se cumpre.
+- **Vida:** subiu nos dois (de 12 para 14,8 e de 7 para 14,2), mas nenhum chegou ao fim.
+- **Água:** os dois aprenderam. **Azul:** D em parte; E esqueceu que já tinha comido e não testou no molhado. **Vermelha:** ninguém aprendeu, mesmo provando os dois casos.
+- **Gasto:** 1.085 consultas. A semana do plano foi de 20% para 21%.
+
 **Teste das mensagens embaralhadas** (Teseus F e G; escrito antes de rodar):
 
 - Dois Teseus novos no mundo invertido. F vive nos climas de B, e G nos de C.
@@ -317,3 +328,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | O cético revisou o teste do diário: válido, com três conclusões fortes demais, corrigidas na análise |
 | 22/12/2026 | Repetição com dois Teseus novos, sem mudar nada no Teseu, com até 1.400 consultas. O que conta como "se repetiu" foi escrito antes de rodar |
 | 22/12/2026 | Repetição feita com dois Teseus: 1.095 consultas. A azul se repetiu em parte e a sobrevivência não se repetiu. O trabalho para até o Rafael escolher o próximo teste |
+| 22/12/2026 | Teste do mundo normal feito com 1.085 consultas. A nota subiu em D e ficou igual em E, então a etapa 2 não cumpre o critério. O trabalho para antes das mensagens embaralhadas, até o Rafael decidir |
