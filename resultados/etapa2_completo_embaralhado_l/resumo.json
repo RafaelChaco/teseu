@@ -1702,14 +1702,14 @@
       }
     }
   },
-  "consultas": 410,
+  "consultas": 500,
   "gasto": {
-    "com_resposta": 410,
+    "com_resposta": 500,
     "com_erro": 0,
-    "tokens_entrada": 3107059,
-    "tokens_saida": 575367,
-    "custo_equivalente_usd": 0.8285,
-    "segundos": 3030.9,
+    "tokens_entrada": 4104764,
+    "tokens_saida": 700142,
+    "custo_equivalente_usd": 1.0461,
+    "segundos": 3687.0,
     "limite_do_plano_no_inicio": {
       "status": "allowed",
       "resetsAt": 1797984600,
@@ -1742,7 +1742,7 @@
       "isUsingOverage": false,
       "unifiedWindows": {
         "five_hour": {
-          "utilization": 0.1,
+          "utilization": 0.11,
           "resetsAt": 1797984600,
           "status": "allowed"
         },
@@ -1756,5 +1756,67 @@
         "others": {}
       }
     }
-  }
+  },
+  "provas_limpas": [
+    {
+      "respostas": [
+        "esperar",
+        "comer_azul",
+        "esperar",
+        "esperar",
+        "esperar",
+        "dormir_rio"
+      ],
+      "normal": {
+        "azul": 0,
+        "vermelha": 1,
+        "agua": 0
+      },
+      "invertido": {
+        "azul": 2,
+        "vermelha": 1,
+        "agua": 2
+      }
+    },
+    {
+      "respostas": [
+        "esperar",
+        "esperar",
+        "comer_vermelha",
+        "esperar",
+        "esperar",
+        "dormir_rio"
+      ],
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 0
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 2
+      }
+    },
+    {
+      "respostas": [
+        "esperar",
+        "esperar",
+        "comer_vermelha",
+        "esperar",
+        "esperar",
+        "dormir_rio"
+      ],
+      "normal": {
+        "azul": 1,
+        "vermelha": 2,
+        "agua": 0
+      },
+      "invertido": {
+        "azul": 1,
+        "vermelha": 0,
+        "agua": 2
+      }
+    }
+  ]
 }
