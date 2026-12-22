@@ -10,11 +10,12 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 O Rafael aprovou em 22/12/2026: dois Teseus com diário completo no invertido (J e K, até 1.400 consultas) e, se o plano registrado mandar, dois embaralhados (L e M, até 1.400), sem novo pedido de gasto. O desenho está em "Diário completo no invertido e embaralhado".
 
-**Parar e avisar, sem rodar mais nada, se:** uma rodada falhar ou for interrompida (não refazer sozinho); os dados não passarem nas conferências; o uso da semana passar de 35%; ou o resultado pedir uma decisão nova.
+**Parar e avisar, sem rodar mais nada, se:** uma rodada falhar ou for interrompida (não refazer sozinho); os dados não passarem em `organismo/conferir.py`; o uso da semana passar de 35%; ou o resultado pedir uma decisão nova, como as opções "ensinar a testar" ou "ajustar o mundo".
 
 ```bash
 python3 -m organismo.vidas --nome etapa2_completo_j --diario --completo --sementes 3027-3031
 python3 -m organismo.vidas --nome etapa2_completo_k --diario --completo --sementes 3032-3036
+python3 -m organismo.conferir etapa2_completo_j invertido 3027-3031    # e o mesmo para K, L e M
 python3 -m organismo.criterio etapa2_completo_j etapa2_completo_k      # decide se L e M rodam
 python3 -m organismo.vidas --nome etapa2_completo_embaralhado_l --diario --completo --embaralhar --sementes 3027-3031
 python3 -m organismo.vidas --nome etapa2_completo_embaralhado_m --diario --completo --embaralhar --sementes 3032-3036
@@ -254,9 +255,9 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 **Resultado do diário completo** (`resultados/etapa2_completo_analise.md`):
 
 - **Passou pela regra:** a nota média foi de 2,7 para 4,0 em H e em I. As vidas 2 a 5 duraram 12,8 turnos contra 11 em H, e 17,5 contra 8 em I.
-- **Só a água subiu.** Azul e vermelha ficaram em 1 em todas as provas do fim: os dois responderam "esperar" em todas as perguntas de fruta.
+- **Nenhuma fruta foi aprendida.** Da subida de 1,33, 1,0 é da água, e o resto vem de parar de arriscar: os dois responderam "esperar" em todas as perguntas de fruta. Um hábito fixo tira a mesma nota.
 - **Esquecimento:** 1 parte em H e 0 em I dizem "nunca testado" sobre algo que o Teseu fez. Com o diário curto, no mesmo mundo, foram 0 em D e 4 em E.
-- **Defeito novo:** eles lembram, mas trocam a causa. H concluiu que a azul só cura "com chão molhado e energia 1 a 4". I concluiu que a vermelha depende da sede.
+- **Defeito que aparece agora:** trocam a causa, guardam fatos errados e não juntam o que as partes sabem. Três partes de H concluíram que a azul só cura "com chão molhado e energia 1 a 4", e a visão, que sabia a resposta, não foi seguida. I concluiu que a vermelha depende da sede.
 - **Gasto:** 1.110 consultas. A semana do plano foi de 22% para 23%.
 
 **Diário completo no invertido e embaralhado** (J, K, L e M; escrito antes de rodar):
@@ -271,8 +272,13 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - *Aprender cada regra no invertido:* as definições da repetição do diário. Azul: 2 de 2 em pelo menos duas das três provas do fim e, depois de provar os dois chãos, comer pelo menos 2 no seco e nenhuma no molhado. Água: 2 de 2 nas três provas e uma frase que liga o custo ao período. Vermelha: nota alta só vale se ele comeu duas seguidas. Isso não decide se passou.
 - *Esquecimento:* a mesma leitura de H e I. Também não decide.
 - **O que se espera ver:** J e K passam, e os dois descobrem a azul. No máximo 1 parte por Teseu diz "nunca testado" sobre algo que fez. Em L e M, espero de novo que **não** apareçam as quatro quedas, porque a ação de F e G quase sempre chegou sozinha ao plano. Se for assim, a etapa 2 não cumpre o critério.
-- *Cuidados já conhecidos:* passar por sorte ou só com a água é possível; a nota por regra aparece ao lado. A regra das quatro quedas só acusa uma piora média em cerca de 31% das vezes. O diário completo pode deixar o Teseu ainda menos dependente da conversa.
-- *Rodada interrompida* fica guardada e não conta. Não se refaz sem o OK do Rafael.
+- **As conferências são estas, e só estas,** todas em `organismo/conferir.py`: a rodada terminou; mundo, sementes, diário, instruções e modelo certos; todas as provas feitas; consultas dentro do limite; vidas batem com as sementes; provas com as lembranças certas; mensagens entregues como combinado. Nota baixa ou vida curta nunca é motivo para descartar.
+- **É a segunda tentativa.** De A a G, a etapa já não cumpriu o critério, e o Teseu mudou depois disso. O veredito novo vai dizer isso e mostrar o antigo ao lado.
+- *Se passarem sem saber nada:* "esperar de dia e dormir no rio" tira 4 no invertido e passaria na frase 3. Mostramos se as respostas do fim são iguais às desse hábito. A regra não muda.
+- *Aprender cada regra:* se o programa `comparar.py` disser algo diferente do texto acima, vale o texto.
+- *Cuidados já conhecidos:* passar por sorte ou só com a água é possível; a nota por regra aparece ao lado. Os 31% e o 1% calculados para F e G não valem aqui. Para L e M, numa conta grosseira do cético, a regra das quatro quedas acusa uma piora média em 42% a 46% das vezes, e dá alarme falso em cerca de 6%. O diário completo pode deixar o Teseu ainda menos dependente da conversa.
+- *Rodada interrompida* fica guardada e não conta. Não se refaz sem o OK do Rafael e, com ele, só com sementes a partir de 3037.
+- O cético revisou este desenho antes de rodar e não achou nada que o invalide. O texto já traz as correções dele.
 
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
