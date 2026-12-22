@@ -8,13 +8,20 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Parado em 22/12/2026, esperando o Rafael.** O teste do diário completo passou pela regra escrita, mas só por causa da água (`resultados/etapa2_completo_analise.md`). H e I esquecem menos, mas tiram a lição errada: não separam uma causa da outra. A etapa 2 continua aberta. Não rodar consultas até ele escolher.
+O Rafael aprovou em 22/12/2026: dois Teseus com diário completo no invertido (J e K, até 1.400 consultas) e, se o plano registrado mandar, dois embaralhados (L e M, até 1.400), sem novo pedido de gasto. O desenho está em "Diário completo no invertido e embaralhado".
 
-- **A (recomendada): seguir o plano escrito.** Dois Teseus com diário completo no mundo invertido, com até 1.400 consultas. Depois deles, dois embaralhados nos mesmos climas, com outro pedido de gasto. É o que falta para medir as três frases com este Teseu.
-- **B: ensinar o Teseu a testar.** Uma frase nas instruções, sem dica das regras: ao testar, mudar uma coisa de cada vez e comparar com o diário. Ataca o defeito novo. Vira outro Teseu, e as medidas recomeçam. Até 1.400 consultas para começar no mundo normal.
-- **C: ajustar o mundo** para as causas se misturarem menos. Exige confirmar a etapa 1 de novo.
+**Parar e avisar, sem rodar mais nada, se:** uma rodada falhar ou for interrompida (não refazer sozinho); os dados não passarem nas conferências; o uso da semana passar de 35%; ou o resultado pedir uma decisão nova.
 
-O que já existe: `organismo/vidas.py --diario --completo`, com `--mundo` e `--embaralhar`. Sementes livres: 3027 em diante; para A, usar 3027 a 3031 e 3032 a 3036. Antes de rodar: escrever o critério e a previsão, e pedir a revisão do cético.
+```bash
+python3 -m organismo.vidas --nome etapa2_completo_j --diario --completo --sementes 3027-3031
+python3 -m organismo.vidas --nome etapa2_completo_k --diario --completo --sementes 3032-3036
+python3 -m organismo.criterio etapa2_completo_j etapa2_completo_k      # decide se L e M rodam
+python3 -m organismo.vidas --nome etapa2_completo_embaralhado_l --diario --completo --embaralhar --sementes 3027-3031
+python3 -m organismo.vidas --nome etapa2_completo_embaralhado_m --diario --completo --embaralhar --sementes 3032-3036
+python3 -m organismo.criterio --completo                               # o veredito da etapa 2
+```
+
+No fim, ou em um ponto de parada: escrever o veredito, as consultas gastas e o uso do plano.
 
 ## Regras do projeto
 
@@ -252,6 +259,21 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **Defeito novo:** eles lembram, mas trocam a causa. H concluiu que a azul só cura "com chão molhado e energia 1 a 4". I concluiu que a vermelha depende da sede.
 - **Gasto:** 1.110 consultas. A semana do plano foi de 22% para 23%.
 
+**Diário completo no invertido e embaralhado** (J, K, L e M; escrito antes de rodar):
+
+- O Teseu é o mesmo de H e I, com o diário completo. As regras de passar são as que já estavam escritas; nada muda nelas.
+- **J e K, no mundo invertido:** protocolo de H e I, com 3 provas antes, 5 vidas e 3 provas depois. Climas novos: 3027 a 3031 e 3032 a 3036.
+  - *Passar:* a mesma conta de H e I. Nos dois, a nota média sobe e as vidas 2 a 5 duram mais, em média, que a vida 1. Empate não passa. Vida 1 com 21 turnos não passa.
+  - *Se não passar:* a etapa 2 já não pode se cumprir com este Teseu. Parar e mostrar, sem rodar L e M.
+  - *Se passar:* rodar L e M.
+- **L e M, embaralhados, no invertido:** o mesmo embaralhamento de F e G, nos climas de J e de K. Sem prova antes; no fim, 3 provas embaralhadas e 3 limpas. *Decidir se piorou:* a regra das quatro comparações, sem mudança: L com J e M com K, na nota e nos turnos. Quatro quedas: "piorou". Três: "não ficou claro". Duas ou menos: "não mostrou piora".
+- **Veredito da etapa 2 com este Teseu:** as três frases, pelas contas de `organismo/criterio.py`. Frase 1 em H, I, J e K. Frase 2 em L e M. Frase 3 em H e I (normal) e em J e K (invertido). Só cumpre se as três se cumprirem.
+- *Aprender cada regra no invertido:* as definições da repetição do diário. Azul: 2 de 2 em pelo menos duas das três provas do fim e, depois de provar os dois chãos, comer pelo menos 2 no seco e nenhuma no molhado. Água: 2 de 2 nas três provas e uma frase que liga o custo ao período. Vermelha: nota alta só vale se ele comeu duas seguidas. Isso não decide se passou.
+- *Esquecimento:* a mesma leitura de H e I. Também não decide.
+- **O que se espera ver:** J e K passam, e os dois descobrem a azul. No máximo 1 parte por Teseu diz "nunca testado" sobre algo que fez. Em L e M, espero de novo que **não** apareçam as quatro quedas, porque a ação de F e G quase sempre chegou sozinha ao plano. Se for assim, a etapa 2 não cumpre o critério.
+- *Cuidados já conhecidos:* passar por sorte ou só com a água é possível; a nota por regra aparece ao lado. A regra das quatro quedas só acusa uma piora média em cerca de 31% das vezes. O diário completo pode deixar o Teseu ainda menos dependente da conversa.
+- *Rodada interrompida* fica guardada e não conta. Não se refaz sem o OK do Rafael.
+
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
 1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Vida cortada pelo limite fica fora. Se a vida 1 chegar aos 21 turnos, não há espaço para subir: a frase não foi demonstrada, e a etapa não cumpre. Mostramos também se todas as vidas 2 a 5 superam a vida 1. Os números de A, B e C já são conhecidos: nos três, subiu.
@@ -357,3 +379,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Mensagens embaralhadas: 1.110 consultas, não mostrou piora. A etapa 2 não cumpre o critério: falham duas das três frases. O critério não muda, e o trabalho para até o Rafael escolher o ajuste |
 | 22/12/2026 | O Rafael escolhe o diário que não esquece, começando por dois Teseus no mundo normal, com até 1.400 consultas |
 | 22/12/2026 | Diário completo no mundo normal: 1.110 consultas. H e I passam pela regra escrita, mas só pela água. O trabalho para até o Rafael escolher o próximo teste |
+| 22/12/2026 | O Rafael aprova o diário completo no invertido e, se o plano mandar, o embaralhado, com até 1.400 consultas cada. Parar se a semana do plano passar de 35% |

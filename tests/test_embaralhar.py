@@ -106,5 +106,22 @@ def test_para_se_o_plano_ficar_apertado(tmp_path):
     assert (tmp_path / "p" / "resumo.json").exists()
     conferir_plano(None)
     conferir_plano({"unifiedWindows": {"five_hour": {"utilization": 0.5}}})
-    with pytest.raises(Exception, match="seven_day"):
-        conferir_plano({"unifiedWindows": {"seven_day": {"utilization": 0.9}}})
+    conferir_plano({"unifiedWindows": {"seven_day": {"utilization": 0.35}}})
+    with pytest.raises(Exception, match="seven_day"):  # o pedido foi parar se passar de 35%
+        conferir_plano({"unifiedWindows": {"seven_day": {"utilization": 0.36}}})
+
+
+def test_embaralhado_com_diario_completo(tmp_path):
+    r = rodar(Numerado(acao="esperar"), tmp_path / "ec", VAZIAS, range(900001, 900004),
+              com_diario=True, provas_antes=0, primeira_vida=1, embaralhar=True,
+              diario_completo=True)
+    assert r["interrompido"] is None and r["embaralhado"] and r["diario_completo"]
+    todas = [json.loads(x) for x in (tmp_path / "ec" / "conversas.jsonl").read_text().splitlines()]
+    total = sum(len(v["turnos"]) for v in r["vidas"])
+    assert total > 21
+    for c in todas:
+        if c["fase"].startswith("prova"):  # as duas provas leem o diário inteiro
+            assert c["entrada"].count("\n- Vida ") == total
+    acoes = [c for c in todas if c["fase"] == "vida" and c["parte"] == "acao"]
+    for i, c in enumerate(acoes, 1):  # e o plano verdadeiro do turno não chega
+        assert f"<planejamento {i}>" not in c["entrada"] and f"<critica {i}>" not in c["entrada"]

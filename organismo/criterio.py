@@ -2,6 +2,7 @@
 
     python3 -m organismo.criterio                    # as três frases, do Teseu A ao G
     python3 -m organismo.criterio nome_1 nome_2      # só as frases 1 e 3, nestes Teseus
+    python3 -m organismo.criterio --completo         # as três frases, com o diário completo
 
 Não consulta nenhuma IA: só lê o que já está em `resultados/`.
 """
@@ -14,6 +15,9 @@ from organismo.vidas import RESULTADOS
 A, B, C = "etapa2_diario", "etapa2_repeticao_b", "etapa2_repeticao_c"
 D, E = "etapa2_normal_d", "etapa2_normal_e"
 PARES = (("etapa2_embaralhado_f", B), ("etapa2_embaralhado_g", C))  # mesmo clima
+# O Teseu do diário completo: H e I no mundo normal, J e K no invertido, L e M embaralhados.
+H, I, J, K = (f"etapa2_completo_{x}" for x in "hijk")
+PARES_COMPLETO = (("etapa2_completo_embaralhado_l", J), ("etapa2_completo_embaralhado_m", K))
 FIM = 21
 
 
@@ -76,13 +80,14 @@ def frases_1_e_3(nomes) -> dict[str, list]:
 
 
 def main() -> None:
-    if len(sys.argv) > 1:
+    completo = sys.argv[1:] == ["--completo"]
+    if len(sys.argv) > 1 and not completo:
         for frase, lista in frases_1_e_3(sys.argv[1:]).items():
             print(f"{frase}: {'cumpre' if all(x is True for x in lista) else 'NÃO cumpre'}")
         return
-    frases = frases_1_e_3((A, B, C, D, E))
+    frases = frases_1_e_3((H, I, J, K) if completo else (A, B, C, D, E))
     total = 0
-    for embaralhado, normal in PARES:
+    for embaralhado, normal in PARES_COMPLETO if completo else PARES:
         conta = quedas(ler(embaralhado), ler(normal))
         total += conta["quedas"]
         print(f"2. piora embaralhado | {embaralhado} e {normal}: {json.dumps(conta)}")
