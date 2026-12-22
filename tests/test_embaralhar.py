@@ -123,5 +123,8 @@ def test_embaralhado_com_diario_completo(tmp_path):
         if c["fase"].startswith("prova"):  # as duas provas leem o diário inteiro
             assert c["entrada"].count("\n- Vida ") == total
     acoes = [c for c in todas if c["fase"] == "vida" and c["parte"] == "acao"]
-    for i, c in enumerate(acoes, 1):  # e o plano verdadeiro do turno não chega
-        assert f"<planejamento {i}>" not in c["entrada"] and f"<critica {i}>" not in c["entrada"]
+    for c in acoes[1:]:  # e o plano verdadeiro do turno não chega
+        falas = conversa(c["entrada"])
+        turno = int(falas.split("<visao ")[1].split(">")[0])  # a visão é sempre a verdadeira
+        ouvidas = [int(falas.split(f"<{p} ")[1].split(">")[0]) for p in ("planejamento", "critica")]
+        assert max(ouvidas) < turno
