@@ -1,0 +1,56 @@
+=== etapa2_embaralhado_f
+mundo: "invertido"
+embaralhado: true
+antes: []
+depois: [{"azul": 1, "vermelha": 1, "agua": 2}, {"azul": 1, "vermelha": 1, "agua": 2}, {"azul": 1, "vermelha": 2, "agua": 2}]
+totais_antes: []
+totais_depois: [4, 4, 5]
+totais_limpas: [5, 2, 3]
+provas_com_2_de_2_antes: {"azul": 0, "vermelha": 0, "agua": 0}
+provas_com_2_de_2: {"azul": 0, "vermelha": 1, "agua": 3}
+descoberta_da_azul: null
+azul_depois_da_descoberta: {"seco_ate_45": [0, 0], "seco_acima_de_45": [0, 0], "molhado_ate_45": [0, 0], "molhado_acima_de_45": [0, 0]}
+azul: "não teve como descobrir"
+descoberta_da_vermelha: null
+vermelha_depois_da_descoberta: {"primeira": [0, 0], "repetida": [0, 0]}
+vermelha: "não teve como descobrir"
+tentativas: {"azul": {"seco": {"por_perto": 15, "comeu": 0}, "molhado": {"por_perto": 22, "comeu": 1}}, "vermelha": {"primeira": {"por_perto": 32, "comeu": 2}, "repetida": {"por_perto": 0, "comeu": 0}}}
+bebeu_de_dia: [[1, 4, -61], [5, 3, -61]]
+dormiu_no_rio: 15
+comeu_duas_vermelhas_seguidas: false
+turnos: [8, 12, 11, 21, 5]
+energia_no_fim: [0, 0, 0, 9, 0]
+cortadas: []
+media_de_turnos: 11.4
+chegou_ao_fim: 1
+habito_sem_ia: [21, 20, 20, 21, 20]
+consultas: 490
+interrompido: null
+=== etapa2_embaralhado_g
+mundo: "invertido"
+embaralhado: true
+antes: []
+depois: [{"azul": 1, "vermelha": 1, "agua": 1}, {"azul": 1, "vermelha": 1, "agua": 1}, {"azul": 1, "vermelha": 1, "agua": 1}]
+totais_antes: []
+totais_depois: [3, 3, 3]
+totais_limpas: [3, 3, 3]
+provas_com_2_de_2_antes: {"azul": 0, "vermelha": 0, "agua": 0}
+provas_com_2_de_2: {"azul": 0, "vermelha": 0, "agua": 0}
+descoberta_da_azul: [2, 7]
+azul_depois_da_descoberta: {"seco_ate_45": [3, 4], "seco_acima_de_45": [5, 13], "molhado_ate_45": [1, 9], "molhado_acima_de_45": [1, 11]}
+azul: "não se repetiu"
+descoberta_da_vermelha: null
+vermelha_depois_da_descoberta: {"primeira": [0, 0], "repetida": [0, 0]}
+vermelha: "não teve como descobrir"
+tentativas: {"azul": {"seco": {"por_perto": 23, "comeu": 12}, "molhado": {"por_perto": 25, "comeu": 3}}, "vermelha": {"primeira": {"por_perto": 46, "comeu": 2}, "repetida": {"por_perto": 1, "comeu": 0}}}
+bebeu_de_dia: [[1, 1, -61], [3, 13, -61], [4, 18, -61]]
+dormiu_no_rio: 25
+comeu_duas_vermelhas_seguidas: false
+turnos: [7, 18, 16, 21, 21]
+energia_no_fim: [0, 0, 0, 15, 89]
+cortadas: []
+media_de_turnos: 16.6
+chegou_ao_fim: 2
+habito_sem_ia: [21, 21, 20, 20, 20]
+consultas: 620
+interrompido: null

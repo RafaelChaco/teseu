@@ -8,20 +8,15 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Parado em 22/12/2026, esperando o Rafael.** O teste do mundo normal terminou (`resultados/etapa2_normal_analise.md`), e a nota não subiu nos dois Teseus. A regra dele era parar se um teste falhasse. O teste das mensagens embaralhadas está aprovado e pronto, mas não começou.
+**A etapa 2 continua aberta: os testes terminaram e ela não cumpre o critério** (`resultados/etapa2_embaralhado_analise.md`, no fim, e `resultados/etapa2_veredito.txt`). Sobreviver mais: cumpre. Piorar embaralhado: não cumpre. Nota subir nos dois mundos: não cumpre, porque E ficou igual. O critério não muda. Falta o Rafael escolher o ajuste. Até lá, não rodar consultas.
 
-A etapa 2 já não cumpre o critério, porque a nota precisava subir nos dois mundos e ficou igual em E. As mensagens embaralhadas não mudam esse veredito, mas ainda respondem se a conversa entre as partes importa.
+O defeito que mais se repete: as partes reescrevem a memória a cada turno e perdem ou distorcem o que já viveram. O diário guarda só as últimas 21 ações.
 
-- **A (recomendada):** rodar as mensagens embaralhadas como está escrito abaixo. Até 1.400 consultas. Só o Rafael libera.
-- **B:** pular esse teste e mudar o Teseu para ele não perder os resultados que já viu. Deixa de ser o mesmo Teseu, e as comparações recomeçam, inclusive nos dois mundos.
+- **A (recomendada): um diário que não esquece.** Cada parte passa a ler todas as ações das 5 vidas (até 105 linhas), sem nenhuma dica. Ataca o defeito direto. Vira outro Teseu, então as três frases precisam ser medidas de novo. Começar por dois Teseus no mundo normal, onde a nota falhou, com até 1.400 consultas e climas novos. As entradas ficam maiores e gastam um pouco mais do plano por consulta.
+- **B: ajustar o mundo** para as pistas aparecerem melhor. Hoje a energia para em 100 e esconde ganhos. Exige confirmar a etapa 1 de novo.
+- **C: usar um modelo de IA mais forte,** sem mudar o Teseu. Gasta mais do plano.
 
-```bash
-python3 -m organismo.vidas --nome etapa2_embaralhado_f --diario --embaralhar --sementes 3007-3011
-python3 -m organismo.vidas --nome etapa2_embaralhado_g --diario --embaralhar --sementes 3012-3016
-python3 -m organismo.criterio   # a conta do critério, depois dos dois
-```
-
-Próximas sementes livres: 3017 em diante.
+Antes de rodar qualquer opção: escrever o critério e a previsão, e pedir a revisão do cético. Próximas sementes livres: 3017 em diante. As contas prontas: `organismo/comparar.py` e `organismo/criterio.py` (os nomes dos Teseus estão no começo do arquivo).
 
 ## Regras do projeto
 
@@ -228,6 +223,13 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - Se a ação responder algo impossível, vale o plano verdadeiro, como sempre valeu no Teseu. Em A, B e C isso nunca aconteceu. Aqui contamos quantas vezes acontece.
 - *O que se espera ver:* piora, mas menor do que parece, porque a ação ainda vê tudo pela visão e pelo corpo e tem memória e diário próprios. A maior queda deve ser em turnos vividos.
 
+**Resultado das mensagens embaralhadas** (`resultados/etapa2_embaralhado_analise.md`):
+
+- **Não mostrou piora:** 2 quedas de 4. F tirou 4,3 contra 4,0 de B e viveu 11,4 turnos contra 13,4. G tirou 3,0 contra 5,0 de C e viveu 16,6 contra 14,0.
+- **Por quê:** a ação percebe que as mensagens são velhas e chega sozinha ao mesmo plano em 84% dos turnos.
+- **Pista não prevista:** embaralhados, F e G não acertaram a azul em nenhuma das 6 provas; A, B e C acertaram em 8 de 9. Não é conclusão.
+- **Gasto:** 1.110 consultas. A semana do plano foi de 21% para 22%.
+
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
 1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Vida cortada pelo limite fica fora. Se a vida 1 chegar aos 21 turnos, não há espaço para subir: a frase não foi demonstrada, e a etapa não cumpre. Mostramos também se todas as vidas 2 a 5 superam a vida 1. Os números de A, B e C já são conhecidos: nos três, subiu.
@@ -329,3 +331,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Repetição com dois Teseus novos, sem mudar nada no Teseu, com até 1.400 consultas. O que conta como "se repetiu" foi escrito antes de rodar |
 | 22/12/2026 | Repetição feita com dois Teseus: 1.095 consultas. A azul se repetiu em parte e a sobrevivência não se repetiu. O trabalho para até o Rafael escolher o próximo teste |
 | 22/12/2026 | Teste do mundo normal feito com 1.085 consultas. A nota subiu em D e ficou igual em E, então a etapa 2 não cumpre o critério. O trabalho para antes das mensagens embaralhadas, até o Rafael decidir |
+| 22/12/2026 | O Rafael libera as mensagens embaralhadas, com até 1.400 consultas, sabendo que o veredito da etapa 2 não muda |
+| 22/12/2026 | Mensagens embaralhadas: 1.110 consultas, não mostrou piora. A etapa 2 não cumpre o critério: falham duas das três frases. O critério não muda, e o trabalho para até o Rafael escolher o ajuste |
