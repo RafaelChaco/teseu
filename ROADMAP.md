@@ -8,7 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-Rodar os dois testes aprovados pelo Rafael em 22/12/2026, um depois do outro, com até 1.400 consultas cada. Se um falhar ou o limite do plano ficar apertado, parar e avisar. No fim, dizer se a etapa 2 cumpre o critério.
+Rodar os dois testes aprovados pelo Rafael em 22/12/2026, um depois do outro, com até 1.400 consultas cada. Se um falhar ou o limite do plano ficar apertado, parar e avisar. No fim, dizer se a etapa 2 cumpre o critério, com `python3 -m organismo.criterio`. O cético já revisou o desenho (`resultados/etapa2_normal_embaralhado_cetico.md`), e o texto abaixo já traz as correções.
 
 ```bash
 # Teste do mundo normal (Teseus D e E)
@@ -201,7 +201,8 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
   - **Vermelha:** 2 de 2 em pelo menos duas das três provas e, depois de já ter comido uma primeira e uma repetida, comer pelo menos 2 primeiras e nenhuma repetida. No mundo normal dá para descobrir, porque a primeira faz bem.
   - **Água:** 2 de 2 nas três provas do fim, e alguma parte cita dia e noite.
   - Sem ter provado os dois casos, é "não teve como descobrir", mesmo com nota alta.
-- *Cuidado:* sem memória, um Teseu já acerta bastante aqui, por bom senso. As 11 provas sem memória feitas até hoje dão em média 3,3 de 6 no mundo normal, e a azul sai 2 de 2 em 4 delas. Por isso a nota só conta como subida se comparada com a do próprio Teseu antes de viver.
+  - Na azul e na vermelha, a metade da prova não conta se o próprio Teseu já tirava 2 de 2 em duas ou mais das três provas de antes.
+- *Cuidado:* sem memória, um Teseu já acerta bastante aqui, por bom senso. As 12 provas sem memória feitas até hoje dão em média 3,25 de 6 no mundo normal, e a azul sai 2 de 2 em 4 delas. Mesmo a metade da vida pode sair por sorte: jogadores simulados que não aprendem passam nela em 15% a 31% das vezes. Por isso mostramos também o motivo que a ação dá. Por isso a nota só conta como subida se comparada com a do próprio Teseu antes de viver.
 - *O que se espera ver:* a nota sobe nos dois, com a água indo de 1 para 2 (ele passa a dormir no abrigo). A vermelha é descoberta em pelo menos um dos dois. A primeira vida é curta, porque ele começa dormindo no rio, e as seguintes são mais longas.
 
 **Teste das mensagens embaralhadas** (Teseus F e G; escrito antes de rodar):
@@ -210,16 +211,21 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - **O que é embaralhar:** quem ouve o planejamento ou a crítica recebe uma mensagem antiga daquela mesma parte, sorteada, com semente registrada, entre as que ela disse nos turnos anteriores das vidas deste Teseu. A crítica ouve um plano antigo, e a ação ouve um plano e uma crítica antigos. No primeiro turno da primeira vida não há mensagem antiga, e as duas ficam caladas.
 - A visão e o corpo continuam verdadeiros. As instruções, as memórias e os diários não mudam, e ninguém é avisado do embaralhamento.
 - Não há prova antes: sem vida, não existe mensagem antiga para embaralhar, e um Teseu sem memória é igual aos anteriores. No fim, são 3 provas embaralhadas e 3 limpas, com as mensagens verdadeiras. As limpas mostram se ele aprendeu menos ou só se atrapalha na hora de responder. Só as embaralhadas entram na conta.
-- *Como decidir se piorou:* quatro comparações com o Teseu do mesmo clima (F com B, G com C): a média das 3 provas do fim e a média de turnos vividos. "Piorou" se as quatro caírem. "Não ficou claro" se caírem três. "Não piorou" se caírem duas ou menos. Empate não conta como queda. Se embaralhar não fizesse diferença, as quatro cairiam por sorte em cerca de 6% das vezes.
+- *Como decidir se piorou:* quatro comparações com o Teseu do mesmo clima (F com B, G com C): a média das 3 provas do fim e a média de turnos vividos. "Piorou" se as quatro caírem. "Não ficou claro" se caírem três. "Não mostrou piora" se caírem duas ou menos. Empate não conta como queda. Se a última vida de um Teseu for cortada pelo limite, ela sai da conta dos dois do par.
+- *A regra é dura de propósito.* B já tem os piores números dos três, então F precisa ficar abaixo do pior Teseu já visto. Sem efeito nenhum, as quatro quedas aconteceriam em cerca de 1% das vezes. Mas uma piora média (1 ponto e 3 turnos) só seria acusada em cerca de 31%; uma grande (2 pontos e 8 turnos), em 92%.
+- *O que não dá para concluir:* se não mostrar piora, isso não prova que a conversa não importa, porque visão e corpo também sugerem ações, e elas continuam verdadeiras. Se piorar, pode ser confusão: cerca de metade dos planos antigos propõe algo impossível naquela hora.
+- Se a ação responder algo impossível, vale o plano verdadeiro, como sempre valeu no Teseu. Em A, B e C isso nunca aconteceu. Aqui contamos quantas vezes acontece.
 - *O que se espera ver:* piora, mas menor do que parece, porque a ação ainda vê tudo pela visão e pelo corpo e tem memória e diário próprios. A maior queda deve ser em turnos vividos.
 
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
-1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Se a vida 1 chegar aos 21 turnos, não há espaço para subir, e isso conta como "não dá para medir". Os números de A, B e C já são conhecidos: nos três, subiu.
+1. *"O Teseu sobrevive mais do que no começo, também em situações novas":* em cada Teseu, a média de turnos das vidas 2 a 5 é maior que a da vida 1. Cada vida tem um clima que ele nunca viu. Vale para A, B, C, D e E. Vida cortada pelo limite fica fora. Se a vida 1 chegar aos 21 turnos, não há espaço para subir: a frase não foi demonstrada, e a etapa não cumpre. Mostramos também se todas as vidas 2 a 5 superam a vida 1. Os números de A, B e C já são conhecidos: nos três, subiu.
 2. *"Piora com as mensagens embaralhadas":* "piorou", pela regra acima. "Não ficou claro" não cumpre.
 3. *"A nota da prova sobe em relação à feita antes da primeira vida, nos dois mundos":* em cada Teseu, a média das 3 provas depois é maior que a das 3 antes, em A, B, C (invertido, já conhecido: subiu nos três) e em D e E (normal). Mostramos também se todas as provas depois superam todas as de antes.
 
-A etapa só cumpre o critério se as três frases se cumprirem.
+A etapa só cumpre o critério se as três frases se cumprirem. A conta está programada em `organismo/criterio.py`.
+
+*Chance de sorte, sem aprender nada, com D e E juntos:* cerca de 12% a 23% na frase 1 e 16% na frase 3. Isso não muda o critério, mas aparece ao lado do resultado.
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 

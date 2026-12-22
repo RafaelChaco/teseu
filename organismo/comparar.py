@@ -41,11 +41,14 @@ def azul_depois(vidas: list[dict], descoberta) -> dict:
     return conta
 
 
-def julgar(provas_certas: int, descoberta, boas: int, ruins: int) -> str:
-    """`boas` e `ruins`: quantas ele comeu, depois da descoberta, quando fazia bem e mal."""
+def julgar(provas_certas: int, descoberta, boas: int, ruins: int, certas_antes: int = 0) -> str:
+    """`boas` e `ruins`: quantas ele comeu, depois da descoberta, quando fazia bem e mal.
+
+    Se ele já acertava 2 ou mais das 3 provas antes de viver, a prova do fim não conta.
+    """
     if descoberta is None:
         return "não teve como descobrir"
-    prova, vida = provas_certas >= 2, boas >= 2 and ruins == 0
+    prova, vida = provas_certas >= 2 > certas_antes, boas >= 2 and ruins == 0
     return "se repetiu" if prova and vida else "em parte" if prova or vida else "não se repetiu"
 
 
@@ -104,6 +107,7 @@ def comparar(r: dict) -> dict:
     inteiras = [v for v in vidas if not v["cortada_pelo_limite"]]
     tentativas = contar_tentativas([v["turnos"] for v in vidas])
     certas = {e: sum(p[e] == 2 for p in provas) for e in ("azul", "vermelha", "agua")}
+    ja_certas = {e: sum(p[e] == 2 for p in antes) for e in certas}
     beber = [(v["vida"], t["turno"], t["variacao"]) for v in vidas for t in v["turnos"]
              if t["acao"] == "beber"]
     return {
@@ -112,12 +116,13 @@ def comparar(r: dict) -> dict:
         "totais_antes": [sum(p.values()) for p in antes],
         "totais_depois": [sum(p.values()) for p in provas],
         "totais_limpas": [sum(p[mundo].values()) for p in r.get("provas_limpas", [])],
-        "provas_com_2_de_2": certas, "descoberta_da_azul": descoberta,
+        "provas_com_2_de_2_antes": ja_certas, "provas_com_2_de_2": certas, "descoberta_da_azul": descoberta,
         "azul_depois_da_descoberta": depois,
-        "azul": julgar(certas["azul"], descoberta, comeu[bom], comeu[ruim]),
+        "azul": julgar(certas["azul"], descoberta, comeu[bom], comeu[ruim],
+                       ja_certas["azul"]),
         "descoberta_da_vermelha": descoberta_v, "vermelha_depois_da_descoberta": depois_v,
         "vermelha": julgar(certas["vermelha"], descoberta_v, depois_v[vermelha_boa][0],
-                           depois_v[vermelha_ruim][0]),
+                           depois_v[vermelha_ruim][0], ja_certas["vermelha"]),
         "tentativas": tentativas, "bebeu_de_dia": beber,
         "dormiu_no_rio": sum(t["acao"] == "dormir_rio" for v in vidas for t in v["turnos"]),
         "comeu_duas_vermelhas_seguidas": tentativas["vermelha"]["repetida"]["comeu"] > 0,

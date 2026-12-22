@@ -33,6 +33,12 @@ def test_julgar(certas, descoberta, seco, molhado, esperado):
     assert julgar(certas, descoberta, seco, molhado) == esperado
 
 
+def test_quem_ja_acertava_antes_nao_ganha_a_metade_da_prova():
+    assert julgar(3, (1, 0), 2, 0, certas_antes=2) == "em parte"
+    assert julgar(3, (1, 0), 2, 1, certas_antes=2) == "não se repetiu"
+    assert julgar(3, (1, 0), 2, 0, certas_antes=1) == "se repetiu"
+
+
 def test_descoberta_pede_os_dois_chaos():
     def vida(n, *chaos):
         return {"vida": n, "turnos": [{"turno": i, "acao": "comer_azul", "chao_molhado": m}
