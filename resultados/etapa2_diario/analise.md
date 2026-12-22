@@ -67,3 +67,13 @@ Com diário, chegou ao fim em 4 das 5 vidas, com 75, 59, 49 e 39 de energia. Sem
 - O diário põe o chão e o efeito na mesma linha da visão. Isso facilita essa regra. É uma mudança no organismo, não uma prova de que ele raciocina melhor.
 - Só o mundo invertido foi testado. O critério da etapa pede os dois.
 - O agente cético não revisou este teste.
+
+## Correções depois da revisão do cético (22/12/2026)
+
+O texto acima ficou como foi escrito. A revisão completa está em `resultados/etapa2_diario_cetico.md`. O que muda:
+
+- **Azul:** ele descobriu a ligação com o chão durante a vida, mas no fim só o planejamento ainda guardava a perda no molhado. As duas notas 2 vieram em parte da cautela com o que "nunca foi testado". A nota sozinha não prova conhecimento.
+- **0 de 16 no molhado:** 14 dessas vezes foram com energia acima de 45, e nessa faixa ele também não comeu no seco. Com energia até 45: 6 de 7 no seco e 0 de 2 no molhado.
+- **Hábito fixo:** o jogador da tabela também bebe de dia. O hábito que só come verde e dorme no rio vive 20,8 turnos em média, mais que o Teseu (18,2), mas chega ao fim em 1 das 5 vidas, contra 4.
+- **Água:** o Teseu sem diário também tirou 2, então isso não vem do diário. A frase justa é "aprendeu que beber de dia custa 61 e que o rio à noite não".
+- **O diário ajudou?** Com um Teseu de cada tipo, não dá para afirmar. E a visão ganhou duas coisas de uma vez: memória e a mudança de energia.

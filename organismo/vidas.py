@@ -2,6 +2,7 @@
 
     python3 -m organismo.vidas --nome etapa2_cinco_vidas          # o Teseu do piloto, sem diário
     python3 -m organismo.vidas --nome etapa2_diario --diario      # um Teseu novo, com diário
+    python3 -m organismo.vidas --nome outro --diario --sementes 3007-3011   # em outros climas
 
 Ordem: provas de um Teseu sem memória, as 5 vidas e 3 provas do Teseu que viveu. As provas
 usam uma cópia das memórias, e o programa confere cada vez que nada mudou.
@@ -134,16 +135,28 @@ def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE
     return r
 
 
+def ler_sementes(texto: str) -> tuple[int, ...]:
+    """"3007-3011" vira (3007, 3008, 3009, 3010, 3011)."""
+    primeira, ultima = map(int, texto.split("-"))
+    if ultima < primeira:
+        raise ValueError("a última semente vem antes da primeira")
+    return tuple(range(primeira, ultima + 1))
+
+
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--nome", required=True)
     a.add_argument("--diario", action="store_true")
+    a.add_argument("--sementes", type=ler_sementes, default=SEMENTES_DO_DIARIO,
+                   help="climas das vidas, só com --diario. Exemplo: 3007-3011")
     args = a.parse_args()
+    if args.sementes != SEMENTES_DO_DIARIO and not args.diario:
+        a.error("--sementes só vale com --diario")
     pasta = RESULTADOS / args.nome
     if pasta.exists():
         a.error(f"{args.nome} já existe. Resultado antigo não se apaga: use outro nome.")
     if args.diario:
-        r = rodar(CerebroClaude(), pasta, dict.fromkeys(ORDEM, ""), SEMENTES_DO_DIARIO,
+        r = rodar(CerebroClaude(), pasta, dict.fromkeys(ORDEM, ""), args.sementes,
                   com_diario=True, provas_antes=3, primeira_vida=1)
     else:  # a vida 1 foi a do piloto
         r = rodar(CerebroClaude(), pasta, ler_memorias(PILOTO / "memorias" / "depois_da_vida"))
