@@ -8,7 +8,13 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-Rodar o teste das 5 vidas (`organismo/vidas.py`), aprovado pelo Rafael em 21/12/2026 com até 700 consultas. Depois, parar e mostrar o resultado.
+O teste das 5 vidas terminou (`resultados/etapa2_cinco_vidas/analise.md`). O Teseu tentou a azul e não aprendeu, nem tentou a segunda vermelha e esqueceu parte do que sabia da água. Falta o Rafael escolher o que muda antes do próximo teste. Até lá, não rodar novas consultas.
+
+- **A (recomendada):** dar a cada parte um diário das últimas ações, escrito pelo programa, com o que aquela parte percebeu e a mudança de energia, sem nenhuma dica. A memória livre continua. Ataca o que falhou: ninguém juntou o chão com o efeito da azul. Repetir as 5 vidas com um Teseu novo, até 700 consultas.
+- **B:** mudar o mundo para as pistas aparecerem melhor (por exemplo, o limite de 100 não esconder o ganho). Exige confirmar a etapa 1 de novo, com sementes novas.
+- **C:** repetir igual, com um modelo de IA mais forte. Mostra se o problema é o modelo, mas gasta mais do plano.
+
+Nenhuma delas garante a vermelha: a primeira sempre faz mal, e ele para de tentar.
 
 ## Regras do projeto
 
@@ -111,6 +117,15 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 - Azul e vermelha: pouca experiência, porque a memória do piloto manda evitar as frutas fortes. A vermelha repetida deve ser a mais rara, porque a primeira sempre faz mal. A nota nelas deve ficar perto de 1 de 2.
 - Vida: mais longa que os 5 turnos do piloto na média, mas sem chegar ao fim na maioria.
 
+**Resultado das 5 vidas** (`resultados/etapa2_cinco_vidas/analise.md`):
+
+- **Prova:** de 3, 3 e 3 sem memória para 4, 4 e 4 depois, de 6. O ponto a mais veio da água, mas ele respondeu "esperar" a tudo de dia, e isso também dá 2 na água. Não prova conhecimento.
+- **Azul:** tentou 7 vezes, 3 no seco e 4 no molhado, sempre com o efeito que a regra manda. Não ligou a fruta ao chão.
+- **Vermelha:** nem tentou. Uma vez no piloto e nenhuma nas 39 vezes em que ela apareceu nas 5 vidas.
+- **Vida:** 14 turnos em média (14, 21, 15, 14 e 6), contra 5 no piloto. Um hábito fixo, sem IA, faz 16,8 nos mesmos climas.
+- **Gasto:** 525 consultas. O uso da janela de 5 horas foi de 1% para 3%, e o da semana ficou em 17%.
+- **A etapa continua aberta:** o critério não foi cumprido.
+
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
 ### 3. A primeira troca
@@ -195,3 +210,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 21/12/2026 | Etapa 2: piloto no mundo invertido, com prova antes e depois (até 170 consultas), e a nota da prova entra no critério |
 | 21/12/2026 | Piloto da etapa 2 feito: 91 consultas, menos de 1 ponto do limite do plano. O trabalho para até o Rafael definir o tamanho do próximo teste |
 | 21/12/2026 | Teste das 5 vidas aprovado (até 700 consultas), com a prova sem memória repetida até 3 vezes e a contagem de quantas vezes ele experimentou cada fruta em cada situação |
+| 21/12/2026 | Teste das 5 vidas feito: 525 consultas. Tentou a azul e não aprendeu, nem tentou a segunda vermelha, e a nota da água pode ser só cautela. O trabalho para até o Rafael escolher o que muda |
