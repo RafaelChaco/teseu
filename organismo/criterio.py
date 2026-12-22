@@ -1,11 +1,13 @@
 """Diz se a etapa 2 cumpre o critério, com as contas escritas no ROADMAP.md antes de rodar.
 
-    python3 -m organismo.criterio
+    python3 -m organismo.criterio                    # as três frases, do Teseu A ao G
+    python3 -m organismo.criterio nome_1 nome_2      # só as frases 1 e 3, nestes Teseus
 
 Não consulta nenhuma IA: só lê o que já está em `resultados/`.
 """
 
 import json
+import sys
 
 from organismo.vidas import RESULTADOS
 
@@ -57,17 +59,28 @@ def dizer_se_piorou(total: int) -> str:
     return {4: "piorou", 3: "não ficou claro"}.get(total, "não mostrou piora")
 
 
-def main() -> None:
-    def ler(nome):
-        r = json.loads((RESULTADOS / nome / "resumo.json").read_text())
-        assert r["interrompido"] is None, f"{nome} não terminou: sem veredito"
-        return r
+def ler(nome: str) -> dict:
+    r = json.loads((RESULTADOS / nome / "resumo.json").read_text())
+    assert r["interrompido"] is None, f"{nome} não terminou: sem veredito"
+    return r
+
+
+def frases_1_e_3(nomes) -> dict[str, list]:
     frases = {"1. sobrevive mais": [], "3. a nota sobe": []}
-    for nome in (A, B, C, D, E):
+    for nome in nomes:
         r = ler(nome)
         for frase, conta in zip(frases, (sobrevive_mais(r), nota_sobe(r))):
             frases[frase].append(conta["cumpre"])
             print(f"{frase} | {nome}: {json.dumps(conta, ensure_ascii=False)}")
+    return frases
+
+
+def main() -> None:
+    if len(sys.argv) > 1:
+        for frase, lista in frases_1_e_3(sys.argv[1:]).items():
+            print(f"{frase}: {'cumpre' if all(x is True for x in lista) else 'NÃO cumpre'}")
+        return
+    frases = frases_1_e_3((A, B, C, D, E))
     total = 0
     for embaralhado, normal in PARES:
         conta = quedas(ler(embaralhado), ler(normal))

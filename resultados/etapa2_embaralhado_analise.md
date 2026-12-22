@@ -70,3 +70,13 @@ Eu esperava uma piora pequena, com a maior queda em turnos vividos. **Errei:** p
 | A nota da prova sobe nos dois mundos | **não** | Sobe em A, B, C e D, e fica igual em E |
 
 O que a etapa mostrou, em sete Teseus: com diário, ele costuma viver mais depois da primeira vida e consegue descobrir regras. O que falta é guardar o que descobriu. Quatro casos: E esqueceu que comeu a azul, G escreveu "não testado" sobre algo que testou três vezes, B perdeu a regra da água, e a ação de A não lembrava do -61.
+
+# Correções depois da revisão do cético
+
+O cético revisou F, G e o veredito em 22/12/2026. As contas e o veredito da etapa bateram: ela não cumpre. Estas explicações valem no lugar das de cima:
+
+- **As notas baixas de G não vêm "do que ficou na memória" do Teseu inteiro.** Corrigindo também a resposta do planejamento, ele tira 5 nas seis provas, igual a C. A ação tira 3 em todas. Nas provas limpas, ela ouviu o plano certo na azul e na água e fez o contrário. O erro estava na memória da ação, que não seguiu o plano nem quando ele era verdadeiro. Pode ser que cinco vidas ouvindo mensagens velhas a tenham ensinado a não confiar nas outras. Seria um efeito do embaralhamento que a nossa regra não enxerga. É uma hipótese, e em F ela não aparece.
+- **"Já bastam para quase tudo" era forte demais.** A ação coincide com o plano verdadeiro em 84% dos turnos, mas um hábito que não lê nada (verde de dia, rio à noite) coincide em 76%. Nos turnos fora da rotina, são 19 de 33 em F e G, contra 28 de 41 em B e C. Os dados não bastam para dizer se a conversa ajuda ali.
+- **A pista da azul (0 de 6 contra 8 de 9) tem explicações mais simples.** F nunca provou a azul no seco, então não tinha como descobrir. Em G, o planejamento sabia. E F acertou a azul em uma das três provas limpas.
+- **"Nenhuma das 274 falas" dependia das palavras que busquei.** Com outra lista, o cético achou 39 de 280 em F e G, e 4 de 274 em B e C. A diferença continua clara.
+- **O diário não leva o crédito por viver mais depois da primeira vida.** O Teseu sem diário também viveu mais: 5 turnos no piloto e 14 em média depois.

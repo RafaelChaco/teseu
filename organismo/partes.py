@@ -58,10 +58,17 @@ MEMORIA_E_DIARIO = (
     "que o organismo fez e quanto a energia mudou. A memória é você quem escreve. O texto que")
 
 
-def instrucoes(parte: str, com_diario: bool = False) -> str:
+# O diário completo não corta nada. Só esta frase muda.
+AS_ULTIMAS = f"guarda as últimas {DIARIO_MAXIMO} ações:"
+TODAS = "guarda todas as ações de todas as suas vidas:"
+
+
+def instrucoes(parte: str, com_diario: bool = False, diario_completo: bool = False) -> str:
     extra = '"acao": "uma das ações possíveis", ' if parte in ("planejamento", "acao") else ""
     texto = f"{MUNDO}\n{PAPEIS[parte]}\n\n{FORMATO % extra}"
-    return texto.replace(SO_MEMORIA, MEMORIA_E_DIARIO) if com_diario else texto
+    if com_diario:
+        texto = texto.replace(SO_MEMORIA, MEMORIA_E_DIARIO)
+    return texto.replace(AS_ULTIMAS, TODAS) if diario_completo else texto
 
 
 def linha_do_diario(parte: str, vida: int, p: Percepcao, ditos: dict, acao: str,

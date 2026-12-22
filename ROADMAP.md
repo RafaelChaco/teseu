@@ -8,15 +8,13 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**A etapa 2 continua aberta: os testes terminaram e ela não cumpre o critério** (`resultados/etapa2_embaralhado_analise.md`, no fim, e `resultados/etapa2_veredito.txt`). Sobreviver mais: cumpre. Piorar embaralhado: não cumpre. Nota subir nos dois mundos: não cumpre, porque E ficou igual. O critério não muda. Falta o Rafael escolher o ajuste. Até lá, não rodar consultas.
+**Parado em 22/12/2026, esperando o Rafael.** O teste do diário completo passou pela regra escrita, mas só por causa da água (`resultados/etapa2_completo_analise.md`). H e I esquecem menos, mas tiram a lição errada: não separam uma causa da outra. A etapa 2 continua aberta. Não rodar consultas até ele escolher.
 
-O defeito que mais se repete: as partes reescrevem a memória a cada turno e perdem ou distorcem o que já viveram. O diário guarda só as últimas 21 ações.
+- **A (recomendada): seguir o plano escrito.** Dois Teseus com diário completo no mundo invertido, com até 1.400 consultas. Depois deles, dois embaralhados nos mesmos climas, com outro pedido de gasto. É o que falta para medir as três frases com este Teseu.
+- **B: ensinar o Teseu a testar.** Uma frase nas instruções, sem dica das regras: ao testar, mudar uma coisa de cada vez e comparar com o diário. Ataca o defeito novo. Vira outro Teseu, e as medidas recomeçam. Até 1.400 consultas para começar no mundo normal.
+- **C: ajustar o mundo** para as causas se misturarem menos. Exige confirmar a etapa 1 de novo.
 
-- **A (recomendada): um diário que não esquece.** Cada parte passa a ler todas as ações das 5 vidas (até 105 linhas), sem nenhuma dica. Ataca o defeito direto. Vira outro Teseu, então as três frases precisam ser medidas de novo. Começar por dois Teseus no mundo normal, onde a nota falhou, com até 1.400 consultas e climas novos. As entradas ficam maiores e gastam um pouco mais do plano por consulta.
-- **B: ajustar o mundo** para as pistas aparecerem melhor. Hoje a energia para em 100 e esconde ganhos. Exige confirmar a etapa 1 de novo.
-- **C: usar um modelo de IA mais forte,** sem mudar o Teseu. Gasta mais do plano.
-
-Antes de rodar qualquer opção: escrever o critério e a previsão, e pedir a revisão do cético. Próximas sementes livres: 3017 em diante. As contas prontas: `organismo/comparar.py` e `organismo/criterio.py` (os nomes dos Teseus estão no começo do arquivo).
+O que já existe: `organismo/vidas.py --diario --completo`, com `--mundo` e `--embaralhar`. Sementes livres: 3027 em diante; para A, usar 3027 a 3031 e 3032 a 3036. Antes de rodar: escrever o critério e a previsão, e pedir a revisão do cético.
 
 ## Regras do projeto
 
@@ -208,7 +206,7 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 
 - **Nota:** D subiu de 3,0 para 5,0. E ficou igual, 3,7 antes e depois. A frase "sobe nos dois mundos" não se cumpre.
 - **Vida:** subiu nos dois (de 12 para 14,8 e de 7 para 14,2), mas nenhum chegou ao fim.
-- **Água:** os dois aprenderam. **Azul:** D em parte; E esqueceu que já tinha comido e não testou no molhado. **Vermelha:** ninguém aprendeu, mesmo provando os dois casos.
+- **Água:** a nota subiu nos dois, mas D não mostrou ligar o custo à noite. **Azul:** D em parte; E esqueceu que já tinha comido e não testou no molhado. **Vermelha:** ninguém aprendeu, mesmo provando os dois casos.
 - **Gasto:** 1.085 consultas. A semana do plano foi de 20% para 21%.
 
 **Teste das mensagens embaralhadas** (Teseus F e G; escrito antes de rodar):
@@ -226,9 +224,33 @@ O piloto não decide o critério: ele serve para medir o gasto. Depois dele, o t
 **Resultado das mensagens embaralhadas** (`resultados/etapa2_embaralhado_analise.md`):
 
 - **Não mostrou piora:** 2 quedas de 4. F tirou 4,3 contra 4,0 de B e viveu 11,4 turnos contra 13,4. G tirou 3,0 contra 5,0 de C e viveu 16,6 contra 14,0.
-- **Por quê:** a ação percebe que as mensagens são velhas e chega sozinha ao mesmo plano em 84% dos turnos.
+- **Por quê:** a ação percebe que as mensagens são velhas e, na maioria dos turnos, a escolha é a de rotina. Em G, o planejamento sabia as respostas das provas (5, 5, 5), e a ação não o seguiu nem nas limpas.
 - **Pista não prevista:** embaralhados, F e G não acertaram a azul em nenhuma das 6 provas; A, B e C acertaram em 8 de 9. Não é conclusão.
 - **Gasto:** 1.110 consultas. A semana do plano foi de 21% para 22%.
+
+**Teste do diário completo** (Teseus H e I; escrito antes de rodar):
+
+- *O que muda:* o diário guarda todas as ações das 5 vidas, em vez das últimas 21. Cada linha é escrita do mesmo jeito, sem explicação e sem dica. Nas instruções, só uma frase muda: "guarda as últimas 21 ações" vira "guarda todas as ações de todas as suas vidas". A memória livre, as partes, o modelo e a prova continuam iguais.
+- *É outro Teseu.* As três frases do critério da etapa precisam ser medidas de novo com ele. Este teste mede a 1 e a 3, só no mundo normal, onde a nota falhou.
+- *Protocolo:* igual ao de D e E, com 3 provas antes, 5 vidas e 3 provas depois. Os climas são novos: 3017 a 3021 para H e 3022 a 3026 para I. Os dois conjuntos têm azul com chão seco e com chão molhado.
+- *O que conta como passar:* em H **e** em I, a média das 3 provas depois é maior que a das 3 antes, e a média de turnos das vidas 2 a 5 é maior que a da vida 1. São as mesmas contas de D e E, em `organismo/criterio.py`. Empate não passa. Vida 1 com 21 turnos não passa.
+  - Se passar, o próximo passo é medir este Teseu no invertido e com as mensagens embaralhadas.
+  - Se não passar, parar e mostrar. Não rodar os outros testes com ele.
+- *Aprender cada regra:* as definições do teste do mundo normal. Na água, "citar dia e noite" quer dizer uma frase que liga o custo ao período, e a frase é mostrada. Mostramos também a nota por regra. **Passar só com a água não mostra que o defeito foi consertado:** D e E já subiam na água com o diário curto.
+- *O defeito que queremos consertar também tem medida.* Contamos quantas das cinco partes dizem, na memória do fim da vida 5, que algo nunca foi testado, quando o Teseu já fez aquilo. Leio a memória inteira das cinco partes; `organismo/esquecidos.py` só ajuda a achar. Regras: "pendente" e "falta testar" contam; frase com condição só conta se ele fez exatamente aquilo naquela condição; planos como "testar X", quando X já foi feito naquela condição, vão em uma segunda contagem. Nos Teseus de A a G, a leitura estrita dá 3, 1, 0, 0, 4, 2 e 1 (11 de 35 partes), e a mais larga chega a 15. H e I se comparam principalmente com D (0, mas com dois planos de "testar o rio" já testado) e E (4). Esta medida não decide se passou.
+- *O que se espera ver:* a nota sobe nos dois, com a água em 2. Pelo menos um descobre a azul e tira 2 de 2 em duas das três provas. Quase nenhuma parte diz "nunca testado" sobre algo que fez: no máximo 1 em cada Teseu. A vermelha continua difícil, porque o diário não diz qual foi a última fruta; é preciso olhar as linhas de cima.
+- *O que pode dar errado:* com até 105 linhas, a parte pode se perder no texto ou continuar confiando na própria memória errada.
+- *O que não dá para concluir:* mesmo que H e I passem, isso não prova que o diário completo é melhor que o curto. Com o curto, D passou e E não. Sem aprender nada, a frase 3 se cumpriria nos dois em cerca de 16% das vezes. E o cético calculou que dois Teseus iguais a D e E, com o diário curto, passariam juntos em cerca de 59% das vezes. É uma conta grosseira, mas avisa: passar mostra que este Teseu chega lá, não que o diário completo foi a causa.
+- *Rodada interrompida* fica guardada e não conta. Só se refaz do zero, com sementes a partir de 3027 e com o OK do Rafael.
+- O cético revisou este desenho antes de rodar e não achou nada que o invalide. O texto acima já traz as correções dele.
+
+**Resultado do diário completo** (`resultados/etapa2_completo_analise.md`):
+
+- **Passou pela regra:** a nota média foi de 2,7 para 4,0 em H e em I. As vidas 2 a 5 duraram 12,8 turnos contra 11 em H, e 17,5 contra 8 em I.
+- **Só a água subiu.** Azul e vermelha ficaram em 1 em todas as provas do fim: os dois responderam "esperar" em todas as perguntas de fruta.
+- **Esquecimento:** 1 parte em H e 0 em I dizem "nunca testado" sobre algo que o Teseu fez. Com o diário curto, no mesmo mundo, foram 0 em D e 4 em E.
+- **Defeito novo:** eles lembram, mas trocam a causa. H concluiu que a azul só cura "com chão molhado e energia 1 a 4". I concluiu que a vermelha depende da sede.
+- **Gasto:** 1.110 consultas. A semana do plano foi de 22% para 23%.
 
 **Como vamos dizer se a etapa 2 cumpre o critério** (o critério não muda; isto só diz como cada frase vira conta, antes de ver os resultados novos):
 
@@ -333,3 +355,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Teste do mundo normal feito com 1.085 consultas. A nota subiu em D e ficou igual em E, então a etapa 2 não cumpre o critério. O trabalho para antes das mensagens embaralhadas, até o Rafael decidir |
 | 22/12/2026 | O Rafael libera as mensagens embaralhadas, com até 1.400 consultas, sabendo que o veredito da etapa 2 não muda |
 | 22/12/2026 | Mensagens embaralhadas: 1.110 consultas, não mostrou piora. A etapa 2 não cumpre o critério: falham duas das três frases. O critério não muda, e o trabalho para até o Rafael escolher o ajuste |
+| 22/12/2026 | O Rafael escolhe o diário que não esquece, começando por dois Teseus no mundo normal, com até 1.400 consultas |
+| 22/12/2026 | Diário completo no mundo normal: 1.110 consultas. H e I passam pela regra escrita, mas só pela água. O trabalho para até o Rafael escolher o próximo teste |
