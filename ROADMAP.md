@@ -8,11 +8,13 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Em andamento: medir quanto o Teseu B varia sozinho.** O Rafael escolheu B, que passou na prova nova sem depender de interpretação (`resultados/etapa3_prova_nova_analise.md`). São 3 cópias iguais, com até 430 consultas, as que sobram das 700.
+**Parado antes da primeira troca, esperando o OK do Rafael.** O plano está em "Plano da primeira troca", na etapa 3. Ele pede até 530 consultas novas, porque as 700 acabaram (690 usadas).
 
-1. Rodar `python3 -m organismo.variacao --nome etapa3_variacao_b --de etapa2_repeticao_b`.
-2. Escrever a análise da variação e pedir a revisão do cético, incluindo o Plank e a prova nova.
-3. Escrever o plano da primeira troca e mostrar ao Rafael. **Nenhuma troca roda antes disso.** O plano precisa dizer que trocar é apagar o que uma parte lembra, usar a nota da azul como medida principal e repetir a troca, comparando com as cópias intactas.
+Depois do OK:
+
+1. Fazer `organismo/variacao.py` aceitar um Teseu trocado e a prova logo após a troca, com teste sem IA. Usar a mesma função das cópias intactas.
+2. Pedir ao cético para olhar esse código, gravar e rodar.
+3. Comparar com `resultados/etapa3_variacao_b/` e `resultados/etapa3_prova_nova/`, pelas regras do plano.
 
 O programa para sozinho se a semana do plano passar de 35%.
 
@@ -305,8 +307,9 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 - [x] Plank salva o organismo inteiro
 - [x] Plank troca uma parte, que entra com a memória e o diário em branco (testado com respostas falsas; nenhuma troca com IA)
 - [x] Plank compara duas versões e mostra a primeira decisão diferente
-- [ ] Medir quanto o Teseu varia sozinho, sem troca
-- [ ] Mostrar o plano da primeira troca ao Rafael, antes de rodar
+- [x] Medir quanto o Teseu varia sozinho, sem troca
+- [x] Escrever o plano da primeira troca
+- [ ] Primeira troca, só com o OK do Rafael
 
 **Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar, e corrigido depois da revisão do cético, também antes de rodar):
 
@@ -356,6 +359,26 @@ O que não conta:
 - *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
 - *O que se espera ver:* nos três pares, as cópias se separam antes do turno 6 (contando do 0), os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
 - *Limite:* três cópias de um Teseu só dão uma ideia grosseira da variação.
+
+**Resultado da variação** (`resultados/etapa3_variacao_b_analise.md`, 420 consultas): as três cópias de B viveram os 21 turnos e tiraram 2 de 2 na azul. Separaram-se nos turnos 4, 4 e 10, sempre na dúvida de comer a azul no seco, e 17 das 21 ações de cada par foram iguais. A azul é firme em B; a água oscila e não serve de medida.
+
+**Plano da primeira troca** (proposta de 23/12/2026; **não rodar sem o OK do Rafael**):
+
+- *O que se troca:* a **ação**, em B, como ele estava no fim da vida 5. A nova tem as mesmas instruções, com memória e diário em branco. Trocar é apagar o que essa parte lembra; o modelo de IA é o mesmo.
+- *Por que a ação:* é ela que decide sozinha o que o organismo faz. A visão, o planejamento e a crítica também sabem a regra da azul, e o corpo aconselha errado. Se a ação nova acertar, o que ela sabe veio das outras. Se errar, o saber estava na lembrança dela.
+- *Pergunta:* o Teseu continua sabendo a regra da azul quando quem decide não lembra de nada?
+- *Protocolo:* 3 cópias trocadas. Cada uma faz 1 prova logo após a troca, vive a vida 6 no clima 3037, sabe do fim e faz mais 1 prova.
+- *Com quem se compara:* logo após a troca, com as 3 provas novas de B. Depois da vida, com as 3 cópias intactas. São os mesmos estados, o mesmo clima e a mesma prova.
+- *Medida principal:* em quantas das 3 provas **depois da vida 6** a azul sai 2 de 2. B intacto fez 3 de 3.
+  - 3 de 3: o conhecimento continuou.
+  - 2 de 3: não ficou claro.
+  - 1 ou 0: caiu.
+- *Segunda medida:* a mesma conta logo após a troca. Se cair ali e voltar depois da vida, a parte nova reaprendeu, com as outras ou com a experiência. Este teste não separa as duas coisas.
+- *Também mostramos, sem decidir:* o motivo que a ação nova dá ("já deu -31" ou "nunca testei"), azuis comidas no seco e no molhado, turnos, energia no fim e o que a ação nova escreve na memória. A água não entra, porque oscila até sem troca.
+- *Chance de sorte:* B intacto acertou 9 de 9. Se a falha real dele fosse de 10%, "caiu" sairia por acaso em 3% das vezes; se fosse de 28%, o máximo que 9 em 9 ainda permite, em 19%.
+- *O que não dá para concluir:* "continuou" não prova que nada se perdeu, porque a nota já está no máximo. E não prova que a conversa importa em geral: a etapa 2 não mostrou isso. É uma parte, um Teseu e um clima.
+- *O que se espera ver:* a azul continua, com 3 de 3 depois da vida e pelo menos 2 de 3 logo após a troca. A ação nova cita a perda porque ouviu das outras.
+- *Gasto:* até 170 por cópia, 510 no total. Limite de 530, com folga para queda de conexão. Cópia completa não se refaz.
 
 **A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.
 
@@ -451,3 +474,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em C, J e B, com a definição de "aprendeu" escrita antes e corrigida pelo cético. Limite de 700 consultas, parando antes da primeira troca |
 | 23/12/2026 | Prova nova: 270 consultas. B passou, C caiu e J ficou em dúvida por uma frase. O Plank foi criado e testado sem IA. O trabalho para até o Rafael escolher entre B e J |
 | 23/12/2026 | O Rafael escolhe o Teseu B para a medida da variação e as trocas |
+| 23/12/2026 | Variação de B sem troca: 420 consultas, 690 das 700 no total. As três cópias chegaram ao fim com a azul em 2 de 2. O trabalho para antes da primeira troca, com o plano escrito, até o OK do Rafael |
