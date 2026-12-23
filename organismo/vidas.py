@@ -91,16 +91,9 @@ def provar(teseu: Teseu, fase: str, vezes: int, guardar) -> None:
         guardar(nota)
 
 
-def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE,
-          com_diario=False, provas_antes=2, primeira_vida=2, nome_do_mundo="invertido",
-          embaralhar=False, diario_completo=False) -> dict:
-    pasta.mkdir(parents=True)
-    trava, consultas = threading.Lock(), []
-    contador = Contador(limite)
-    r = {"mundo": nome_do_mundo, "sementes": list(sementes), "limite": limite, "com_diario": com_diario,
-         "embaralhado": embaralhar, "diario_completo": diario_completo,
-         "interrompido": None,
-         "provas_sem_memoria": [], "vidas": [], "provas_depois": []}
+def criar_anotador(pasta: Path, contador: Contador, consultas: list):
+    """Guarda cada consulta no arquivo na hora e para tudo se o plano apertar."""
+    trava = threading.Lock()
 
     def anotar(registro):
         with trava, open(pasta / "conversas.jsonl", "a") as arquivo:
@@ -111,6 +104,19 @@ def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE
         except PlanoApertado as erro:
             contador.fechar(erro)
             raise
+    return anotar
+
+
+def rodar(cerebro, pasta: Path, memorias: dict, sementes=SEMENTES, limite=LIMITE,
+          com_diario=False, provas_antes=2, primeira_vida=2, nome_do_mundo="invertido",
+          embaralhar=False, diario_completo=False) -> dict:
+    pasta.mkdir(parents=True)
+    consultas, contador = [], Contador(limite)
+    anotar = criar_anotador(pasta, contador, consultas)
+    r = {"mundo": nome_do_mundo, "sementes": list(sementes), "limite": limite, "com_diario": com_diario,
+         "embaralhado": embaralhar, "diario_completo": diario_completo,
+         "interrompido": None,
+         "provas_sem_memoria": [], "vidas": [], "provas_depois": []}
 
     def salvar():  # depois de cada passo, para uma queda não levar tudo
         r["tentativas"] = contar_tentativas([v["turnos"] for v in r["vidas"]])

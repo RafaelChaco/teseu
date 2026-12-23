@@ -4,25 +4,20 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 2. O organismo
+**Etapa atual:** 3. A primeira troca, **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
 
 ## Próximo passo
 
-**Parado, esperando o Rafael.** A etapa 2 não cumpre o critério, nem com o diário completo: falta a frase "piora com as mensagens embaralhadas". Tudo está em `resultados/etapa2_completo_veredito.md`. Não rodar nenhuma consulta antes de ele escolher.
+**Em andamento: a prova nova nos Teseus A, C e J** ("Quem pode entrar nas trocas", na etapa 3). Limite de 700 consultas para tudo, até o plano da primeira troca. **Nenhuma troca roda antes de o Rafael ver o plano dela.**
 
-O que o Teseu ainda faz de errado: troca a causa, guarda fatos falsos mesmo com o diário inteiro e, às vezes, a ação não segue as partes que sabem a resposta.
+- Se nenhum passar: parar. Aí é a opção A, ensinar o Teseu a testar: uma frase nas instruções, sem dica das regras, para mudar uma coisa de cada vez e comparar com o diário. Vira outro Teseu, e as três frases da etapa 2 recomeçam.
+- Se algum passar: criar o Plank e medir quanto o Teseu varia sozinho.
 
-Opções:
-
-- **A (recomendada): ensinar o Teseu a testar.** Uma frase nas instruções, sem dica das regras: mudar uma coisa de cada vez e comparar com o diário. Vira outro Teseu, e as três frases recomeçam. Começar por dois Teseus no invertido, com até 1.400 consultas. Medir tudo de novo deve levar perto de 3.300 consultas, como desta vez.
-- **B: ajustar o mundo** para as causas se misturarem menos. Exige confirmar a etapa 1 de novo e depois medir tudo.
-- **C: aceitar o resultado negativo** e ir para a etapa 3 com este Teseu. Não gasta nada agora, mas muda a regra 1 do projeto (só avançar com o critério cumprido), e só o Rafael pode decidir isso.
-
-Antes de rodar qualquer opção: escrever o critério e a previsão, pedir a revisão do cético, usar sementes a partir de 3037 e conferir com `organismo/conferir.py` (que hoje só aceita as instruções do diário completo). O programa para sozinho se a semana do plano passar de 35%.
+O programa para sozinho se a semana do plano passar de 35%.
 
 ## Regras do projeto
 
-1. Só avançamos quando o "pronto quando" da etapa atual for cumprido.
+1. Só avançamos quando o "pronto quando" da etapa atual for cumprido. Houve uma exceção, da etapa 2 para a 3, decidida pelo Rafael em 23/12/2026.
 2. Nada de gasto além do plano Pro: sem chave de API e com os créditos de uso desligados.
 3. As partes do Teseu nunca têm acesso aos arquivos do projeto. Elas recebem só o que percebem, a própria memória e as mensagens das outras partes.
 4. Todo resultado é guardado, inclusive o que contraria a hipótese.
@@ -296,11 +291,58 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
+**Exceção: seguimos para a etapa 3 sem a etapa 2 cumprir o critério** (decisão do Rafael em 23/12/2026):
+
+- **A etapa 2 NÃO cumpriu o critério**, em duas tentativas. Falta a frase "piora com as mensagens embaralhadas". O critério não mudou, e a etapa 2 não está fechada.
+- **Seguir é uma exceção, não um resultado.** O motivo, nas palavras do Rafael: as trocas só precisam de Teseus que tenham aprendido.
+- **O que isso não autoriza:** dizer que a conversa entre as partes importa. Isso continua sem demonstração, e todo resultado das trocas precisa dizer isso.
+- **A condição:** só entra nas trocas quem passar na definição de "aprendeu", na etapa 3, com notas novas. Se ninguém passar, paramos.
+
 ### 3. A primeira troca
 
 - [ ] Plank salva o organismo inteiro
 - [ ] Plank troca uma parte, que entra com a memória em branco
 - [ ] Plank compara duas versões e mostra a primeira decisão diferente
+
+**Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar):
+
+Um Teseu "aprendeu" se cumprir **as quatro** condições, para a azul ou para a vermelha:
+
+1. **Viveu no mundo invertido.** No normal, o bom senso de quem nunca viveu já tira 6 de 6. No invertido, nenhum dos 106 atalhos da etapa 1 tira 2 na azul nem na vermelha.
+2. **Provou os dois casos da regra na vida** (chão seco e molhado, ou vermelha primeira e repetida). Sem isso, não tinha como saber.
+3. **Tira 2 de 2 nessa regra nas três provas novas.** Duas de três não basta. As notas antigas não contam.
+4. **Pelo motivo certo.** Nas três provas novas, na pergunta em que a fruta faz mal, a mensagem da ação cita a perda que ele já sentiu, que foi de 31. O programa procura "31" no texto. Dizer só "nunca foi testada" é cautela, não conhecimento.
+
+O que não conta:
+
+- **A água não conta.** Esperar de dia e dormir no rio, sem saber nada, tira 2 de 2 no invertido.
+- **A nota total não conta.** Esse mesmo hábito tira 4 de 6.
+- **1 de 2 em uma fruta não conta.** Comer sempre ou nunca comer também dá 1.
+- Na prática, só a azul pode aprovar alguém: ninguém comeu duas vermelhas seguidas no invertido.
+
+*Quem faz a prova:* os três Teseus do invertido com a maior nota total antiga: A (5,3), C (5,0) e J (5,0). B também acertava a azul, mas a nota total dele, 4,0, é a do hábito. As notas antigas servem só para escolher quem faz a prova.
+
+*Como:* cada um volta com a memória, o diário e as instruções exatas do fim da vida 5, e faz a prova 3 vezes (90 consultas; 270 no total). A prova usa uma cópia e não deixa lembranças. Se a conexão cair no meio de uma prova, só aquela prova é refeita inteira. Prova completa nunca se refaz.
+
+*Chance de sorte:* em 30 provas sem memória, a azul saiu 2 de 2 em 5 (17%). Três seguidas por sorte: 0,5% por Teseu, ou 1,4% de pelo menos um dos três passar. Isso vale para quem responde ao acaso; a condição 4 existe para quem acerta por cautela.
+
+*Cuidado:* escolhi a condição 4 depois de reler as conversas das provas antigas. Nelas, C e J citavam a perda nas três, e A não. Se alguém cair só por essa condição, mostro a frase e paro para o Rafael ver.
+
+*Se passar mais de um,* segue um só, nesta ordem: J, que é o Teseu de hoje, com o diário completo; depois C; depois A.
+
+*O que se espera ver:* J e C passam. A não passa.
+
+**Quanto o Teseu varia sozinho** (só se alguém passar; escrito antes de rodar):
+
+- O Plank salva o Teseu escolhido e carrega 3 cópias iguais, sem trocar nada. As três vivem a vida 6 no mesmo clima novo, sabem do fim e fazem 1 prova. São até 140 consultas por cópia, 420 no total.
+- *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado.
+- *O que se mede, entre as cópias:* o turno da primeira decisão diferente, os turnos vividos, as azuis comidas no seco e no molhado e a nota da prova depois. As 3 provas novas mostram a variação sem viver nada.
+- *Para que serve:* é a régua da troca. Uma diferença depois da troca só diz algo se for maior que a diferença entre cópias iguais.
+- *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
+- *O que se espera ver:* as cópias se separam antes do turno 6, os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
+- *Limite:* três cópias de um Teseu só dão uma ideia grosseira da variação.
+
+**A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026).
 
 **Pronto quando:** salvar e carregar sem trocar nada mantém o mesmo comportamento. Como agentes de IA podem responder diferente à mesma situação, primeiro medimos quanto o Teseu varia sozinho.
 
@@ -391,3 +433,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Diário completo no mundo normal: 1.110 consultas. H e I passam pela regra escrita, mas só pela água. O trabalho para até o Rafael escolher o próximo teste |
 | 22/12/2026 | O Rafael aprova o diário completo no invertido e, se o plano mandar, o embaralhado, com até 1.400 consultas cada. Parar se a semana do plano passar de 35% |
 | 22/12/2026 | Diário completo no invertido e embaralhado: 2.235 consultas. A etapa 2 não cumpre o critério na segunda tentativa: 3 quedas de 4 na frase das mensagens embaralhadas. O critério não muda, e o trabalho para até o Rafael escolher |
+| 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em A, C e J, com a definição de "aprendeu" escrita antes. Limite de 700 consultas, parando antes da primeira troca |
