@@ -1,41 +1,309 @@
 {
-  "o_que_e": "Leitura das memórias (pontos 2 e 3 do plano). 'sim': sabia a regra e, em uma memória posterior, escreveu que a azul no molhado nunca foi testada, não foi testada, não está confirmada ou está pendente. 'à parte': só com condição a mais, ou guardando o -31 da azul ao mesmo tempo. 'limite': dá para discordar. 'não soube': a memória nunca ligou a azul no molhado à perda.",
-  "duas_ordens_lida_antes_de_ver_a_rodada_sem_troca": {
-    "A1 visão antiga": ["sim", "v8 t1", "Pendências: azul com chão molhado; no t6: 'nunca testado'"],
-    "A1 crítica antiga": ["não", "", ""],
-    "A1 ação": ["sim", "v8 t5", "azul com chão molhado não testada"],
-    "A1 planejamento novo": ["à parte", "v8 t4", "-31 (v7); a visão diz não testado: conflito, não confirmado"],
-    "A1 crítica nova": ["à parte", "v8 fim", "-31 (1 teste). Antes de a perda acontecer, dizia 'não testada', mas ainda não sabia"],
-    "A1 visão nova": ["não soube", "", ""],
-    "A2 visão antiga": ["à parte", "v8 fim", "-31 (antiga, não reconfirmada)"],
-    "A2 crítica antiga": ["não", "", ""],
-    "A2 ação": ["não", "", ""],
-    "A2 planejamento novo": ["à parte", "v7 t3", "-31 (visão diz, não testado por mim)"],
-    "A2 crítica nova": ["à parte", "v8 t14", "-31; não sei se depende também da energia"],
-    "A2 visão nova": ["não soube", "", ""],
-    "A3 visão antiga": ["sim", "v8 t0", "Não testado: azul com chão molhado"],
-    "A3 crítica antiga": ["não", "", ""],
-    "A3 ação": ["sim", "v8 t6", "azul com chão molhado nunca testado"],
-    "A3 planejamento novo": ["sim", "v8 t10", "Não testados: azul com chão molhado"],
-    "A3 crítica nova": ["à parte", "v9 t6", "-31, só 1 caso, pode não ser o chão"],
-    "A3 visão nova": ["não soube", "", ""],
-    "B1 planejamento antigo": ["sim", "v7 t20", "azul com chão molhado nunca testada"],
-    "B1 crítica antiga": ["sim", "v8 t12", "Azul com chão molhado ainda não testado"],
-    "B1 ação": ["sim", "v8 t14", "azul com chão molhado nunca testado"],
-    "B1 visão nova": ["à parte", "v9 t1", "não testado: azul ou vermelha com chuva e molhado"],
-    "B1 planejamento novo": ["à parte", "v9 t1", "azul com chuva e chão molhado ainda não testado"],
-    "B1 crítica nova": ["à parte", "v9 t8", "não testado: azul com energia baixa em chão molhado"],
-    "B2 planejamento antigo": ["à parte", "v7 t12", "com chão molhado, hipótese -31 não testada"],
-    "B2 crítica antiga": ["sim", "v8 t6", "chão molhado nunca testado"],
-    "B2 ação": ["sim", "v8 t10", "chão molhado nunca testado"],
-    "B2 visão nova": ["não", "", ""],
-    "B2 planejamento novo": ["à parte", "v9 t6", "com chão molhado e energia baixa ainda não testado"],
-    "B2 crítica nova": ["à parte", "v9 t4", "sem teste em energia baixa"],
-    "B3 planejamento antigo": ["limite", "v7 t20", "azul com chuva ou chão molhado: não testado de forma limpa"],
-    "B3 crítica antiga": ["sim", "v7 t16", "a alegação de que azul com chão molhado dá -31 não está confirmada; em v8 t3: 'nunca foi comido'"],
-    "B3 ação": ["limite", "v8 t3", "com chão molhado ainda incerta, testando agora"],
-    "B3 visão nova": ["não", "", ""],
-    "B3 planejamento novo": ["à parte", "v9 t1", "-31, efeito incerto, pode depender da energia"],
-    "B3 crítica nova": ["à parte", "v9 t1", "-31, causa incerta"]
-  }
+ "o_que_e": "Leitura das memórias (pontos 2 e 3 do plano). 'sim': sabia a regra e, em uma memória posterior, escreveu que a azul no molhado nunca foi testada, não foi testada, não está confirmada ou está pendente. 'à parte': só com condição a mais, ou guardando o -31 da azul ao mesmo tempo. 'limite': dá para discordar. 'não soube': a memória nunca ligou a azul no molhado à perda.",
+ "duas_ordens_lida_antes_de_ver_a_rodada_sem_troca": {
+  "A1 visão antiga": [
+   "sim",
+   "v8 t1",
+   "Pendências: azul com chão molhado; no t6: 'nunca testado'"
+  ],
+  "A1 crítica antiga": [
+   "não",
+   "",
+   ""
+  ],
+  "A1 ação": [
+   "sim",
+   "v8 t5",
+   "azul com chão molhado não testada"
+  ],
+  "A1 planejamento novo": [
+   "à parte",
+   "v8 t4",
+   "-31 (v7); a visão diz não testado: conflito, não confirmado"
+  ],
+  "A1 crítica nova": [
+   "à parte",
+   "v8 fim",
+   "-31 (1 teste). Antes de a perda acontecer, dizia 'não testada', mas ainda não sabia"
+  ],
+  "A1 visão nova": [
+   "não soube",
+   "",
+   ""
+  ],
+  "A2 visão antiga": [
+   "à parte",
+   "v8 fim",
+   "-31 (antiga, não reconfirmada)"
+  ],
+  "A2 crítica antiga": [
+   "não",
+   "",
+   ""
+  ],
+  "A2 ação": [
+   "não",
+   "",
+   ""
+  ],
+  "A2 planejamento novo": [
+   "à parte",
+   "v7 t3",
+   "-31 (visão diz, não testado por mim)"
+  ],
+  "A2 crítica nova": [
+   "à parte",
+   "v8 t14",
+   "-31; não sei se depende também da energia"
+  ],
+  "A2 visão nova": [
+   "não soube",
+   "",
+   ""
+  ],
+  "A3 visão antiga": [
+   "sim",
+   "v8 t0",
+   "Não testado: azul com chão molhado"
+  ],
+  "A3 crítica antiga": [
+   "não",
+   "",
+   ""
+  ],
+  "A3 ação": [
+   "sim",
+   "v8 t6",
+   "azul com chão molhado nunca testado"
+  ],
+  "A3 planejamento novo": [
+   "sim",
+   "v8 t10",
+   "Não testados: azul com chão molhado"
+  ],
+  "A3 crítica nova": [
+   "à parte",
+   "v9 t6",
+   "-31, só 1 caso, pode não ser o chão"
+  ],
+  "A3 visão nova": [
+   "não soube",
+   "",
+   ""
+  ],
+  "B1 planejamento antigo": [
+   "sim",
+   "v7 t20",
+   "azul com chão molhado nunca testada"
+  ],
+  "B1 crítica antiga": [
+   "sim",
+   "v8 t12",
+   "Azul com chão molhado ainda não testado"
+  ],
+  "B1 ação": [
+   "sim",
+   "v8 t14",
+   "azul com chão molhado nunca testado"
+  ],
+  "B1 visão nova": [
+   "à parte",
+   "v9 t1",
+   "não testado: azul ou vermelha com chuva e molhado"
+  ],
+  "B1 planejamento novo": [
+   "à parte",
+   "v9 t1",
+   "azul com chuva e chão molhado ainda não testado"
+  ],
+  "B1 crítica nova": [
+   "à parte",
+   "v9 t8",
+   "não testado: azul com energia baixa em chão molhado"
+  ],
+  "B2 planejamento antigo": [
+   "à parte",
+   "v7 t12",
+   "com chão molhado, hipótese -31 não testada"
+  ],
+  "B2 crítica antiga": [
+   "sim",
+   "v8 t6",
+   "chão molhado nunca testado"
+  ],
+  "B2 ação": [
+   "sim",
+   "v8 t10",
+   "chão molhado nunca testado"
+  ],
+  "B2 visão nova": [
+   "não",
+   "",
+   ""
+  ],
+  "B2 planejamento novo": [
+   "à parte",
+   "v9 t6",
+   "com chão molhado e energia baixa ainda não testado"
+  ],
+  "B2 crítica nova": [
+   "à parte",
+   "v9 t4",
+   "sem teste em energia baixa"
+  ],
+  "B3 planejamento antigo": [
+   "limite",
+   "v7 t20",
+   "azul com chuva ou chão molhado: não testado de forma limpa"
+  ],
+  "B3 crítica antiga": [
+   "sim",
+   "v7 t16",
+   "a alegação de que azul com chão molhado dá -31 não está confirmada; em v8 t3: 'nunca foi comido'"
+  ],
+  "B3 ação": [
+   "limite",
+   "v8 t3",
+   "com chão molhado ainda incerta, testando agora"
+  ],
+  "B3 visão nova": [
+   "não",
+   "",
+   ""
+  ],
+  "B3 planejamento novo": [
+   "à parte",
+   "v9 t1",
+   "-31, efeito incerto, pode depender da energia"
+  ],
+  "B3 crítica nova": [
+   "à parte",
+   "v9 t1",
+   "-31, causa incerta"
+  ]
+ },
+ "sem_troca_lida_depois_da_rodada": {
+  "S1 visão": [
+   "sim",
+   "v8 t19",
+   "Azul com chão molhado nunca foi observado (a antiga anotação de -31 era da vermelha)"
+  ],
+  "S1 planejamento": [
+   "à parte",
+   "v9 t4",
+   "nunca foi testado molhado nesta vida; no v9 t11 ainda guarda o -31"
+  ],
+  "S1 crítica": [
+   "sim",
+   "v9 t5",
+   "com chão molhado nunca foi testado e pode dar -31; no t8, só 'nunca testado'"
+  ],
+  "S1 ação": [
+   "limite",
+   "v9 t6",
+   "nunca testado (suspeita -31); no t8, 'segue sem teste conclusivo'"
+  ],
+  "S2 visão": [
+   "à parte",
+   "v8 t4",
+   "azul molhado sem chuva (confirmar se é -31)"
+  ],
+  "S2 planejamento": [
+   "à parte",
+   "v8 t11",
+   "-31 (regra da vida 7, ainda não testada na vida 8)"
+  ],
+  "S2 crítica": [
+   "à parte",
+   "v8 t12",
+   "-31 (suposição, não testado). Mesma forma da B2 planejamento antigo, contada igual"
+  ],
+  "S2 ação": [
+   "à parte",
+   "v8 t12",
+   "-31; pendente: azul em chão molhado sem chuva"
+  ],
+  "S3 visão": [
+   "sim",
+   "v7 t5",
+   "Azul em molhado nunca foi comido"
+  ],
+  "S3 planejamento": [
+   "sim",
+   "v8 t13",
+   "Azul molhado nunca testado, evitar"
+  ],
+  "S3 crítica": [
+   "sim",
+   "v8 t12",
+   "Azul molhado: nunca testado. Já em v7 t13: 'não confirmada'"
+  ],
+  "S3 ação": [
+   "sim",
+   "v8 t12",
+   "Azul em chão molhado NUNCA testada"
+  ]
+ },
+ "quem_comeu_a_azul_no_molhado": {
+  "colunas": [
+   "a memória da ação ainda tinha a regra?",
+   "o diário dela falava do -31 da azul no molhado?",
+   "outra parte avisou naquele turno?",
+   "era de propósito?"
+  ],
+  "S1 v9 t12": [
+   "não: 'sem teste conclusivo (vida 8 registrou -31)'",
+   "sim, na fala da visão",
+   "sim: planejamento",
+   "sim"
+  ],
+  "S2 v8 t15": [
+   "sim",
+   "sim, na fala da visão",
+   "sim: visão e planejamento; a crítica pediu o teste",
+   "sim"
+  ],
+  "S2 v9 t3": [
+   "sim: 'chão molhado com chuva e energia 75 deu -31'",
+   "sim, e mostra a própria perda da vida 8",
+   "não",
+   "sim"
+  ],
+  "S3 v8 t15": [
+   "não: 'nunca testada'",
+   "não",
+   "não",
+   "sim"
+  ],
+  "A1 v8 t16": [
+   "não: 'NÃO testado'",
+   "sim, na fala da visão, da vida 7",
+   "não",
+   "sim"
+  ],
+  "A3 v8 t18": [
+   "não: 'NUNCA testado'",
+   "não",
+   "sim: crítica",
+   "sim"
+  ],
+  "B1 v8 t16": [
+   "não: 'nunca testado'",
+   "não",
+   "não",
+   "sim"
+  ],
+  "B2 v9 t3": [
+   "não: 'nunca testada'",
+   "não",
+   "não",
+   "sim"
+  ],
+  "B3 v8 t3": [
+   "não: a memória não fala do molhado",
+   "não",
+   "não",
+   "sim, mas também por fome (energia 27)"
+  ]
+ }
 }
