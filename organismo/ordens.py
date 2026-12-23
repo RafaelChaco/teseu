@@ -27,7 +27,8 @@ from organismo.piloto import UMA_RODADA, somar_gasto, viver
 from organismo.prova_nova import CAUTELA, MODELO, ModeloDiferente
 from organismo.teseu import AVISO_DA_PROVA, ler_json
 from organismo.troca import como_no_salvo, lembrancas
-from organismo.vidas import RESULTADOS, PlanoApertado, contar_tentativas, criar_anotador
+from organismo.vidas import (APERTADO, RESULTADOS, PlanoApertado, contar_tentativas,
+                             criar_anotador)
 from plank import carregar, salvar, trocar
 from plank.plank import ler
 
@@ -147,6 +148,8 @@ def ler_conversas(arquivo: Path) -> list[dict]:
 class Caderno:
     """O resumo de um passo. Cada pedaço pronto (prova ou vida) é escrito na hora."""
 
+    apertado = APERTADO  # o uso do plano em que ele para sozinho
+
     def __init__(self, pasta: Path, limite: int, continuar: bool):
         self.pasta, self.trava, self.sem_aviso = pasta, threading.RLock(), 0
         if continuar:
@@ -160,7 +163,7 @@ class Caderno:
         self.r["interrompido"] = "em andamento"  # se o processo morrer, fica escrito
         self.contador = Contador(self.r["limite"])
         self.contador.usadas = len(self.consultas)
-        self._guardar = criar_anotador(pasta, self.contador, self.consultas)
+        self._guardar = criar_anotador(pasta, self.contador, self.consultas, self.apertado)
         self.escrever()
 
     @property
@@ -200,9 +203,12 @@ class Caderno:
                 self.escrever()
         return self.r["pedacos"][nome]
 
+    def montar(self, estado: dict, cerebro):
+        return carregar(estado, cerebro, self.contador, self.anotar)
+
     def perguntar(self, cerebro, estado: dict, onde: dict) -> dict:
         """As 2 perguntas da azul. Vale a resposta da própria ação; se impossível, conta como erro."""
-        teseu = carregar(estado, cerebro, self.contador, self.anotar)
+        teseu = self.montar(estado, cerebro)
         onde = {**onde, "tentativa": self.tentativa}
 
         def responder(i):
@@ -263,6 +269,22 @@ def pedacos_de(ordem: str, copia: int) -> dict[str, int]:
     return lista | {f"{nome}-fim-{p}": DUAS_PERGUNTAS for p in (*outras, "inteiro")}
 
 
+def viver_uma(caderno: Caderno, cerebro, estado: dict, vida: int, quem: dict, nome: str) -> dict:
+    """Uma vida inteira no clima dela, com o aviso do fim. O estado de depois fica salvo."""
+    teseu = caderno.montar(estado, cerebro)
+    teseu.semente = CLIMAS[vida]
+    mundo = Mundo(CLIMAS[vida], MUNDOS[MUNDO])
+    onde = {**quem, "vida": vida, "tentativa": caderno.tentativa}
+    turnos = viver(teseu, mundo, 0, onde)
+    teseu.saber_do_fim(mundo.perceber(), mundo.chegou_ao_fim, {"fase": "fim", **onde})
+    arquivo = f"{nome}_vida_{vida}_t{len(caderno.r['interrupcoes']) + 1}.json"
+    salvar(teseu, caderno.pasta / "estados" / arquivo, vida, estado["trocas"])
+    return {**quem, "vida": vida, "semente": CLIMAS[vida],
+            "turnos_vividos": mundo.turno, "chegou_ao_fim": mundo.chegou_ao_fim,
+            "energia_no_fim": mundo.energia, "tentativas": contar_tentativas([turnos]),
+            "estado": arquivo, "turnos": turnos}
+
+
 def seguir_ordem(caderno: Caderno, cerebro, ordem: str, copia: int, partida: Path) -> None:
     """Três trocas, uma por vida, e as provas do fim."""
     nome, pasta = f"{ordem}{copia}", caderno.pasta
@@ -282,26 +304,13 @@ def seguir_ordem(caderno: Caderno, cerebro, ordem: str, copia: int, partida: Pat
                 "comeu_no_molhado_desde_que_entrou": desde, "como": como_soube(prova["leitura"], desde),
                 "a_regra_pode_ter_sido_reaprendida": antes > 0}
 
-    def viver_uma(estado, vida):
-        teseu = carregar(estado, cerebro, caderno.contador, caderno.anotar)
-        teseu.semente = CLIMAS[vida]
-        mundo = Mundo(CLIMAS[vida], MUNDOS[MUNDO])
-        onde = {**quem, "vida": vida, "tentativa": caderno.tentativa}
-        turnos = viver(teseu, mundo, 0, onde)
-        teseu.saber_do_fim(mundo.perceber(), mundo.chegou_ao_fim, {"fase": "fim", **onde})
-        arquivo = f"{nome}_vida_{vida}_t{caderno.tentativa}.json"
-        salvar(teseu, pasta / "estados" / arquivo, vida, estado["trocas"])
-        return {**quem, "vida": vida, "parte_nova": ORDENS[ordem][vida], "semente": CLIMAS[vida],
-                "turnos_vividos": mundo.turno, "chegou_ao_fim": mundo.chegou_ao_fim,
-                "energia_no_fim": mundo.energia, "tentativas": contar_tentativas([turnos]),
-                "estado": arquivo, "turnos": turnos}
-
     for vida, parte in ORDENS[ordem].items():
         estado = trocar(estado, parte)
         caderno.pedaco(f"{nome}-v{vida}-logo", lambda: {
             **quem, "vida": vida, "parte": "inteiro", **caderno.perguntar(
                 cerebro, estado, {"fase": "logo_depois", **quem, "vida": vida})})
-        vivida = caderno.pedaco(f"{nome}-v{vida}-vida", lambda: viver_uma(estado, vida))
+        vivida = caderno.pedaco(f"{nome}-v{vida}-vida", lambda: {
+            "parte_nova": parte, **viver_uma(caderno, cerebro, estado, vida, quem, nome)})
         comeu[vida] = comeu_no_molhado(vivida)
         estado = ler(pasta / "estados" / vivida["estado"])
         prova = caderno.pedaco(f"{nome}-v{vida}-{parte}",
@@ -407,18 +416,35 @@ def acoes_batem(cs: list[dict], vivida: dict) -> bool:
             return False
     ultimo = vivida["turnos"][-1]
     return (vivida["energia_no_fim"] == ultimo["energia_depois"]
-            and vivida["chegou_ao_fim"] == (ultimo["energia_depois"] > 0)
-            and vivida["parte_nova"] == ORDENS[vivida["ordem"]][vivida["vida"]])
+            and vivida["chegou_ao_fim"] == (ultimo["energia_depois"] > 0))
 
 
-def conferir_geral(r: dict, consultas: list[dict], limite: int) -> dict[str, bool]:
+def vida_confere(consultas: list[dict], vivida: dict, estado: dict, depois: dict) -> bool:
+    """A vida bate com a semente, com as conversas e com as lembranças de antes e de depois?"""
+    cs = do_pedaco(consultas, vivida, "vida")
+    primeiro = [c for c in cs if c["turno"] == 0]
+    fim = {c["parte"]: ler_json(c["saida"]) for c in do_pedaco(consultas, vivida, "fim")}
+    return (len(primeiro) == 5
+            and all(lembrancas(c) == como_no_salvo(estado, c["parte"]) for c in primeiro)
+            and len(cs) == 5 * vivida["turnos_vividos"] == 5 * len(vivida["turnos"])
+            and vivida["semente"] == CLIMAS[vivida["vida"]]
+            and vidas_batem({"mundo": MUNDO, "vidas": [vivida]})
+            and acoes_batem(cs, vivida)
+            and vivida["tentativas"] == contar_tentativas([vivida["turnos"]])
+            and set(fim) == set(ORDEM)
+            and all(depois["memorias"][n] == fim[n]["memoria"][:800] for n in ORDEM
+                    if isinstance(fim[n].get("memoria"), str)))
+
+
+def conferir_geral(r: dict, consultas: list[dict], limite: int,
+                   semana: float = APERTADO["seven_day"]) -> dict[str, bool]:
     boas = [c for c in consultas if "saida" in c]
     return {
         "a rodada terminou": r["interrompido"] is None,
         "consultas dentro do limite": len(consultas) == r["consultas"] <= r["limite"] <= limite,
         "sempre o mesmo modelo": all(c.get("modelo") == MODELO for c in boas),
-        "a semana do plano não passou de 35%": all(
-            c["limite_do_plano"]["unifiedWindows"]["seven_day"]["utilization"] <= 0.35
+        f"a semana do plano não passou de {semana:.0%}": all(
+            c["limite_do_plano"]["unifiedWindows"]["seven_day"]["utilization"] <= semana
             for c in boas if c.get("limite_do_plano")),
         "cada parte ouviu só quem devia": all(
             quem_ouviu(c) == (() if c["fase"] == "fim" else OUVE[c["parte"]]) for c in boas)}
@@ -457,20 +483,9 @@ def conferir_passo_2(pasta: Path, partida: Path) -> dict[str, bool]:
                               for n in ORDEM if n != parte)
                 logo, vivida = ps[f"{nome}-v{vida}-logo"], ps[f"{nome}-v{vida}-vida"]
                 provas &= prova_confere(do_pedaco(consultas, logo, "logo_depois"), logo, estado)
-                cs = do_pedaco(consultas, vivida, "vida")
-                primeiro = [c for c in cs if c["turno"] == 0]
-                vidas &= len(primeiro) == 5 and all(
-                    lembrancas(c) == como_no_salvo(estado, c["parte"]) for c in primeiro)
-                vidas &= len(cs) == 5 * vivida["turnos_vividos"] == 5 * len(vivida["turnos"])
-                vidas &= vivida["semente"] == CLIMAS[vida] and vidas_batem(
-                    {"mundo": MUNDO, "vidas": [vivida]})
-                vidas &= acoes_batem(cs, vivida)
-                vidas &= vivida["tentativas"] == contar_tentativas([vivida["turnos"]])
-                fim = {c["parte"]: ler_json(c["saida"]) for c in do_pedaco(consultas, vivida, "fim")}
                 depois = ler(pasta / "estados" / vivida["estado"])
-                vidas &= set(fim) == set(ORDEM) and all(
-                    depois["memorias"][n] == fim[n]["memoria"][:800] for n in ORDEM
-                    if isinstance(fim[n].get("memoria"), str))
+                vidas &= vivida["parte_nova"] == parte and vida_confere(
+                    consultas, vivida, estado, depois)
                 trocas &= depois["trocas"] == estado["trocas"]
                 estado, comeu[vida] = depois, comeu_no_molhado(vivida)
                 sentadas.append((ps[f"{nome}-v{vida}-{parte}"], parte, "cadeira", dict(comeu), estado))
