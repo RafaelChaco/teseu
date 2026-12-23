@@ -350,9 +350,11 @@ O que não conta:
 - *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado. É a própria 3037 (7 no seco e 6 no molhado).
 - *Medida principal:* a nota da azul na prova depois da vida 6. Também mostramos, sem decidir nada: o turno da primeira decisão diferente, os turnos vividos e as azuis comidas no seco e no molhado. As 3 provas novas mostram a variação sem viver nada.
 - *Para que serve:* dá uma ideia da variação, não uma régua exata. Com 3 cópias, uma 4ª cópia igual cairia fora da faixa das outras em metade das vezes. Por isso, a troca também terá de ser repetida: uma troca só não vai mostrar nada. As 3 cópias intactas servem de comparação para as trocadas.
-- *Se faltar consulta* para uma cópia inteira (140), ela não começa.
+- *Se faltar consulta* para uma cópia inteira (140), ela não começa. Se a rodada cair, cópia completa não se refaz, e o que a interrompida gastou conta no limite.
+- *O diário de B é curto.* Só resta nele uma perda da azul no molhado, a última linha. Se a cópia viver a vida inteira sem errar no molhado, essa linha some, e foi assim que C caiu. Então uma nota menor pode vir de ter vivido bem. Para cada cópia, mostramos se a perda ainda estava no diário na hora da prova. O mesmo vale para as cópias trocadas.
+- *Uma prova por cópia* não separa "a vida mudou a cópia" de "a resposta oscilou".
 - *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
-- *O que se espera ver:* as cópias se separam antes do turno 6, os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
+- *O que se espera ver:* nos três pares, as cópias se separam antes do turno 6 (contando do 0), os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
 - *Limite:* três cópias de um Teseu só dão uma ideia grosseira da variação.
 
 **A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.

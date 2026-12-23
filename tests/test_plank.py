@@ -12,7 +12,7 @@ from organismo.partes import ORDEM
 from organismo.piloto import viver
 from organismo.prova_nova import MODELO, restaurar
 from organismo.teseu import Teseu
-from organismo.variacao import UMA_COPIA, rodar
+from organismo.variacao import UMA_COPIA, perda_no_diario, rodar
 from organismo.vidas import RESULTADOS
 from plank import carregar, comparar, salvar, trocar
 from plank.plank import ler
@@ -127,3 +127,28 @@ def test_variacao_inteira_e_no_limite(tmp_path):
         assert len({c["entrada"] for c in vida if c["parte"] == n}) == 1
     r = rodar(CerebroFalso(modelo=MODELO), tmp_path / "w", "etapa2_repeticao_b", limite=UMA_COPIA)
     assert len(r["copias"]) == 1 and r["copias_que_nao_couberam"] == 2 and r["pares"] == []
+
+
+def test_variacao_continua_sem_refazer_copia_completa(tmp_path):
+    falso, pasta = CerebroFalso(modelo=MODELO), tmp_path / "v"
+    uma = rodar(falso, tmp_path / "u", "etapa2_repeticao_b", copias=1)["consultas"]
+    falso.recebido.clear()
+
+    def cai(texto, entrada):
+        if len(falso.recebido) >= 2 * uma - 3:  # na prova da 2ª cópia, que já foi salva
+            raise RuntimeError("queda")
+        return falso(texto, entrada)
+    r = rodar(cai, pasta, "etapa2_repeticao_b")
+    assert "queda" in r["interrompido"] and len(r["copias"]) == 1
+    primeira, gastas = r["copias"][0], r["consultas"]
+    r = rodar(CerebroFalso(modelo=MODELO), pasta, "etapa2_repeticao_b", continuar=True)
+    assert r["interrompido"] is None and r["copias"][0] == json.loads(json.dumps(primeira))
+    assert [c["copia"] for c in r["copias"]] == [1, 3, 4] and len(r["pares"]) == 3
+    assert r["consultas"] == gastas + 2 * uma <= 430
+    assert all(isinstance(c["perda_da_azul_no_diario"], bool) for c in r["copias"])
+
+
+def test_perda_no_diario():
+    b, _ = restaurar("etapa2_repeticao_b", None, None, None)
+    c, _ = restaurar("etapa2_repeticao_c", None, None, None)
+    assert perda_no_diario(b) and not perda_no_diario(c)
