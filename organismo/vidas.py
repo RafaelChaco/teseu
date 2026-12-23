@@ -47,8 +47,8 @@ class PlanoApertado(Exception):
     """O uso do plano chegou perto do limite. O teste para, e o que já saiu fica guardado."""
 
 
-def conferir_plano(aviso: dict | None) -> None:
-    for janela, maximo in APERTADO.items():
+def conferir_plano(aviso: dict | None, apertado: dict = APERTADO) -> None:
+    for janela, maximo in apertado.items():
         uso = ((aviso or {}).get("unifiedWindows") or {}).get(janela, {}).get("utilization") or 0
         if uso > maximo:
             raise PlanoApertado(f"{janela} em {uso:.0%}")
@@ -91,7 +91,7 @@ def provar(teseu: Teseu, fase: str, vezes: int, guardar) -> None:
         guardar(nota)
 
 
-def criar_anotador(pasta: Path, contador: Contador, consultas: list):
+def criar_anotador(pasta: Path, contador: Contador, consultas: list, apertado: dict = APERTADO):
     """Guarda cada consulta no arquivo na hora e para tudo se o plano apertar."""
     trava = threading.Lock()
 
@@ -100,7 +100,7 @@ def criar_anotador(pasta: Path, contador: Contador, consultas: list):
             arquivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
             consultas.append(registro)
         try:
-            conferir_plano(registro.get("limite_do_plano"))
+            conferir_plano(registro.get("limite_do_plano"), apertado)
         except PlanoApertado as erro:
             contador.fechar(erro)
             raise

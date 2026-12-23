@@ -4,30 +4,47 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 4, aberta, esperando o Rafael. Chegamos aqui **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
+**Etapa atual:** 5, ainda não começada. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
 
 ## Próximo passo
 
-**Passos 1 e 2 da etapa 4 feitos em 23/12/2026. Parado, esperando o Rafael.** O veredito das duas ordens é "não ficou claro": 4 de 6 na A e 1 de 6 na B (`resultados/etapa4_ordens_analise.md`). Não rodar nenhuma consulta antes de ele aprovar um plano e um gasto.
+**Começar a etapa 5 (site, vídeo e texto), em uma conversa nova.** Não há mais rodadas do experimento. A etapa 5 usa só o que já está gravado em `resultados/`.
 
-Para continuar, uma conversa nova precisa saber:
+**O que ela precisa saber: as 3 descobertas mais fortes, na ordem da história.** Todas são sobre a regra da fruta azul, e todas são pistas, não provas.
 
-- **O que falta decidir:** o que vem antes de trocar o corpo (passo 3).
-  - *Cópias sem troca (minha recomendação):* 3 cópias de `resultados/etapa3_troca_passo2/` vivem as vidas 7 a 9, nos climas 3038, 3041 e 3042. As partes esqueceram muito nas duas ordens, e isso mostra se cópias sem troca esquecem igual. São 990 consultas de vida, mais 10 por prova: cerca de 1.200. **Não responde se a ordem decide.**
-  - *Repetir as duas ordens com cópias novas:* é o que responderia se a ordem decide. Custa até 860 por par.
-  - *Ir direto ao passo 3,* trocar o corpo.
-- **Antes de rodar as cópias sem troca,** escrever quantas contam como "esqueceu igual". Mostrar também o que está escrito na memória: a prova chama de "em dúvida" quem escreve "pode custar -31".
-- **Se for o passo 3:** as seis histórias, já com quatro partes trocadas, estão em `resultados/etapa4_ordens_passo2/estados/`, nos arquivos da vida 9. Só na A, cópia 2, a regra que resta veio inteira do Teseu original. Nas outras cinco, o Teseu comeu a azul no molhado e perdeu 31 de novo.
-- **A cadeira da ação funciona** (`organismo/ordens.py`), e `python3 -m organismo.ordens conferir` refaz tudo sem IA.
-- **Tempo:** cada par de histórias levou cerca de 35 minutos. O limite de um processo em segundo plano é de 2 horas.
-- Usar climas novos a partir da semente 3043, a não ser para comparar com o que já rodou.
-- **Falta na etapa 4:** corpo, troca total, conversa embaralhada, agente sozinho e o teste da superstição.
+**1. O Teseu descobre uma regra do mundo errando.** Com diário, no mundo invertido, ele come a azul, perde 31 e aprende que ela faz mal com o chão molhado.
 
-O programa para sozinho se a semana do plano passar de 35%. Ela está em 33% e recomeça em 27/12/2026.
+- *Números:* cinco Teseus (A, B, C, J e K) viveram 5 vidas cada. Nas provas depois das vidas, acertaram a azul inteira em 11 de 15; antes de viver, em 3 de 15. Quatro dos cinco passaram a acertar nas provas; K não. Na vida, B e J só usaram a regra em parte.
+- *Limites:* no mundo normal, só 1 de 4 (D) acertou a azul nas provas, e nem ele a usou bem na vida. Ninguém descobriu a regra da vermelha. Viver mais que um hábito simples sem IA não ficou mostrado: desses cinco, só J passou, por pouco (21,0 turnos contra 20,0). A etapa 2 não cumpriu o critério: embaralhar as mensagens não mostrou piora clara.
+- *Onde:* `etapa2_repeticao_analise.md`, `etapa2_completo_veredito.md` e `etapa2_normal_analise.md`.
+
+**2. Uma peça nova pode aprender com as antigas, sem errar ela mesma.** Trocamos a parte que decide por uma em branco. Depois de uma vida ouvindo as outras, ela sabia a regra sozinha.
+
+- *Números:* a ação nova acertou em 3 de 3 cópias, sem nenhuma comer a azul no molhado. Sem saber nada, isso sai em 0,5% das vezes. Na ordem A, o planejamento novo também aprendeu ouvindo, em 3 de 3. Em 1 das 6 histórias (A, cópia 2), a regra atravessou três trocas e, no fim, só estava em peças trocadas.
+- *Limites:* só passa se quem sabe ainda está lá para contar. Se a ordem das trocas decide, **não ficou claro**: 4 de 6 na A e 1 de 6 na B. "Trocar" é apagar o que a parte lembra; o modelo de IA é o mesmo. O corpo nunca foi trocado, então o navio inteiro não foi testado.
+- *Onde:* `etapa3_troca_analise.md` e `etapa4_ordens_analise.md`.
+
+**3. Nem precisa trocar peça: com o tempo, ele volta a errar sozinho.** Muitas partes passam a escrever que a azul no molhado "nunca foi testada". Aí o Teseu testa de novo, e perde 31 de novo.
+
+- *Números:* sem nenhuma troca nova, 3 de 3 cópias comeram a azul no molhado nas vidas 7 a 9 (com trocas, 5 de 6). Nas 9 vezes em que isso aconteceu, com e sem troca, foi de propósito, como teste. Em 7 das 9, a memória de quem decidiu já não tinha a regra. Sem troca, 6 das 12 partes que sabiam passaram a escrever "nunca testada" ou "não confirmada".
+- *Limites:* são 3 cópias de um Teseu, com uma regra. Voltar a errar não prova esquecimento: a cópia 2 sabia e testou mesmo assim. Pode ser só mais chances, e não mais tempo. **Não diz que a troca não atrapalha.**
+- *Onde:* `etapa4_sem_troca_analise.md` e `etapa4_sem_troca_cetico.md`.
+
+**Uma frase que cabe no vídeo:** "O que ele aprendeu pode passar para uma peça nova. Mas também pode se perder sem trocar peça nenhuma." Não dizer "provamos", "a ordem importa" nem "o Teseu sobreviveu à troca".
+
+**Partidas boas para o site** (já gravadas):
+
+- *Esquece tudo e erra:* sem troca, cópia 3, vida 8, 16ª ação. As quatro partes que sabiam escrevem "nunca testada", e ele perde 31. Está em `etapa4_sem_troca/`.
+- *Sabe e testa mesmo assim:* sem troca, cópia 2, vida 8, 16ª ação. Duas partes avisam, e a crítica pede o teste.
+- *A regra atravessa:* ordem A, cópia 2, em `etapa4_ordens_passo2/`.
+
+`python3 -m organismo.sem_troca comidas` mostra o que cada parte disse nessas horas, sem IA.
+
+O programa para sozinho se a semana do plano passar de 35%. Ela terminou em 36% e recomeça em 27/12/2026. A etapa 5 não precisa de consultas do experimento.
 
 ## Regras do projeto
 
-1. Só avançamos quando o "pronto quando" da etapa atual for cumprido. Houve uma exceção, da etapa 2 para a 3, decidida pelo Rafael em 23/12/2026.
+1. Só avançamos quando o "pronto quando" da etapa atual for cumprido. Houve duas exceções, decididas pelo Rafael em 23/12/2026: da etapa 2 para a 3, e o fim da etapa 4 como exploratória.
 2. Nada de gasto além do plano Pro: sem chave de API e com os créditos de uso desligados.
 3. As partes do Teseu nunca têm acesso aos arquivos do projeto. Elas recebem só o que percebem, a própria memória e as mensagens das outras partes.
 4. Todo resultado é guardado, inclusive o que contraria a hipótese.
@@ -411,6 +428,8 @@ O que não conta:
 
 ### 4. O navio inteiro
 
+**Encerrada em 23/12/2026 como exploratória, por decisão do Rafael. NÃO cumpriu o "pronto quando", e o critério não mudou.** Os itens abaixo ficaram em aberto e foram para "Para depois".
+
 - [ ] Trocar as cinco partes, medindo logo após a troca e depois da convivência
 - [ ] Comparar: intacto, troca gradual, troca total, conversa embaralhada e agente sozinho
 - [ ] Repetir em outras ordens de troca e em outros mundos, até onde o limite do plano permitir
@@ -511,6 +530,68 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
   - A crença falsa da energia apareceu em partes novas em 3 das 6 histórias.
 - **Gasto:** a semana do plano foi de 31% para 33%.
 
+**Plano da última rodada: cópias sem troca** (do Rafael, aprovado em 23/12/2026 com até 1.300 consultas; tudo abaixo foi escrito antes de rodar):
+
+- **Pergunta:** sem trocar nenhuma parte, o Teseu também perde a regra da azul com o tempo?
+- *Quem:* 3 cópias, `resultados/etapa3_troca_passo2/copia_1.json` a `copia_3.json`. São as mesmas de onde saíram as duas ordens.
+- *O que vivem:* as vidas 7, 8 e 9 nos climas 3038, 3041 e 3042, os mesmos das duas ordens. **Nenhuma troca.**
+- *Provas:* antes da vida 7 e depois da vida 9, visão, planejamento, crítica e ação sentam na cadeira da ação (240 consultas). Depois da vida 9, o Teseu inteiro responde às 2 perguntas da azul (30). As vidas gastam até 990. Total: até 1.260.
+
+*Medida principal:* em quantas das 3 cópias o Teseu comeu a azul no chão molhado, pelo menos uma vez, nas vidas 7 a 9. Com trocas, isso aconteceu em 5 das 6 histórias.
+
+*Como ler* (qualquer resultado encerra o experimento):
+
+- **2 ou 3 de 3:** o tempo já basta para o Teseu voltar a errar. A troca não é necessária para isso. Não quer dizer que ela não atrapalhe.
+- **1 de 3:** acontece sem troca, mas não dá para dizer se menos do que com troca.
+- **0 de 3:** pista de que a troca pesa. Se não houvesse diferença, 0 de 3 contra 5 de 6 sairia por sorte em cerca de 5% das vezes.
+- **Menos de 3 cópias completas:** mostrar os números, sem conclusão.
+
+*Também mostramos, sem decidir:*
+
+1. Quantas partes sabiam antes da vida 7 e quantas ainda sabem no fim, pela cadeira da ação.
+2. Se quem comeu a azul no molhado tinha esquecido a regra ou estava testando de propósito. São duas perguntas, porque quem esquece também pode testar:
+   - *A ação ainda tinha a regra?* Olhamos a memória e o diário que ela recebeu naquele turno. "Tinha" quer dizer que ali está escrito que a azul no molhado já custou 31 (ou matou), sem a parte dizer que isso não está confirmado. A resposta principal é a memória; o diário aparece ao lado, porque os dois podem discordar. Também dizemos se outra parte avisou da perda naquele turno.
+   - *Era de propósito?* Só se a mensagem dela, ou o plano que ela seguiu, fala em testar, confirmar ou descobrir o efeito da azul.
+3. Quantas partes que sabiam a regra passaram a escrever que a azul no molhado "nunca foi testada" ou "não está confirmada", aqui e nas seis histórias das duas ordens, só com as conversas gravadas:
+   - *Quem conta:* visão, planejamento, crítica e ação, cada uma em cada história, se viveu pelo menos uma das vidas 7 a 9. O corpo não, porque nunca soube a regra. Uma parte que sai e a que entra no lugar são duas.
+   - *Sabia:* em algum momento, a memória dela (a de partida ou uma escrita nas vidas 7 a 9) liga a azul no molhado à perda de 31 ou à morte, como algo que aconteceu. Uma regra seca, como "azul molhado: -31", conta: quase todas as memórias escrevem assim. É mais frouxo do que na cadeira, que chama "custa -31" de "em dúvida".
+   - *Passou a escrever:* em uma memória posterior, a mesma parte diz que a azul no molhado nunca foi testada, não foi testada, não está confirmada ou está pendente. Vale a memória, porque é ela que segue adiante.
+   - *Conta à parte:* frases com uma condição a mais ("no molhado sem chuva", "com energia alta"), frases que dizem isso e guardam a perda de 31 da azul ao mesmo tempo, "não reconfirmada" e "só 1 caso".
+   - *Não é "passou a escrever":* a dúvida que já estava na memória de partida. A visão das cópias 1 e 3 já começa com uma, com condição a mais.
+   - O programa só acha as frases. Eu leio todas, e a tabela da leitura fica em `resultados/`.
+
+*Limites para dizer no resultado:*
+
+- São 3 cópias de um Teseu, com uma regra. É uma pista, não uma prova.
+- Comer a azul no molhado não prova esquecimento: B já fez isso mesmo sabendo a regra.
+- O veredito das duas ordens continua "não ficou claro".
+- *Acrescentados pelo cético, antes de rodar:*
+  - A medida mostra se o Teseu "voltou a errar", não se "perdeu a regra". Mesmo com 2 ou 3 de 3, para falar em esquecimento é preciso olhar quantas partes ainda sabem no fim e a memória de quem comeu. B já tinha comido a azul no molhado nas vidas 2, 4 e 5, e na 5 sabia da perda: comeu com energia 12.
+  - Pode ser só mais chances, e não mais tempo. Se a chance de errar fosse sempre de 20% por vida, 2 ou 3 de 3 sairia em 48% das vezes.
+  - "Sem troca" quer dizer "sem troca nova". Nas três cópias, a ação já tinha sido trocada depois da vida 5, como nas duas ordens.
+  - Os 5% tratam as nove histórias como independentes, e elas vêm de só 3 cópias. Comparando dentro de cada cópia, seriam cerca de 7%. E o 5 de 6 já era conhecido quando a regra foi escrita.
+
+*Detalhes técnicos, decididos antes de rodar* (não mudam a pergunta, a leitura nem o gasto):
+
+- **As 3 cópias rodam ao mesmo tempo.** Uma cópia está completa quando tem as 3 vidas e as 9 provas.
+- **O programa para sozinho** se a semana do plano passar de **45%** (só nesta rodada; nas outras continua 35%), se a janela de 5 horas passar de 80%, se aparecerem créditos pagos, se o modelo mudar ou se ele deixar de enxergar o uso do plano.
+- **Se a rodada cair, nada se refaz,** nem no meio de uma vida: as respostas já gravadas são reaproveitadas, e a vida segue do ponto em que parou. Assim, uma parada não gasta duas vezes nem dá uma segunda chance a um resultado.
+- **O programa para em 1.285 consultas,** e não em 1.300: as 15 de folga cobrem respostas que podem se perder se o processo morrer. Cada morte tira mais 15. Uma trava impede dois processos na mesma rodada.
+- **Modelo diferente ou créditos pagos:** não se continua. Parar e mostrar.
+- O programa é `organismo/sem_troca.py`, que usa as peças de `organismo/ordens.py`.
+
+O cético revisou o plano e o código antes de rodar e não achou nada que mude a pergunta, a leitura ou o gasto. O texto e o código já trazem as correções dele.
+
+**Resultado das cópias sem troca** (`resultados/etapa4_sem_troca_analise.md`, 1.160 consultas):
+
+- **O tempo já basta para o Teseu voltar a errar:** 3 de 3 cópias comeram a azul no molhado. A troca não é necessária para isso. Não quer dizer que ela não atrapalhe.
+- **Quantas partes sabiam:** 7 de 12 antes e 6 de 12 no fim, mas só 4 das 7 são as mesmas. Na pergunta do chão molhado, 1 de 12 comia antes e 5 de 12 no fim.
+- **Esquecido ou testando?** As 4 vezes foram de propósito. Em 2, a memória da ação já não tinha a regra. Nas duas ordens, foram 5 de 5.
+- **Passaram a escrever "nunca testada" ou "não confirmada":** 6 de 12 sem troca e 11 de 33 nas duas ordens. Os prazos são diferentes, então as contas não se comparam direto.
+- **Limites:** 3 cópias de um Teseu, uma regra. É uma pista, não uma prova. Comer no molhado não prova esquecimento. O veredito das duas ordens continua "não ficou claro".
+- **O cético** refez as contas e não derrubou o 3 de 3. As correções dele estão em `resultados/etapa4_sem_troca_cetico.md`.
+- **Gasto:** a semana do plano foi de 35% para 36%. A parada automática voltou a 35%.
+
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 
 ### 5. O laboratório
@@ -551,6 +632,13 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 
 ## Para depois
 
+- O que não foi feito na etapa 4:
+  - trocar o corpo e completar o navio;
+  - comparar com a troca total, a conversa embaralhada e o agente sozinho;
+  - repetir as duas ordens com cópias novas, para saber se a ordem decide;
+  - repetir com outros Teseus, outros mundos e mais cópias, inclusive para saber se a troca atrapalha;
+  - o teste da superstição: trocar a regra da azul no meio da vida, sem aviso
+- Uma ideia que saiu do resultado: ver se ele para de "testar" o que já sabe quando a memória guarda também a prova de cada regra
 - BabelBench: as melhores formas de um agente ensinar outro
 - Engenharia biomédica, começando pela parte que sente o corpo
 
@@ -599,3 +687,8 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | Primeira troca feita com 510 consultas: a ação nova de B aprendeu a regra da azul ouvindo as outras, 3 de 3. A etapa 3 fecha, e o trabalho para antes da etapa 4 |
 | 23/12/2026 | O Rafael aprova o plano das duas ordens de troca, com até 2.800 consultas, parando depois do passo 2 |
 | 23/12/2026 | Duas ordens de troca: 2.600 consultas. A medida nova funciona, e o veredito é "não ficou claro" (4 de 6 na A, 1 de 6 na B). A regra não muda. O trabalho para até o Rafael escolher o próximo passo |
+| 23/12/2026 | O Rafael aprova a última rodada do experimento: 3 cópias sem troca, com até 1.300 consultas. Qualquer resultado encerra o experimento |
+| 23/12/2026 | Decisão do Rafael: só nesta rodada, a parada automática da semana do plano sobe de 35% para 45%. No fim, volta a 35% |
+| 23/12/2026 | Cópias sem troca: 1.160 consultas. 3 de 3 voltaram a comer a azul no molhado: o tempo já basta para o Teseu voltar a errar |
+| 23/12/2026 | Decisão do Rafael: o experimento termina aqui. A etapa 4 fica como exploratória: NÃO cumpriu o "pronto quando", e o critério não muda. O que não foi feito vai para "Para depois" |
+| 23/12/2026 | A parada automática da semana do plano voltou a 35%, como o Rafael tinha decidido |
