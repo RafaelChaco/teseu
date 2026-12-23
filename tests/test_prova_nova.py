@@ -1,11 +1,13 @@
 """A prova nova nos Teseus salvos, com respostas gravadas ou falsas: nenhuma IA é consultada."""
 
 import json
+import threading
 
 import pytest
 
 from mundo.jogadores import ATALHOS
 from mundo.prova import ELEMENTOS, INVERTIDO, MUNDOS, aplicar, corrigir
+from organismo.cerebro import Contador
 from organismo.prova_nova import (MODELO, QUEM, julgar, pergunta_ruim, restaurar, rodar)
 from organismo.vidas import RESULTADOS
 from tests.test_organismo import CerebroFalso
@@ -18,15 +20,23 @@ def gravadas(nome, vez):
 
 
 @pytest.mark.parametrize("nome", QUEM)
-def test_o_teseu_volta_igual_letra_por_letra(nome, tmp_path):
+def test_o_teseu_volta_igual_letra_por_letra(nome):
     """Com as respostas da prova antiga, cada entrada da prova nova é igual à antiga."""
-    antigas = {c["entrada"]: c["saida"] for c in gravadas(nome, 1)}
+    antigas = {(c["pergunta"], c["parte"]): c for c in gravadas(nome, 1)}
     assert len(antigas) == 30
+    agora = threading.local()  # as perguntas correm em paralelo: cada fio sabe qual é a sua
 
     def cerebro(_, entrada):
-        return antigas.pop(entrada), {"modelo": MODELO}  # entrada diferente derruba o teste
-    from organismo.cerebro import Contador
+        c = antigas.pop(agora.chave)
+        assert entrada == c["entrada"]
+        return c["saida"], {"modelo": MODELO}
     teseu, r = restaurar(nome, cerebro, Contador(30), lambda registro: None)
+    original = teseu._consultar
+
+    def consultar(parte, situacao, memorias, onde):
+        agora.chave = onde["pergunta"], parte
+        return original(parte, situacao, memorias, onde)
+    teseu._consultar = consultar
     assert teseu.fazer_prova({}) == r["provas_depois"][0]["respostas"] and not antigas
 
 

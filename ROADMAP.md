@@ -335,7 +335,7 @@ O que não conta:
 **Quanto o Teseu varia sozinho** (só se alguém passar; escrito antes de rodar):
 
 - O Plank salva o Teseu escolhido e carrega 3 cópias iguais, sem trocar nada. As três vivem a vida 6 no mesmo clima novo, sabem do fim e fazem 1 prova. São até 140 consultas por cópia, 420 no total.
-- *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado.
+- *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado. É a própria 3037 (7 no seco e 6 no molhado).
 - *O que se mede, entre as cópias:* o turno da primeira decisão diferente, os turnos vividos, as azuis comidas no seco e no molhado e a nota da prova depois. As 3 provas novas mostram a variação sem viver nada.
 - *Para que serve:* é a régua da troca. Uma diferença depois da troca só diz algo se for maior que a diferença entre cópias iguais.
 - *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
