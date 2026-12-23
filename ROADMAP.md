@@ -4,22 +4,22 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 3 fechada; a 4 espera o Rafael. Chegamos aqui **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
+**Etapa atual:** 4, aberta, esperando o Rafael. Chegamos aqui **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
 
 ## Próximo passo
 
-**Etapa 3 fechada em 23/12/2026. Parado antes da etapa 4, esperando o Rafael.** A primeira troca funcionou: a ação nova de B aprendeu a regra da azul ouvindo as outras (`resultados/etapa3_troca_analise.md`). Não rodar nenhuma consulta antes de ele aprovar um plano e um gasto para a etapa 4.
+**Passos 1 e 2 da etapa 4 feitos em 23/12/2026. Parado, esperando o Rafael.** O veredito das duas ordens é "não ficou claro": 4 de 6 na A e 1 de 6 na B (`resultados/etapa4_ordens_analise.md`). Não rodar nenhuma consulta antes de ele aprovar um plano e um gasto.
 
-Para desenhar a etapa 4, uma conversa nova precisa saber:
+Para continuar, uma conversa nova precisa saber:
 
-- **Ponto de partida:** as 3 cópias com a ação nova, `resultados/etapa3_troca_passo2/copia_1.json` a `copia_3.json`, que já viveram a vida 6. As intactas estão em `resultados/etapa3_variacao_b/`.
-- **Gasto:** cada troca nova custa até 420 consultas (3 cópias, 1 vida e 1 prova). As quatro trocas que faltam dão cerca de 1.700, sem contar as comparações. As 1.200 consultas de 23/12 levaram a semana do plano de 27% para 29%.
-- **Falta decidir como medir as outras partes sozinhas.** A prova sozinha funciona para a ação, porque é ela que responde. Para visão, corpo, planejamento e crítica, é preciso escrever antes o que conta como saber.
-- **O corpo de B nunca soube a regra da azul.** Trocá-lo não testa a passagem dela.
-- **Pista para testar:** o que as outras não dizem na hora demora mais a passar para a parte nova.
-- Usar climas novos, a partir da semente 3038.
+- **O que falta decidir:** se antes de trocar o corpo (passo 3) vale rodar **cópias sem troca** nas vidas 7 a 9. A regra se perdeu nas duas ordens, e só essa comparação diz se foi a troca ou esquecimento comum. Seriam 3 cópias de `resultados/etapa3_troca_passo2/`, nos climas 3038, 3041 e 3042, com até cerca de 1.200 consultas. É a minha recomendação.
+- **Se for o passo 3:** as seis histórias, já com quatro partes trocadas, estão em `resultados/etapa4_ordens_passo2/estados/`, nos arquivos da vida 9. Mas quase nada da regra original resta nelas: o que sabem da azul, em boa parte, reaprenderam perdendo 31.
+- **A cadeira da ação funciona** (`organismo/ordens.py`), e `python3 -m organismo.ordens conferir` refaz tudo sem IA.
+- **Tempo:** cada par de histórias levou cerca de 35 minutos. O limite de um processo em segundo plano é de 2 horas.
+- Usar climas novos a partir da semente 3043, a não ser para comparar com o que já rodou.
+- **Falta na etapa 4:** corpo, troca total, conversa embaralhada, agente sozinho e o teste da superstição.
 
-O programa para sozinho se a semana do plano passar de 35%.
+O programa para sozinho se a semana do plano passar de 35%. Ela está em 33% e recomeça em 27/12/2026.
 
 ## Regras do projeto
 
@@ -494,6 +494,16 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 
 *Parar depois do passo 2.* Trocar o corpo é o passo 3 e precisa de outro OK do Rafael.
 
+**Resultado das duas ordens** (`resultados/etapa4_ordens_analise.md`, 2.600 consultas: 120 no passo 1 e 2.480 no passo 2):
+
+- **Passo 1: a medida funciona.** Planejamento e crítica souberam em 6 de 6, a visão em 3 de 3 e o corpo em 0 de 3.
+- **Veredito do passo 2: não ficou claro.** "Ouviu" em 4 de 6 provas na ordem A e em 1 de 6 na B. A regra pedia pelo menos 5 na A.
+- **Na A,** o planejamento novo aprendeu ouvindo nas três cópias. A crítica nova também soube nas três, mas em duas o Teseu tinha comido a azul no molhado, e isso conta como "sentiu".
+- **Na B,** ninguém ouviu do Teseu original. O único "ouviu" veio de uma regra reaprendida na vida 8.
+- **Pista, não conclusão:** o esquecimento foi grande dos dois lados. Na A, a visão antiga perdeu a regra em duas cópias, e no fim nem o planejamento nem a crítica souberam. Na B, a ação antiga a perdeu nas três. Sem cópias intactas nas mesmas vidas, não dá para dizer se a causa é a troca ou o diário curto.
+- **A crença falsa da energia passou adiante** em 5 das 6 histórias.
+- **Gasto:** a semana do plano foi de 31% para 33%.
+
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 
 ### 5. O laboratório
@@ -580,3 +590,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | Variação de B sem troca: 420 consultas, 690 das 700 no total. As três cópias chegaram ao fim com a azul em 2 de 2. O trabalho para antes da primeira troca, com o plano escrito, até o OK do Rafael |
 | 23/12/2026 | O Rafael aprova a primeira troca inteira, com a medida nova (a ação faz a prova sozinha) e até 540 consultas novas |
 | 23/12/2026 | Primeira troca feita com 510 consultas: a ação nova de B aprendeu a regra da azul ouvindo as outras, 3 de 3. A etapa 3 fecha, e o trabalho para antes da etapa 4 |
+| 23/12/2026 | O Rafael aprova o plano das duas ordens de troca, com até 2.800 consultas, parando depois do passo 2 |
+| 23/12/2026 | Duas ordens de troca: 2.600 consultas. A medida nova funciona, e o veredito é "não ficou claro" (4 de 6 na A, 1 de 6 na B). A regra não muda. O trabalho para até o Rafael escolher o próximo passo |
