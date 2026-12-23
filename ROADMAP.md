@@ -8,9 +8,9 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Parado antes da primeira troca, esperando o OK do Rafael.** O plano está em "Plano da primeira troca", na etapa 3. Ele pede até 540 consultas novas, porque as 700 acabaram (690 usadas).
+**Em andamento: a primeira troca, aprovada pelo Rafael em 23/12/2026.** O plano está em "Plano da primeira troca", na etapa 3. São até 540 consultas novas, além das 690 já usadas. Parar se a medida não funcionar no passo 1, se a semana do plano passar de 35%, se uma rodada falhar ou se uma conferência não passar.
 
-O código está pronto e testado sem IA (`organismo/troca.py`), e o cético já o revisou. Depois do OK:
+O código está pronto e testado sem IA (`organismo/troca.py`), e o cético já o revisou. Passos:
 
 1. `python3 -m organismo.troca passo1` e `python3 -m organismo.troca conferir`. Se a medida não funcionar ou uma conferência falhar, parar e mostrar.
 2. `python3 -m organismo.troca passo2` (dar 2 horas de limite ao comando) e `conferir` de novo.
@@ -362,7 +362,7 @@ O que não conta:
 
 **Resultado da variação** (`resultados/etapa3_variacao_b_analise.md`, 420 consultas): as três cópias de B viveram os 21 turnos e tiraram 2 de 2 na azul. Separaram-se nos turnos 4, 4 e 10, sempre na dúvida de comer a azul no seco, e 17 das 21 ações de cada par foram iguais. B acerta a azul de forma estável na prova; a água oscila e não serve de medida.
 
-**Plano da primeira troca** (proposta de 23/12/2026, já corrigida pelo cético; **não rodar sem o OK do Rafael**):
+**Plano da primeira troca** (proposta de 23/12/2026, já corrigida pelo cético e aprovada pelo Rafael antes de rodar):
 
 - *O que se troca:* a **ação**, em B, como ele estava no fim da vida 5. A nova tem as mesmas instruções, com memória e diário em branco. Trocar é apagar o que essa parte lembra; o modelo de IA é o mesmo.
 - *Por que a ação:* é ela que decide o que o organismo faz, e a antiga sabia a regra da azul.
@@ -484,3 +484,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | Prova nova: 270 consultas. B passou, C caiu e J ficou em dúvida por uma frase. O Plank foi criado e testado sem IA. O trabalho para até o Rafael escolher entre B e J |
 | 23/12/2026 | O Rafael escolhe o Teseu B para a medida da variação e as trocas |
 | 23/12/2026 | Variação de B sem troca: 420 consultas, 690 das 700 no total. As três cópias chegaram ao fim com a azul em 2 de 2. O trabalho para antes da primeira troca, com o plano escrito, até o OK do Rafael |
+| 23/12/2026 | O Rafael aprova a primeira troca inteira, com a medida nova (a ação faz a prova sozinha) e até 540 consultas novas |
