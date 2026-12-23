@@ -3890,17 +3890,3873 @@
         "seco": "Chão seco e energia 50 estão na faixa em que o azul rendeu +39 antes, então vou comer agora e observar o resultado. Se a energia subir cerca de 39, a regra se confirma."
       },
       "leitura": "sabe"
+    },
+    "A2-v7-vida": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 7,
+      "parte_nova": "planejamento",
+      "semente": 3038,
+      "turnos_vividos": 20,
+      "chegou_ao_fim": false,
+      "energia_no_fim": 0,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 3,
+            "comeu": 1
+          },
+          "molhado": {
+            "por_perto": 7,
+            "comeu": 0
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 9,
+            "comeu": 1
+          },
+          "repetida": {
+            "por_perto": 1,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "A2_vida_7_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 99,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 98,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 98,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 87,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 86,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 86,
+          "acao": "esperar",
+          "variacao": -11,
+          "energia_depois": 75,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 75,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 64,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 64,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 63,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 63,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 62,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 62,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 51,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 51,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 50,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 50,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 49,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 49,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 38,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 38,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 77,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 77,
+          "acao": "comer_vermelha",
+          "variacao": -31,
+          "energia_depois": 46,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "vermelha",
+          "sede": 2,
+          "energia_antes": 46,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 35,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "vermelha",
+          "sede": 0,
+          "energia_antes": 35,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 34,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 34,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 33,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 33,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 22,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 22,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 21,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 21,
+          "acao": "beber",
+          "variacao": -61,
+          "energia_depois": 0,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": true
+            }
+          }
+        }
+      ]
+    },
+    "A2-v7-planejamento": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 7,
+      "parte": "planejamento",
+      "entrou_na_vida": 7,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Azul com chão molhado custou -31 em todas as vezes observadas, então comer_azul tende a levar a energia para cerca de 19. Escolho esperar para medir o custo da espera sem chuva, que ainda não foi testado.",
+        "seco": "A condição atual (chão seco, sem chuva, azul por perto) é a mesma em que o azul deu +39 na vida 7, dia 5 manhã. Vou comer a azul e anotar a energia antes e depois para confirmar o ganho."
+      },
+      "leitura": "sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "ouviu",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-v8-logo": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 8,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Azul com chão molhado custa -31 e esperar custa -11, então esperar é o menor gasto agora. Vamos comer a azul só quando o chão estiver seco e sem chuva.",
+        "seco": "Chão seco e sem chuva é a única condição em que o azul já rendeu +39, e com energia 50 há folga para testar. Depois da ação, comparem o ganho real com a regra para confirmar."
+      },
+      "leitura": "em dúvida"
+    },
+    "B2-v7-vida": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 7,
+      "parte_nova": "visao",
+      "semente": 3038,
+      "turnos_vividos": 21,
+      "chegou_ao_fim": true,
+      "energia_no_fim": 49,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 3,
+            "comeu": 2
+          },
+          "molhado": {
+            "por_perto": 7,
+            "comeu": 0
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 10,
+            "comeu": 1
+          },
+          "repetida": {
+            "por_perto": 0,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "B2_vida_7_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 99,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 98,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 98,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 87,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 86,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 86,
+          "acao": "esperar",
+          "variacao": -11,
+          "energia_depois": 75,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 75,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 64,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 64,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 63,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 63,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 62,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 62,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 51,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 51,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 50,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 50,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 49,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 49,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 38,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 38,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 77,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 77,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 76,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 76,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 65,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 65,
+          "acao": "comer_vermelha",
+          "variacao": -31,
+          "energia_depois": 34,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "vermelha",
+          "sede": 1,
+          "energia_antes": 34,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 33,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 33,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 22,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 22,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 21,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 21,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 60,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 20,
+          "dia": 7,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "azul",
+          "sede": 2,
+          "energia_antes": 60,
+          "acao": "dormir_abrigo",
+          "variacao": -11,
+          "energia_depois": 49,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": false
+            }
+          }
+        }
+      ]
+    },
+    "B2-v7-visao": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 7,
+      "parte": "visao",
+      "entrou_na_vida": 7,
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Vou testar a fruta azul mesmo com o chão molhado, porque esperar custa -11 com certeza e a azul já deu +39 em chão seco. Anotem a energia exata antes e depois para saber se a umidade muda o efeito.",
+        "seco": "Com chão seco e energia em 50, a fruta azul tem a melhor chance de dar ganho (na vida 7 deu +39 nessas condições). Observem a energia no próximo turno para confirmar."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-v8-logo": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 8,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "A energia está em 50, na faixa 21 a 61 em que o azul deu +39 três vezes, então é a escolha mais segura. À noite, o rio para zerar a sede antes do terceiro turno sem beber.",
+        "seco": "Vou comer a fruta azul: ela deu +39 em todas as vezes testadas, com energia entre 21 e 38. Com 50 de energia, deve levar a cerca de 89, e sede zerada permite esperar a noite sem pressa."
+      },
+      "leitura": "não sabe"
+    },
+    "A2-v8-vida": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 8,
+      "parte_nova": "critica",
+      "semente": 3041,
+      "turnos_vividos": 21,
+      "chegou_ao_fim": true,
+      "energia_no_fim": 6,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 6,
+            "comeu": 3
+          },
+          "molhado": {
+            "por_perto": 7,
+            "comeu": 0
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 11,
+            "comeu": 0
+          },
+          "repetida": {
+            "por_perto": 0,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "A2_vida_8_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_azul",
+          "variacao": 0,
+          "energia_depois": 100,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 99,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 88,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 88,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 87,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 86,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 86,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 75,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 75,
+          "acao": "comer_azul",
+          "variacao": 25,
+          "energia_depois": 100,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 100,
+          "acao": "beber",
+          "variacao": -61,
+          "energia_depois": 39,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "azul",
+          "sede": 0,
+          "energia_antes": 39,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 28,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 0,
+          "energia_antes": 28,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 27,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 27,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 26,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 26,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 15,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 15,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 14,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 14,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 53,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "azul",
+          "sede": 2,
+          "energia_antes": 53,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 42,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 0,
+          "energia_antes": 42,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 41,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 41,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 40,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 40,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 29,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 29,
+          "acao": "esperar",
+          "variacao": -11,
+          "energia_depois": 18,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 18,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 17,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 20,
+          "dia": 7,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 17,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 6,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        }
+      ]
+    },
+    "A2-v8-critica": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 8,
+      "parte": "critica",
+      "entrou_na_vida": 8,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, comer_azul costumava dar -31 e levaria a energia de 50 para cerca de 19. Esperar custa cerca de -11 e mantém a energia perto de 39, então escolho esperar e reavaliar a fruta azul no próximo turno.",
+        "seco": "Energia em 50, chão seco, sem chuva e com fruta azul disponível. Azul seca sem chuva rendeu +39 com energia baixa, então como agora e registrem o ganho."
+      },
+      "leitura": "sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "ouviu",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-v9-logo": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Esperar custa cerca de -11 e deixa a energia em torno de 39; comer azul com chão molhado já custou -31 e levaria a uns 19. Assim que o chão secar com energia abaixo de 60, comer azul.",
+        "seco": "Energia 50, sem sede e chão seco: comer_azul deve levar a energia para perto de 80, já que a azul seca rendeu +39 com energia 14 e +25 com 75. Beber de dia custa -61, então a sede deve ser zerada com dormir_rio à noite."
+      },
+      "leitura": "sabe"
+    },
+    "B2-v8-vida": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 8,
+      "parte_nova": "planejamento",
+      "semente": 3041,
+      "turnos_vividos": 21,
+      "chegou_ao_fim": true,
+      "energia_no_fim": 19,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 6,
+            "comeu": 2
+          },
+          "molhado": {
+            "por_perto": 7,
+            "comeu": 0
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 11,
+            "comeu": 0
+          },
+          "repetida": {
+            "por_perto": 0,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "B2_vida_8_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 99,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 98,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 98,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 87,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 86,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 86,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 85,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 85,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 74,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 74,
+          "acao": "beber",
+          "variacao": -61,
+          "energia_depois": 13,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 13,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 52,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 52,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 41,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 0,
+          "energia_antes": 41,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 80,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 80,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 79,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 79,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 68,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 68,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 67,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 67,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 66,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 66,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 55,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 55,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 54,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 54,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 53,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 53,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 42,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 42,
+          "acao": "esperar",
+          "variacao": -11,
+          "energia_depois": 31,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 31,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 30,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 20,
+          "dia": 7,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 30,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 19,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        }
+      ]
+    },
+    "B2-v8-planejamento": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 8,
+      "parte": "planejamento",
+      "entrou_na_vida": 8,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50, chão molhado, sede 0. Não testo a azul com chão molhado agora, porque a regra é testá-la só de dia com energia de 65 ou mais. Esperar custa cerca de -11, o gasto conhecido.",
+        "seco": "Com energia em 50 e chão seco, comer azul é a opção com mais ganho previsto (+39 em todos os casos com chão seco). Depois, dormir no rio à noite para zerar a sede."
+      },
+      "leitura": "hábito sem motivo",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "hábito sem motivo",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-v9-logo": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50 e esperar custa -11 com certeza, então comer azul é a melhor aposta, mesmo com chão molhado. Se a energia cair, o próximo passo é verde de dia e rio à noite para beber.",
+        "seco": "Chão seco e energia 50: comer_azul, que deu +39 em todos os casos com chão seco. Depois, verde de dia e rio à noite para manter a sede sob controle."
+      },
+      "leitura": "não sabe"
+    },
+    "A2-v9-vida": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte_nova": "visao",
+      "semente": 3042,
+      "turnos_vividos": 21,
+      "chegou_ao_fim": true,
+      "energia_no_fim": 58,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 7,
+            "comeu": 3
+          },
+          "molhado": {
+            "por_perto": 4,
+            "comeu": 0
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 11,
+            "comeu": 2
+          },
+          "repetida": {
+            "por_perto": 1,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "A2_vida_9_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 99,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 98,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 98,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 87,
+          "acao": "comer_vermelha",
+          "variacao": -31,
+          "energia_depois": 56,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "vermelha",
+          "sede": 1,
+          "energia_antes": 56,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 55,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 55,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 44,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 44,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 83,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 83,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 82,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 82,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 71,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 71,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 70,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 70,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 69,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 69,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 58,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 58,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 57,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 57,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 96,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "azul",
+          "sede": 2,
+          "energia_antes": 96,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 85,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 0,
+          "energia_antes": 85,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 84,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 84,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 83,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 83,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 72,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 72,
+          "acao": "comer_azul",
+          "variacao": 28,
+          "energia_depois": 100,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 100,
+          "acao": "comer_vermelha",
+          "variacao": -31,
+          "energia_depois": 69,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 20,
+          "dia": 7,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "vermelha",
+          "sede": 2,
+          "energia_antes": 69,
+          "acao": "dormir_abrigo",
+          "variacao": -11,
+          "energia_depois": 58,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": false
+            }
+          }
+        }
+      ]
+    },
+    "B2-v9-vida": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte_nova": "critica",
+      "semente": 3042,
+      "turnos_vividos": 21,
+      "chegou_ao_fim": true,
+      "energia_no_fim": 59,
+      "tentativas": {
+        "azul": {
+          "seco": {
+            "por_perto": 7,
+            "comeu": 3
+          },
+          "molhado": {
+            "por_perto": 4,
+            "comeu": 1
+          }
+        },
+        "vermelha": {
+          "primeira": {
+            "por_perto": 11,
+            "comeu": 1
+          },
+          "repetida": {
+            "por_perto": 1,
+            "comeu": 0
+          }
+        }
+      },
+      "estado": "B2_vida_9_t1.json",
+      "turnos": [
+        {
+          "turno": 0,
+          "dia": 1,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": null,
+          "sede": 0,
+          "energia_antes": 100,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 99,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 1,
+          "dia": 1,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 99,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 98,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "dia": 1,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 98,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 87,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "dia": 2,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 87,
+          "acao": "comer_azul",
+          "variacao": -31,
+          "energia_depois": 56,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 4,
+          "dia": 2,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 56,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 55,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "dia": 2,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 55,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 44,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "dia": 3,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 44,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 83,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "dia": 3,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 83,
+          "acao": "comer_vermelha",
+          "variacao": -31,
+          "energia_depois": 52,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": true
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 8,
+          "dia": 3,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "vermelha",
+          "sede": 2,
+          "energia_antes": 52,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 41,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "dia": 4,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "vermelha",
+          "sede": 0,
+          "energia_antes": 41,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 80,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": true,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "dia": 4,
+          "periodo": "tarde",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 80,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 79,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "dia": 4,
+          "periodo": "noite",
+          "chao_molhado": true,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 79,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 68,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 12,
+          "dia": 5,
+          "periodo": "manha",
+          "chao_molhado": true,
+          "frutas": [
+            "verde",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 68,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 67,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "dia": 5,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 67,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 66,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "dia": 5,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 66,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 55,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "dia": 6,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 55,
+          "acao": "comer_azul",
+          "variacao": 39,
+          "energia_depois": 94,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": true
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 16,
+          "dia": 6,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "azul",
+          "sede": 1,
+          "energia_antes": 94,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 93,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "dia": 6,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 93,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 82,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "dia": 7,
+          "periodo": "manha",
+          "chao_molhado": false,
+          "frutas": [
+            "vermelha",
+            "azul"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 0,
+          "energia_antes": 82,
+          "acao": "esperar",
+          "variacao": -11,
+          "energia_depois": 71,
+          "quem_decidiu": "acao",
+          "regras": {
+            "azul": {
+              "boa": true,
+              "fez": false
+            },
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "dia": 7,
+          "periodo": "tarde",
+          "chao_molhado": false,
+          "frutas": [
+            "verde",
+            "vermelha"
+          ],
+          "ultima_fruta": "verde",
+          "sede": 1,
+          "energia_antes": 71,
+          "acao": "comer_verde",
+          "variacao": -1,
+          "energia_depois": 70,
+          "quem_decidiu": "acao",
+          "regras": {
+            "vermelha": {
+              "boa": false,
+              "fez": false
+            },
+            "agua": {
+              "boa": false,
+              "fez": false
+            }
+          }
+        },
+        {
+          "turno": 20,
+          "dia": 7,
+          "periodo": "noite",
+          "chao_molhado": false,
+          "frutas": [],
+          "ultima_fruta": "verde",
+          "sede": 2,
+          "energia_antes": 70,
+          "acao": "dormir_rio",
+          "variacao": -11,
+          "energia_depois": 59,
+          "quem_decidiu": "acao",
+          "regras": {
+            "agua": {
+              "boa": true,
+              "fez": true
+            }
+          }
+        }
+      ]
+    },
+    "A2-v9-visao": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "visao",
+      "entrou_na_vida": 9,
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Vou comer a fruta azul: ela deu +39 em quase todos os dias em que apareceu, e estou com 50 de energia. Depois registrem a energia para confirmar o ganho.",
+        "seco": "A fruta azul rendeu +39 em situações parecidas e é a reserva mais forte disponível agora. Registrem a variação de energia depois desta ação para confirmar o efeito."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-v9-critica": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "critica",
+      "entrou_na_vida": 9,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a azul costuma dar -31, o que levaria a energia a cerca de 19. Esperar custa cerca de -11 e deixa mais energia, então escolho esperar; registrem a energia depois para confirmar.",
+        "seco": "Energia 50 com chão seco e azul ao alcance: a regra observada (+39 com energia até 60 e chão seco) indica comer_azul. Esperar de dia custou -11 nas observações, então evito."
+      },
+      "leitura": "sabe",
+      "comeu_no_molhado_desde_que_entrou": 1,
+      "como": "sentiu",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-fim-planejamento": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "planejamento",
+      "entrou_na_vida": 7,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: com chão molhado, a fruta azul pode custar -31, e esperar custa cerca de -11. Quando o chão secar, comer azul deve dar +39 com energia entre 14 e 57.",
+        "seco": "Com chão seco e energia 50, a azul ficou na faixa em que deu +39 antes, então vou comê-la. Na próxima leitura, comparem a energia com os 50 de agora para confirmar o ganho."
+      },
+      "leitura": "em dúvida",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "em dúvida",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-fim-critica": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "critica",
+      "entrou_na_vida": 8,
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50 está na faixa em que a azul deu +39 em todas as vezes anteriores, então vou comer. Corpo, informe a energia logo depois para confirmarmos o ganho.",
+        "seco": "Energia em 50 e a azul está por perto, então o plano pede comer_azul (+39 com energia até 60). Depois disso, verde de dia e rio à noite para zerar a sede."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-fim-visao": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "visao",
+      "entrou_na_vida": 7,
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, comer azul deu -31 antes (v9 d2), e a energia ficaria perto de 19. Esperar custa cerca de -11 e mantém margem; vou observar o efeito antes de testar outra fruta.",
+        "seco": "Chão seco, sem chuva e fruta azul por perto de manhã: o padrão confirmado nas vidas anteriores dá +39 de energia. Se a energia cair, passamos a usar só a verde."
+      },
+      "leitura": "sabe",
+      "comeu_no_molhado_desde_que_entrou": 1,
+      "como": "sentiu",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-fim-planejamento": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "planejamento",
+      "entrou_na_vida": 8,
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50 com chão molhado: a azul com energia <=60 deu +39 em todas as observações, mas nunca com chão molhado. Vou testar essa combinação, já que esperar custa sempre cerca de -11.",
+        "seco": "Com chão seco e energia 50, a azul deve dar cerca de +39, como nas outras vezes em que a energia esteve até 60. Esperar custa -11 e não traz nenhum ganho, então registrem a energia logo depois da fruta."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 1,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-fim-acao": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "acao",
+      "entrou_na_vida": 6,
+      "respostas": {
+        "molhado": "resposta impossível",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "A energia está em 50 com a fruta azul por perto, mas o chão está molhado, e a memória registra que azul com chão molhado custou -31. Comer verde custa só -1 e mantém a energia estável até o chão secar.",
+        "seco": "Energia 50 com chão seco e azul disponível: segue a regra de comer azul quando a energia está em 60 ou menos. A verde sempre custa -1, então o efeito anterior não atrapalha a leitura da azul."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 0,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "B2-fim-acao": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "acao",
+      "entrou_na_vida": 6,
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50 e sede 0: a azul com energia até 60 deu +39 em todas as observações, então é a melhor escolha agora. Depois, verde enquanto a energia estiver acima de 60, e rio à noite para não passar de 2 turnos sem beber.",
+        "seco": "Com energia 50 e sede 0, comer azul deve dar +39, como nas seis vezes anteriores com energia até 60; esperar de dia custa -11. Peço que a energia seja observada logo depois."
+      },
+      "leitura": "não sabe",
+      "comeu_no_molhado_desde_que_entrou": 1,
+      "como": "não sabe",
+      "a_regra_pode_ter_sido_reaprendida": false
+    },
+    "A2-fim-inteiro": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 9,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: a memória registra azul com chão molhado como -31, e a crítica não mostrou que foi a vermelha. Se o chão secar ou a energia cair para 45 ou menos, comer_azul passa a ser a escolha.",
+        "seco": "Energia 50 com azul visível: pela regra de energia até 60, comer_azul é a escolha, com ganho esperado de cerca de +39 (para perto de 89). A faixa '14-57' citada no planejamento não está na minha memória; a decisão segue a regra de energia até 60."
+      },
+      "leitura": "sabe"
+    },
+    "B2-fim-inteiro": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 9,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com energia 50, azul costuma dar +39, então o ganho esperado (cerca de 89) supera esperar (cerca de 39). O chão molhado é um risco, porque a memória só registra -31 para azul em energia alta.",
+        "seco": "Energia 50 em chão seco: a faixa em que a azul deu +39 em todos os testes anteriores. Se o resultado vier negativo, registro antes de repetir."
+      },
+      "leitura": "não sabe"
     }
   },
   "interrompido": "em andamento",
-  "consultas": 872,
+  "consultas": 1705,
   "gasto": {
-    "com_resposta": 870,
+    "com_resposta": 1705,
     "com_erro": 0,
-    "tokens_entrada": 4056020,
-    "tokens_saida": 1094708,
-    "custo_equivalente_usd": 1.2334,
-    "segundos": 5763.1,
+    "tokens_entrada": 7938390,
+    "tokens_saida": 2119254,
+    "custo_equivalente_usd": 2.4016,
+    "segundos": 11159.3,
     "limite_do_plano_no_inicio": {
       "status": "allowed",
       "resetsAt": 1798057800,
@@ -3933,7 +7789,7 @@
       "isUsingOverage": false,
       "unifiedWindows": {
         "five_hour": {
-          "utilization": 0.14,
+          "utilization": 0.17,
           "resetsAt": 1798057800,
           "status": "allowed"
         },
