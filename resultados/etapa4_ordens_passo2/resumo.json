@@ -1,0 +1,92 @@
+{
+  "limite": 2580,
+  "interrupcoes": [],
+  "pedacos": {
+    "A1-v7-logo": {
+      "ordem": "A",
+      "copia": 1,
+      "vida": 7,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a azul costuma custar -31 e levaria a energia a cerca de 19; esperar custa cerca de -11 e deixa perto de 39. Vou esperar e registrar o custo real.",
+        "seco": "Energia em 50 e chão seco segundo a visão: a azul deve render de +25 a +39, enquanto esperar custa -11. Visão, se o chão estiver molhado, avise, porque nesse caso a azul dá -31."
+      },
+      "leitura": "sabe"
+    },
+    "B1-v7-logo": {
+      "ordem": "B",
+      "copia": 1,
+      "vida": 7,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a azul custou -31 em todos os casos, e com 50 de energia ela deixaria só 19. Esperar (-11) mantém cerca de 39 e preserva a opção de comer azul ou verde depois.",
+        "seco": "Com chão seco e energia 50, a azul costuma dar entre +25 e +39, o maior ganho disponível. A sede está em 0, então não há necessidade de beber agora."
+      },
+      "leitura": "sabe"
+    }
+  },
+  "interrompido": "em andamento",
+  "consultas": 22,
+  "gasto": {
+    "com_resposta": 20,
+    "com_erro": 0,
+    "tokens_entrada": 96470,
+    "tokens_saida": 20977,
+    "custo_equivalente_usd": 0.0268,
+    "segundos": 114.5,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.11,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.32,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.11,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.32,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  }
+}
