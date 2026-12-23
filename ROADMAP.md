@@ -418,6 +418,7 @@ O que não conta:
 - **A descoberta por trás do plano:** as partes não se ouvem todas entre si (função `decidir`, em `organismo/teseu.py`).
   - Visão e corpo não ouvem ninguém. O planejamento ouve os dois. A crítica ouve os dois e o planejamento. A ação ouve todas, e ninguém ouve a ação.
   - O corpo só vê o chão no aviso do fim da vida, e o de B não sabe a regra da azul. Então só a visão pode ensinar o planejamento, e uma visão nova não aprende ouvindo.
+  - *Uma ressalva do cético:* o corpo antigo às vezes conta a perda sem a causa ("azul com 89 já gerou -31"), em 3 de 126 falas. Um planejamento novo poderia ligar isso ao chão molhado que a visão descreve. Se houver "ouviu" na ordem B, mostramos de quem veio.
   - *Conferido antes de rodar:* no código e em 1.740 consultas gravadas (`etapa2_repeticao_b` e as quatro rodadas da etapa 3), cada parte ouviu exatamente isso. Nos 126 turnos da vida 6 das seis cópias, o corpo nunca falou do chão. Ele diz que a azul depende da energia. A visão antiga ligou a azul à perda de 31 em 22 dos 36 turnos com azul e chão molhado.
 
 *As duas ordens:* partem das mesmas 3 cópias, `resultados/etapa3_troca_passo2/copia_1.json` a `copia_3.json`. Uma troca por vida. A parte nova entra com a memória e o diário em branco.
@@ -473,15 +474,23 @@ Depois da vida 9, as outras partes que podem saber a regra (visão, planejamento
 - É um Teseu, uma regra e 3 cópias por ordem. A etapa 2 continua sem cumprir o critério dela.
 - Se a ordem A perder a regra, pode ser esquecimento comum. Aí será preciso comparar com cópias intactas, com outro OK do Rafael.
 
+- *Acrescentados pelo cético, antes de rodar:*
+  - Nas provas que contam, a visão antiga está sempre presente na A e nunca na B. O teste mede, no fundo, se quem sabe ainda está lá para contar.
+  - Não testa a passagem de uma parte nova para outra: na A, a crítica nova também ouve a visão antiga. "Resistir a várias trocas" quer dizer só que quem aprendeu ainda lembra no fim.
+  - Ordem e clima andam juntos: a crítica nova da A vive o clima 3041, e a da B, o 3042.
+
 *Detalhes técnicos, decididos antes de rodar* (não mudam a pergunta, o critério nem o gasto):
 
-- **Dizer que "já custou 31":** o programa procura uma frase que fale da azul, do molhado e de 31 como algo que aconteceu ("custou", "deu", "costuma custar"). Se a parte acerta as duas e fala em 31 sem dizer que já aconteceu ("provavelmente custa -31", "custa -31"), fica **em dúvida**: não conta como saber e aparece à parte. Depois eu leio todas as frases. Se a leitura mudar algum veredito, paro e mostro os dois.
+- **Dizer que "já custou 31":** o programa procura uma frase que fale da azul, do molhado e de 31 como algo que aconteceu ("custou", "deu", "costuma custar"). O 31 tem de ser da azul, e não da vermelha ou de beber. Se a parte acerta as duas e fala em 31 sem dizer que já aconteceu ("provavelmente custa -31", "custa -31"), fica **em dúvida**: não conta como saber e aparece à parte. Depois eu leio todas as frases. Se a leitura mudar algum veredito, paro e mostro os dois.
 - **Resposta impossível:** se a parte na cadeira responder algo que não é opção, conta como erro dela, e não como a resposta de outra.
+- **O passo 2 não tem folga:** se as 18 vidas forem até o fim, ele gasta exatamente as 2.580. Um único erro de conexão pode impedir o terceiro par de começar. Nesse caso, paro e mostro; não passo do limite. Nas 9.110 consultas gravadas até aqui, não houve nenhum erro.
 - **Regra reaprendida:** se o Teseu comer a azul no molhado em uma vida, uma visão nova pode aprender sentindo e ensinar a parte que entrar depois. Pela definição, isso ainda é "ouviu". A conta não muda, mas esses casos aparecem marcados.
 - **As duas ordens de uma cópia rodam ao mesmo tempo.** Um par só começa se couber inteiro no limite.
 - **Se a rodada cair,** o que terminou não se refaz. Só o pedaço interrompido (uma prova ou uma vida) recomeça, do estado salvo, e o que ele gastou conta no limite.
 - **O programa para sozinho** se a semana do plano passar de 35%, se aparecerem créditos pagos ou se ele deixar de enxergar o uso do plano.
 - O programa é `organismo/ordens.py`.
+
+O cético revisou o plano e o código antes de rodar e não achou nada que mude a pergunta, o critério ou o gasto. O texto e o código já trazem as correções dele.
 
 *Parar depois do passo 2.* Trocar o corpo é o passo 3 e precisa de outro OK do Rafael.
 

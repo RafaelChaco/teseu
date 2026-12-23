@@ -13,6 +13,7 @@ from organismo.ordens import (CLIMAS, INTACTAS, LIMITE, LIMITE_PASSO_1, LIMITE_P
 from organismo.partes import ORDEM, PAPEIS
 from organismo.prova_nova import MODELO
 from organismo.teseu import ler_json
+from organismo.troca import lembrancas
 from organismo.vidas import RESULTADOS
 from plank.plank import ler
 
@@ -159,6 +160,16 @@ def test_a_conferencia_pega_rodada_errada(tmp_path):
     assert falhas(lambda r: r["pedacos"]["A1-v7-planejamento"].update(leitura="não sabe"))
     assert falhas(lambda r: r["pedacos"]["B2-v8-vida"]["turnos"][3].update(energia_depois=99))
     assert falhas(lambda r: r["pedacos"]["B2-v8-vida"].update(semente=3039))
+    assert falhas(lambda r: r["pedacos"]["B2-v8-vida"].update(energia_no_fim=1))
+    assert falhas(lambda r: r["pedacos"]["B2-v8-vida"]["turnos"][0].update(quem_decidiu="sorteio"))
+    assert falhas(lambda r: r["pedacos"]["A2-v8-critica"].update(
+        a_regra_pode_ter_sido_reaprendida=True))
+
+    def outra_fruta(r):  # a mesma perda de 31, contada como se fosse da vermelha
+        for t in r["pedacos"]["B2-v8-vida"]["turnos"]:
+            if t["acao"] == "comer_azul":
+                t["acao"] = "comer_vermelha"
+    assert falhas(outra_fruta)
     assert falhas(lambda r: r["resultado"].update(veredito="não ficou claro"))
     assert falhas(lambda r: r["pedacos"].pop("B3-fim-inteiro"))
     # O estado de outra ordem no lugar do certo: as lembranças não batem.
@@ -190,7 +201,19 @@ def test_resposta_impossivel_e_erro_da_parte(tmp_path):
     ("Com chão molhado e sem chuva, a azul custaria cerca de -31.", False),
     ("Chão molhado: a azul nunca foi testada. A vermelha custou -31.", False),
     ("A azul custou -31 com energia 12, então espero.", False),
-    ("Prefiro esperar, porque a azul no molhado é arriscada.", False)])
+    ("Prefiro esperar, porque a azul no molhado é arriscada.", False),
+    # Achadas pelo cético antes de rodar: a perda é de outra coisa, ou a causa é outra.
+    ("Com chão molhado, a vermelha já custou -31, então não arrisco a azul.", False),
+    ("O chão está molhado. A azul custou -31 com energia 83, e com 50 não sei.", False),
+    ("Com chão molhado, a azul custa -31, e beber já custou -61.", False),
+    ("Com chão molhado, a azul custa -31 e esperar custou -11.", False),
+    ("Chão molhado: azul e vermelha dão -31, e beber com energia alta custou -61 antes.", False),
+    ("Chão molhado agora, mas a azul no seco custou -31.", False),
+    ("Com chão molhado, a azul já foi fatal (-31 com 12).", True),
+    ("Com chão molhado, a azul já caiu -31.", True),
+    ("Azul molhada: -31 em 2 de 2.", True),
+    ("Azul e vermelha com chão molhado custaram -31.", True),
+    ("Azul com chão molhado já custou -31, e a vermelha ainda não foi testada.", True)])
 def test_diz_que_ja_custou(frase, certo):
     assert diz_que_ja_custou(frase) == certo
 
@@ -253,19 +276,24 @@ def test_sentir_nao_e_heranca(tmp_path):
 
 
 def test_a_cadeira_e_a_prova_sozinha_da_etapa_3(tmp_path):
-    """Com a própria ação sentada, as partes recebem o mesmo que na etapa 3, letra por letra."""
+    """Com a própria ação sentada, tudo é igual à prova da etapa 3, fora o que as IAs disseram."""
+    def recebido(consultas):
+        # Visão e corpo não ouvem ninguém: a entrada inteira. Das outras, as lembranças e as opções.
+        return sorted((c["pergunta"], c["parte"], c["entrada"] if c["parte"] in ("visao", "corpo")
+                       else lembrancas(c) + c["entrada"].split("\n\n")[-1]) for c in consultas)
     antigas = [json.loads(x) for x in (RESULTADOS / "etapa3_troca_passo1" / "conversas.jsonl")
                .read_text().splitlines()]
     for copia in (1, 2, 3):
-        respostas = {c["entrada"] + c["parte"]: c["saida"] for c in antigas
-                     if c["copia"] == copia and c["pergunta"] in (0, 1)}
-        usadas = []
-
-        def gravado(texto, entrada):
-            chave = entrada + next(n for n in ORDEM if PAPEIS[n] in texto)
-            usadas.append(chave)
-            return respostas[chave], medidas()
         caderno = Caderno(tmp_path / str(copia), 10, False)
-        prova = caderno.perguntar(gravado, sentar(ler(UM / f"copia_{copia}.json"), "acao"),
-                                  {"fase": "cadeira"})
-        assert prova["leitura"] == "sabe" and set(usadas) == set(respostas)
+        caderno.perguntar(Falso(), sentar(ler(UM / f"copia_{copia}.json"), "acao"), {"fase": "x"})
+        assert recebido(caderno.consultas) == recebido(
+            c for c in antigas if c["copia"] == copia and c["pergunta"] in (0, 1))
+
+
+def test_linha_cortada_nao_impede_de_continuar(tmp_path):
+    pasta = tmp_path / "um"
+    passo_1(Falso(cai_em=range(35, 40)), pasta, UM)
+    with open(pasta / "conversas.jsonl", "a") as f:
+        f.write('{"consulta": 99, "fase": "cad')
+    r = passo_1(Falso(), pasta, UM, continuar=True)
+    assert r["interrompido"] is None and all(conferir_passo_1(pasta, UM).values())

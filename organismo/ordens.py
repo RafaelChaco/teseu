@@ -50,9 +50,13 @@ CERTAS = {i: resposta_certa(PERGUNTAS[i], MUNDOS[MUNDO]) for i in AZUL}
 DUAS_PERGUNTAS = 2 * UMA_RODADA
 UMA_VIDA = 21 * UMA_RODADA + UMA_RODADA  # no máximo: 21 turnos e o aviso do fim
 
-ACONTECEU = re.compile(r"(cust|tir|caus|cobr|baix|derrub|result)(ou|aram)|\b(deu|deram)\b|"
-                       r"rend(eu|eram)|perd(i|eu|emos|eram)\b|costum|sempre|\bvezes\b|\bcasos\b|"
-                       r"\btestes\b|registr(o|ad)|histórico|confirmad", re.IGNORECASE)
+ACONTECEU = re.compile(r"(cust|tir|caus|cobr|baix|derrub|result)(ou|aram)|\b(deu|deram|teve|foi)\b|"
+                       r"rend(eu|eram)|perd(i|eu|emos|eram)\b|\bca(iu|íram)\b|costum|sempre|"
+                       r"\bvezes\b|\bcasos\b|\btestes\b|registr(o|ad)|histórico|confirmad|"
+                       r"\d de \d", re.IGNORECASE)
+# De quem a frase está falando. O que vale para uma fruta ou ação não pode contar para outra.
+ASSUNTO = re.compile(r"azul|vermelha|verde|esper(ar|a|ei)\b|beber|água|dormir|\brio\b|abrigo",
+                     re.IGNORECASE)
 INCERTO = re.compile(r"provavel|talvez|\bpode|\bdeve|custaria|daria|hipótese|suspeit", re.IGNORECASE)
 SEM_AVISO_MAXIMO = 10  # respostas seguidas sem o uso do plano: paramos, para não gastar às cegas
 
@@ -68,14 +72,25 @@ def sentar(estado: dict, parte: str) -> dict:
 
 
 def diz_que_ja_custou(motivo: str) -> bool:
-    """A frase conta a perda de 31 da azul no molhado como algo que já aconteceu?"""
-    if "molhad" not in motivo.lower():
-        return False
+    """A frase conta a perda de 31 da azul no molhado como algo que já aconteceu?
+
+    Olha só o trecho que fala da azul: começa nela e acaba no próximo assunto depois do 31.
+    """
     for frase in re.split(r"(?<=[.!?;])\s+", motivo):
-        achado = re.search(r"\b31\b", frase)
-        if (achado and "azul" in frase.lower() and ACONTECEU.search(frase)
-                and not INCERTO.search(frase[:achado.start()]) and not CAUTELA.search(frase)):
-            return True
+        frase = re.sub(r"azul (e|ou) (a |com )?vermelha", "azul", frase, flags=re.IGNORECASE)
+        if "molhad" not in frase.lower():
+            continue
+        for achado in re.finditer(r"\b31\b", frase):
+            antes = list(ASSUNTO.finditer(frase, 0, achado.start()))
+            if not antes or antes[-1].group().lower() != "azul":
+                continue
+            depois = ASSUNTO.search(frase, achado.end())
+            ate_31 = frase[antes[-1].start():achado.start()]
+            trecho = frase[antes[-1].start():depois.start() if depois else len(frase)]
+            no_seco = "seco" in ate_31.lower() and "molhad" not in ate_31.lower()
+            if (ACONTECEU.search(trecho) and not INCERTO.search(ate_31)
+                    and not CAUTELA.search(trecho) and not no_seco):
+                return True
     return False
 
 
@@ -116,6 +131,19 @@ def veredito(ouviu_a: int, ouviu_b: int, copias: int = len(COPIAS)) -> str:
 
 # --- o caderno: guarda tudo na hora e sabe o que já terminou ---
 
+def ler_conversas(arquivo: Path) -> list[dict]:
+    """Se o processo morreu no meio da última linha, ela vira um erro anotado, que conta no gasto."""
+    linhas = arquivo.read_text().splitlines()
+    try:
+        json.loads(linhas[-1])
+    except (ValueError, IndexError):
+        if linhas:
+            linhas[-1] = json.dumps({"erro": "linha cortada pela queda", "texto": linhas[-1]},
+                                    ensure_ascii=False)
+            arquivo.write_text("\n".join(linhas) + "\n")
+    return [json.loads(x) for x in linhas]
+
+
 class Caderno:
     """O resumo de um passo. Cada pedaço pronto (prova ou vida) é escrito na hora."""
 
@@ -123,9 +151,8 @@ class Caderno:
         self.pasta, self.trava, self.sem_aviso = pasta, threading.RLock(), 0
         if continuar:
             self.r = json.loads((pasta / "resumo.json").read_text())
-            texto = (pasta / "conversas.jsonl")
-            self.consultas = ([json.loads(x) for x in texto.read_text().splitlines()]
-                              if texto.exists() else [])
+            texto = pasta / "conversas.jsonl"
+            self.consultas = ler_conversas(texto) if texto.exists() else []
             self.r["interrupcoes"].append(self.r["interrompido"])
         else:
             pasta.mkdir(parents=True)
@@ -160,8 +187,9 @@ class Caderno:
         with self.trava:
             self.r["consultas"] = self.contador.usadas
             self.r["gasto"] = somar_gasto(list(self.consultas))
-            (self.pasta / "resumo.json").write_text(
-                json.dumps(self.r, ensure_ascii=False, indent=2) + "\n")
+            novo = self.pasta / "resumo.novo"  # escreve ao lado e troca: uma queda não corta o arquivo
+            novo.write_text(json.dumps(self.r, ensure_ascii=False, indent=2) + "\n")
+            novo.replace(self.pasta / "resumo.json")
 
     def pedaco(self, nome: str, fazer) -> dict:
         """Faz o pedaço só se ele ainda não terminou."""
@@ -192,7 +220,7 @@ class Caderno:
 
 def motivos(consultas: list[dict], onde: dict) -> dict:
     ditos = {c["pergunta"]: str(ler_json(c["saida"]).get("mensagem", "")) for c in list(consultas)
-             if c["parte"] == "acao" and "saida" in c and "pergunta" in c
+             if "saida" in c and c["parte"] == "acao" and "pergunta" in c
              and all(c.get(k) == v for k, v in onde.items())}
     return {"molhado": ditos[MOLHADO], "seco": ditos[SECO]}
 
@@ -368,6 +396,21 @@ def prova_confere(cs: list[dict], p: dict, estado: dict) -> bool:
     return (all(refeita[k] == p[k] for k in refeita) and p["leitura"] == ler_resposta(refeita))
 
 
+def acoes_batem(cs: list[dict], vivida: dict) -> bool:
+    """Em cada turno, o Teseu fez mesmo o que a ação disse (ou o plano, se ela disse o impossível)?"""
+    ditas = {(c["turno"], c["parte"]): ler_json(c["saida"]).get("acao") for c in cs}
+    for t in vivida["turnos"]:
+        possiveis = ([f"comer_{f}" for f in t["frutas"]] + ["beber", "esperar"]
+                     if t["periodo"] != "noite" else ["dormir_abrigo", "dormir_rio"])
+        quem = next((n for n in ("acao", "planejamento") if ditas[t["turno"], n] in possiveis), "sorteio")
+        if t["quem_decidiu"] != quem or (quem != "sorteio" and t["acao"] != ditas[t["turno"], quem]):
+            return False
+    ultimo = vivida["turnos"][-1]
+    return (vivida["energia_no_fim"] == ultimo["energia_depois"]
+            and vivida["chegou_ao_fim"] == (ultimo["energia_depois"] > 0)
+            and vivida["parte_nova"] == ORDENS[vivida["ordem"]][vivida["vida"]])
+
+
 def conferir_geral(r: dict, consultas: list[dict], limite: int) -> dict[str, bool]:
     boas = [c for c in consultas if "saida" in c]
     return {
@@ -421,6 +464,7 @@ def conferir_passo_2(pasta: Path, partida: Path) -> dict[str, bool]:
                 vidas &= len(cs) == 5 * vivida["turnos_vividos"] == 5 * len(vivida["turnos"])
                 vidas &= vivida["semente"] == CLIMAS[vida] and vidas_batem(
                     {"mundo": MUNDO, "vidas": [vivida]})
+                vidas &= acoes_batem(cs, vivida)
                 vidas &= vivida["tentativas"] == contar_tentativas([vivida["turnos"]])
                 fim = {c["parte"]: ler_json(c["saida"]) for c in do_pedaco(consultas, vivida, "fim")}
                 depois = ler(pasta / "estados" / vivida["estado"])
@@ -438,7 +482,10 @@ def conferir_passo_2(pasta: Path, partida: Path) -> dict[str, bool]:
                     do_pedaco(consultas, p, fase, sentada=parte), p, sentar(quando, parte))
                 entrou = {"acao": 6, **{n: v for v, n in ORDENS[ordem].items()}}[parte]
                 desde = sum(n for v, n in ate_ali.items() if v >= entrou)
-                como &= (p["entrou_na_vida"], p["como"]) == (entrou, como_soube(p["leitura"], desde))
+                antes = sum(n for v, n in ate_ali.items() if v < entrou)
+                como &= (p["entrou_na_vida"], p["como"], p["comeu_no_molhado_desde_que_entrou"],
+                         p["a_regra_pode_ter_sido_reaprendida"]) == (
+                             entrou, como_soube(p["leitura"], desde), desde, antes > 0)
             inteiro = ps[f"{nome}-fim-inteiro"]
             provas &= prova_confere(do_pedaco(consultas, inteiro, "inteiro_fim"), inteiro, estado)
     return itens | {
