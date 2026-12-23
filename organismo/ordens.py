@@ -134,14 +134,16 @@ def veredito(ouviu_a: int, ouviu_b: int, copias: int = len(COPIAS)) -> str:
 
 def ler_conversas(arquivo: Path) -> list[dict]:
     """Se o processo morreu no meio da última linha, ela vira um erro anotado, que conta no gasto."""
-    linhas = arquivo.read_text().splitlines()
+    texto = arquivo.read_bytes().decode(errors="replace")  # o corte pode cair no meio de um acento
+    linhas = texto.splitlines()
     try:
         json.loads(linhas[-1])
     except (ValueError, IndexError):
         if linhas:
             linhas[-1] = json.dumps({"erro": "linha cortada pela queda", "texto": linhas[-1]},
                                     ensure_ascii=False)
-            arquivo.write_text("\n".join(linhas) + "\n")
+    if linhas and "\n".join(linhas) + "\n" != texto:
+        arquivo.write_text("\n".join(linhas) + "\n")
     return [json.loads(x) for x in linhas]
 
 

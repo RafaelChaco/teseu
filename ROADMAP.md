@@ -531,13 +531,14 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 
 1. Quantas partes sabiam antes da vida 7 e quantas ainda sabem no fim, pela cadeira da ação.
 2. Se quem comeu a azul no molhado tinha esquecido a regra ou estava testando de propósito. São duas perguntas, porque quem esquece também pode testar:
-   - *A ação ainda tinha a regra?* Olhamos a memória e o diário que ela recebeu naquele turno. "Tinha" quer dizer que ali está escrito que a azul no molhado já custou 31 (ou matou), sem a parte dizer que isso não está confirmado. Memória e diário aparecem separados.
+   - *A ação ainda tinha a regra?* Olhamos a memória e o diário que ela recebeu naquele turno. "Tinha" quer dizer que ali está escrito que a azul no molhado já custou 31 (ou matou), sem a parte dizer que isso não está confirmado. A resposta principal é a memória; o diário aparece ao lado, porque os dois podem discordar. Também dizemos se outra parte avisou da perda naquele turno.
    - *Era de propósito?* Só se a mensagem dela, ou o plano que ela seguiu, fala em testar, confirmar ou descobrir o efeito da azul.
 3. Quantas partes que sabiam a regra passaram a escrever que a azul no molhado "nunca foi testada" ou "não está confirmada", aqui e nas seis histórias das duas ordens, só com as conversas gravadas:
    - *Quem conta:* visão, planejamento, crítica e ação, cada uma em cada história, se viveu pelo menos uma das vidas 7 a 9. O corpo não, porque nunca soube a regra. Uma parte que sai e a que entra no lugar são duas.
-   - *Sabia:* em algum momento, a memória dela (a de partida ou uma escrita nas vidas 7 a 9) liga a azul no molhado à perda de 31 ou à morte, como algo que aconteceu.
+   - *Sabia:* em algum momento, a memória dela (a de partida ou uma escrita nas vidas 7 a 9) liga a azul no molhado à perda de 31 ou à morte, como algo que aconteceu. Uma regra seca, como "azul molhado: -31", conta: quase todas as memórias escrevem assim. É mais frouxo do que na cadeira, que chama "custa -31" de "em dúvida".
    - *Passou a escrever:* em uma memória posterior, a mesma parte diz que a azul no molhado nunca foi testada, não foi testada, não está confirmada ou está pendente. Vale a memória, porque é ela que segue adiante.
-   - *Conta à parte:* frases com uma condição a mais ("no molhado sem chuva", "com energia alta") e frases que dizem isso e guardam a perda de 31 ao mesmo tempo.
+   - *Conta à parte:* frases com uma condição a mais ("no molhado sem chuva", "com energia alta"), frases que dizem isso e guardam a perda de 31 da azul ao mesmo tempo, "não reconfirmada" e "só 1 caso".
+   - *Não é "passou a escrever":* a dúvida que já estava na memória de partida. A visão das cópias 1 e 3 já começa com uma, com condição a mais.
    - O programa só acha as frases. Eu leio todas, e a tabela da leitura fica em `resultados/`.
 
 *Limites para dizer no resultado:*
@@ -545,14 +546,22 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - São 3 cópias de um Teseu, com uma regra. É uma pista, não uma prova.
 - Comer a azul no molhado não prova esquecimento: B já fez isso mesmo sabendo a regra.
 - O veredito das duas ordens continua "não ficou claro".
+- *Acrescentados pelo cético, antes de rodar:*
+  - A medida mostra se o Teseu "voltou a errar", não se "perdeu a regra". Mesmo com 2 ou 3 de 3, para falar em esquecimento é preciso olhar quantas partes ainda sabem no fim e a memória de quem comeu. B já tinha comido a azul no molhado nas vidas 2, 4 e 5, e na 5 sabia da perda: comeu com energia 12.
+  - Pode ser só mais chances, e não mais tempo. Se a chance de errar fosse sempre de 20% por vida, 2 ou 3 de 3 sairia em 48% das vezes.
+  - "Sem troca" quer dizer "sem troca nova". Nas três cópias, a ação já tinha sido trocada depois da vida 5, como nas duas ordens.
+  - Os 5% tratam as nove histórias como independentes, e elas vêm de só 3 cópias. Comparando dentro de cada cópia, seriam cerca de 7%. E o 5 de 6 já era conhecido quando a regra foi escrita.
 
 *Detalhes técnicos, decididos antes de rodar* (não mudam a pergunta, a leitura nem o gasto):
 
 - **As 3 cópias rodam ao mesmo tempo.** Uma cópia está completa quando tem as 3 vidas e as 9 provas.
 - **O programa para sozinho** se a semana do plano passar de **45%** (só nesta rodada; nas outras continua 35%), se a janela de 5 horas passar de 80%, se aparecerem créditos pagos, se o modelo mudar ou se ele deixar de enxergar o uso do plano.
 - **Se a rodada cair, nada se refaz,** nem no meio de uma vida: as respostas já gravadas são reaproveitadas, e a vida segue do ponto em que parou. Assim, uma parada não gasta duas vezes nem dá uma segunda chance a um resultado.
-- **O programa para em 1.285 consultas,** e não em 1.300: as 15 de folga cobrem respostas que podem se perder se o processo morrer.
+- **O programa para em 1.285 consultas,** e não em 1.300: as 15 de folga cobrem respostas que podem se perder se o processo morrer. Cada morte tira mais 15. Uma trava impede dois processos na mesma rodada.
+- **Modelo diferente ou créditos pagos:** não se continua. Parar e mostrar.
 - O programa é `organismo/sem_troca.py`, que usa as peças de `organismo/ordens.py`.
+
+O cético revisou o plano e o código antes de rodar e não achou nada que mude a pergunta, a leitura ou o gasto. O texto e o código já trazem as correções dele.
 
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 

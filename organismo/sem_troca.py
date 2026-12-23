@@ -11,6 +11,7 @@ reaproveitadas, e a vida segue do ponto em que parou.
 """
 
 import argparse
+import fcntl
 import json
 import re
 import shutil
@@ -30,7 +31,9 @@ from plank.plank import ler
 NOME = "etapa4_sem_troca"
 SEM_TROCA = "sem_troca"  # o que vai no lugar da ordem, nas conversas
 APROVADO = 1300  # o gasto que o Rafael aprovou
-LIMITE = APROVADO - 15  # folga: se o processo morrer, até 15 respostas a caminho podem se perder
+PERDIDAS = 15  # se o processo morrer, até 15 respostas a caminho gastam e não ficam gravadas
+LIMITE = APROVADO - PERDIDAS
+NAO_CONTINUA = ("ModeloDiferente", "CreditosLigados")  # nestes casos, parar e mostrar ao Rafael
 SEMANA = 0.45  # só nesta rodada, por decisão do Rafael. Nas outras, vale o 0.35 de `vidas.py`
 
 
@@ -46,6 +49,19 @@ class CadernoQueRetoma(Caderno):
 
     apertado = {**APERTADO, "seven_day": SEMANA}
     tentativa = 1  # as respostas de antes e de depois de uma queda são da mesma tentativa
+
+    def __init__(self, pasta: Path, limite: int, continuar: bool):
+        pasta.parent.mkdir(parents=True, exist_ok=True)
+        # Dois processos na mesma rodada gastariam em dobro. O segundo para aqui.
+        self.cadeado = open(pasta.with_suffix(".trava"), "w")
+        try:
+            fcntl.flock(self.cadeado, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            self.cadeado.close()
+            raise RuntimeError("esta rodada já está aberta em outro processo") from None
+        super().__init__(pasta, limite, continuar)
+        # Cada morte do processo pode ter gasto até 15 sem gravar. Elas saem do limite.
+        self.contador.limite -= PERDIDAS * self.r["interrupcoes"].count("em andamento")
 
     def montar(self, estado, cerebro):
         teseu = super().montar(estado, cerebro)
@@ -141,6 +157,7 @@ def rodar(cerebro, pasta: Path, partida: Path, continuar=False, limite=LIMITE) -
     finally:
         r["resultado"] = contar(r["pedacos"])
         caderno.escrever()
+        caderno.cadeado.close()
     return r
 
 
@@ -193,9 +210,10 @@ def refazer(pasta: Path, partida: Path) -> dict:
 
 # --- material para a leitura: o programa acha, eu leio ---
 
-DUVIDA = re.compile(r"nunca|n[ãa]o (foi |foram |est[áa] |é )?(test|confirm|observ|prov)|sem (teste|confirm)|"
-                    r"pendente|falta|test(ar|e)\b|a confirmar|incert|d[úu]vid|hip[óo]tese|desconhecid|"
-                    r"a causa|n[ãa]o sei", re.IGNORECASE)
+DUVIDA = re.compile(r"nunca|n[ãa]o (foi |foram |est[áa] |é )?(test|confirm|reconfirm|observ|prov)|"
+                    r"sem (teste|confirm|dado|registro)|ainda (sem|n[ãa]o)|pendente|pend[êe]nc|"
+                    r"reconfirm|falta|lacuna|test(ar|e)\b|a confirmar|incert|d[úu]vid|hip[óo]tese|"
+                    r"desconhecid|a causa|n[ãa]o sei|\bs[óo] (1|um|uma)\b", re.IGNORECASE)
 PERDA = re.compile(r"\b31\b|mort|fatal|mat(ou|a)\b", re.IGNORECASE)
 
 
@@ -227,17 +245,22 @@ def historias(pasta: Path, partida: Path) -> dict[tuple, list[tuple]]:
 
 
 def mostrar_duvidas(pasta: Path, partida: Path) -> None:
-    """Por parte: quando a perda está na memória e as frases de dúvida, sem repetir as iguais."""
+    """Por parte: a primeira e a última frase com a perda e todas as de dúvida, sem repetir.
+
+    O programa não decide nada: o 31 de uma frase pode ser da vermelha. Quem decide é a leitura.
+    """
     for chave, memorias in historias(pasta, partida).items():
-        com_perda = [q for q, m in memorias if frases_da_azul(m, PERDA)]
-        print(f"\n### {chave}: {len(memorias)} memórias, {len(com_perda)} com a perda"
-              + (f", de {com_perda[0]} a {com_perda[-1]}" if com_perda else ""))
+        com_perda = [(q, f) for q, m in memorias for f in frases_da_azul(m, PERDA)]
+        print(f"\n### {chave}: {len(memorias)} memórias")
+        for nome, achado in (("primeira", com_perda[:1]), ("última", com_perda[-1:])):
+            for q, f in achado:
+                print(f"  {nome} frase com 31 ou morte, {q}: {f}")
         vistas = set()
         for q, m in memorias:
             for f in frases_da_azul(m, DUVIDA):
                 if f not in vistas:
                     vistas.add(f)
-                    print(f"  {q}{' [perda na memória]' if q in com_perda else ''}: {f}")
+                    print(f"  dúvida, {q}: {f}")
 
 
 def mostrar_comidas(pasta: Path) -> None:
@@ -276,8 +299,10 @@ def main() -> None:
         return
     if pasta.exists() != args.continuar:
         a.error("resultado antigo não se apaga" if pasta.exists() else "não há o que continuar")
-    if args.continuar and not json.loads((pasta / "resumo.json").read_text())["interrompido"]:
-        a.error("esta rodada já terminou")
+    if args.continuar:
+        parou = json.loads((pasta / "resumo.json").read_text())["interrompido"]
+        if not parou or parou.startswith(NAO_CONTINUA):
+            a.error(f"não dá para continuar: {parou or 'esta rodada já terminou'}")
     r = rodar(CerebroClaude(), pasta, partida, args.continuar)
     print(json.dumps({k: r.get(k) for k in ("resultado", "consultas", "interrompido")},
                      ensure_ascii=False, indent=2))

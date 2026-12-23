@@ -1,5 +1,6 @@
 """Etapa 4, cópias sem troca, com respostas falsas: nenhuma IA é consultada."""
 
+import fcntl
 import json
 
 import pytest
@@ -75,6 +76,39 @@ def test_queda_do_processo_no_meio_de_uma_linha(tmp_path):
     rodar(Falso(cai_em=range(400, 420)), pasta, DOIS)
     with open(pasta / "conversas.jsonl", "a") as f:
         f.write('{"consulta": 999, "fase": "vi')
+    r = rodar(Falso(), pasta, DOIS, continuar=True)
+    assert r["interrompido"] is None and all(conferir(pasta, DOIS).values())
+
+
+def test_dois_processos_ao_mesmo_tempo_nao(tmp_path):
+    """O segundo para sem perguntar nada e sem mexer no que o primeiro escreve."""
+    pasta = tmp_path / "s"
+    rodar(Falso(cai_em=range(400, 420)), pasta, DOIS)
+    antes = (pasta / "resumo.json").read_text()
+    with open(pasta.with_suffix(".trava"), "w") as trava:
+        fcntl.flock(trava, fcntl.LOCK_EX)
+        with pytest.raises(RuntimeError, match="outro processo"):
+            rodar(None, pasta, DOIS, continuar=True)
+    assert (pasta / "resumo.json").read_text() == antes
+    assert rodar(Falso(), pasta, DOIS, continuar=True)["interrompido"] is None
+
+
+def test_cada_morte_do_processo_tira_15_do_limite(tmp_path):
+    pasta = tmp_path / "s"
+    rodar(Falso(), pasta, DOIS, limite=300)
+    r = json.loads((pasta / "resumo.json").read_text())
+    r.update(limite=400, interrompido="em andamento", interrupcoes=["em andamento"])
+    (pasta / "resumo.json").write_text(json.dumps(r))
+    assert rodar(Falso(), pasta, DOIS, continuar=True)["consultas"] == 400 - 2 * 15
+
+
+@pytest.mark.parametrize("corte", [-1, None, "acento"])
+def test_linha_cortada_em_qualquer_lugar(tmp_path, corte):
+    pasta = tmp_path / "s"
+    rodar(Falso(cai_em=range(400, 420)), pasta, DOIS)
+    texto = (pasta / "conversas.jsonl").read_bytes()
+    (pasta / "conversas.jsonl").write_bytes(
+        texto + '{"entrada": "ch\u00e3'.encode()[:-1] if corte == "acento" else texto[:corte])
     r = rodar(Falso(), pasta, DOIS, continuar=True)
     assert r["interrompido"] is None and all(conferir(pasta, DOIS).values())
 
