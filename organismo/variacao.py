@@ -18,7 +18,7 @@ from organismo.cerebro import CerebroClaude, Contador
 from organismo.piloto import PROVA, UMA_RODADA, notas, somar_gasto, viver
 from organismo.prova_nova import MODELO, ModeloDiferente, restaurar
 from organismo.vidas import RESULTADOS, contar_tentativas, criar_anotador
-from plank import carregar, comparar, salvar
+from plank import carregar, comparar, salvar, trocar
 from plank.plank import ler
 
 SEMENTE = 3037
@@ -34,7 +34,9 @@ def perda_no_diario(teseu) -> bool:
 
 
 def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, limite=LIMITE,
-          continuar=False) -> dict:
+          continuar=False, parte_nova=None, provar=None) -> dict:
+    """`parte_nova`: troca essa parte antes da vida. `provar`: como fazer a prova depois dela."""
+    provar = provar or (lambda teseu, vida, onde: teseu.fazer_prova(onde))
     if continuar:
         r = json.loads((pasta / "resumo.json").read_text())
         consultas = [json.loads(x) for x in (pasta / "conversas.jsonl").read_text().splitlines()]
@@ -44,7 +46,7 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
         pasta.mkdir(parents=True)
         consultas = []
         r = {"origem": origem, "semente": semente, "limite": limite, "interrupcoes": [],
-             "interrompido": "em andamento", "comecadas": 0, "copias": []}
+             "parte_nova": parte_nova, "interrompido": "em andamento", "comecadas": 0, "copias": []}
     contador = Contador(r["limite"])
     contador.usadas = len(consultas)
     guardar = criar_anotador(pasta, contador, consultas)
@@ -63,7 +65,11 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
     if not continuar:
         original, vivido = restaurar(origem, None, None, None)
         r["mundo"] = vivido["mundo"]
-        salvar(original, pasta / "salvo.json", vivido["vidas"][-1]["vida"])
+        estado = salvar(original, pasta / "salvo.json", vivido["vidas"][-1]["vida"])
+        if parte_nova:
+            estado = trocar(estado, parte_nova)
+            salvar(carregar(estado, None, None), pasta / "trocado.json",
+                   estado["vidas_vividas"], estado["trocas"])
     escrever()
     try:
         while len(r["copias"]) < copias:
@@ -73,7 +79,7 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
             r["comecadas"] += 1
             numero = r["comecadas"]  # uma cópia interrompida deixa o número dela para trás
             escrever()
-            estado = ler(pasta / "salvo.json")
+            estado = ler(pasta / ("trocado.json" if r.get("parte_nova") else "salvo.json"))
             teseu = carregar(estado, cerebro, contador, anotar)
             teseu.semente, vida = semente, estado["vidas_vividas"] + 1
             print(f"--- cópia {numero}", flush=True)
@@ -81,9 +87,9 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
             turnos = viver(teseu, mundo, 0, {"copia": numero, "vida": vida})
             teseu.saber_do_fim(mundo.perceber(), mundo.chegou_ao_fim,
                                {"fase": "fim", "copia": numero, "vida": vida})
-            salvar(teseu, pasta / f"copia_{numero}.json", vida)
+            salvar(teseu, pasta / f"copia_{numero}.json", vida, estado["trocas"])
             lembra = perda_no_diario(teseu)
-            prova = notas(teseu.fazer_prova({"fase": "prova_da_copia", "copia": numero}))
+            prova = notas(provar(teseu, vida, {"fase": "prova_da_copia", "copia": numero}))
             r["copias"].append({"copia": numero, "turnos_vividos": mundo.turno,
                                 "chegou_ao_fim": mundo.chegou_ao_fim, "prova": prova,
                                 "perda_da_azul_no_diario": lembra,
