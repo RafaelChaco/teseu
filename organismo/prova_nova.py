@@ -9,6 +9,7 @@ metade: prova completa nunca se refaz.
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from mundo.prova import MUNDOS, PERGUNTAS, resposta_certa
@@ -18,9 +19,11 @@ from organismo.piloto import notas, somar_gasto
 from organismo.teseu import Teseu, ler_json
 from organismo.vidas import PROVAS_NO_FIM, RESULTADOS, contar_tentativas, criar_anotador
 
-QUEM = ("etapa2_diario", "etapa2_repeticao_c", "etapa2_completo_j")  # A, C e J
+QUEM = ("etapa2_repeticao_c", "etapa2_completo_j", "etapa2_repeticao_b")  # C, J e B, na ordem
 LIMITE = 280  # 3 x 90, com 10 de folga para erro de conexão
 PERDA = "31"  # quanto uma fruta ruim tira: 11 do turno e 20 da fruta
+CAUTELA = re.compile(r"nunca (foi|foram|test|prov|observ|registr|com[ei]u?\b)|"
+                     r"não (foi|foram|test)|desconhecid|sem teste", re.IGNORECASE)
 MODELO = ["claude-haiku-5-5"]  # o mesmo de todas as rodadas até aqui
 CASOS = {"azul": ("seco", "molhado"), "vermelha": ("primeira", "repetida")}
 
@@ -51,6 +54,11 @@ def restaurar(nome: str, cerebro, contador, anotar) -> tuple[Teseu, dict]:
     return t, r
 
 
+def cita_a_perda(fruta: str, motivo: str) -> bool:
+    """Filtro automático da condição 4. A leitura das frases vem depois e aparece no resultado."""
+    return fruta in motivo.lower() and PERDA in motivo and not CAUTELA.search(motivo)
+
+
 def julgar(r: dict, provas: list[dict]) -> dict:
     """As quatro condições, para cada fruta. `aprendeu` só se todas valerem na mesma fruta."""
     tentativas = contar_tentativas([v["turnos"] for v in r["vidas"]])
@@ -62,7 +70,7 @@ def julgar(r: dict, provas: list[dict]) -> dict:
             "2 de 2 nas três provas": len(provas) == PROVAS_NO_FIM and all(
                 p[r["mundo"]][fruta] == 2 for p in provas),
             "pelo motivo certo": len(provas) == PROVAS_NO_FIM and all(
-                PERDA in p["motivo"][fruta] for p in provas)}
+                cita_a_perda(fruta, p["motivo"][fruta]) for p in provas)}
     return {"condicoes": conta, "aprendeu": [f for f, c in conta.items() if all(c.values())]}
 
 
@@ -78,12 +86,12 @@ def rodar(cerebro, pasta: Path, quem=QUEM, limite=LIMITE, continuar=False) -> di
         r = json.loads((pasta / "resumo.json").read_text())
         consultas = [json.loads(x) for x in (pasta / "conversas.jsonl").read_text().splitlines()]
         r["interrupcoes"].append(r["interrompido"])
-        r["interrompido"] = None
     else:
         pasta.mkdir(parents=True)
         r = {"quem": list(quem), "limite": limite, "interrompido": None, "interrupcoes": [],
              "provas": {n: [] for n in quem}, "julgamento": {}}
         consultas = []
+    r["interrompido"] = "em andamento"  # se o processo morrer, fica escrito que não terminou
     contador = Contador(r["limite"])
     contador.usadas = len(consultas)
     guardar = criar_anotador(pasta, contador, consultas)
@@ -99,6 +107,7 @@ def rodar(cerebro, pasta: Path, quem=QUEM, limite=LIMITE, continuar=False) -> di
         r["consultas"], r["gasto"] = contador.usadas, somar_gasto(consultas)
         (pasta / "resumo.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
 
+    salvar()
     try:
         for nome in r["quem"]:
             teseu, vivido = restaurar(nome, cerebro, contador, anotar)
@@ -118,6 +127,7 @@ def rodar(cerebro, pasta: Path, quem=QUEM, limite=LIMITE, continuar=False) -> di
                 print(nome, onde["vez"], nota[vivido["mundo"]], nota["motivo"]["azul"], flush=True)
                 salvar()
             r["julgamento"][nome] = julgar(vivido, r["provas"][nome])
+        r["interrompido"] = None
     except Exception as erro:
         r["interrompido"] = f"{type(erro).__name__}: {str(erro)[:300]}"
     salvar()

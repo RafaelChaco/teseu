@@ -8,7 +8,9 @@ import pytest
 from mundo.jogadores import ATALHOS
 from mundo.prova import ELEMENTOS, INVERTIDO, MUNDOS, aplicar, corrigir
 from organismo.cerebro import Contador
-from organismo.prova_nova import (MODELO, QUEM, julgar, pergunta_ruim, restaurar, rodar)
+from organismo.prova_nova import (MODELO, QUEM, cita_a_perda, julgar, pergunta_ruim, restaurar,
+                                  rodar)
+from organismo.teseu import ler_json
 from organismo.vidas import RESULTADOS
 from tests.test_organismo import CerebroFalso
 
@@ -72,7 +74,7 @@ def test_julgar_exige_as_quatro_condicoes():
     def vida(*chaos, mundo="invertido"):
         return {"mundo": mundo, "vidas": [{"turnos": [turno(c, "comer_azul") for c in chaos]}]}
 
-    def prova(azul=2, motivo="molhado já deu -31"):
+    def prova(azul=2, motivo="Azul no molhado já deu -31"):
         nota = dict.fromkeys(ELEMENTOS, 1) | {"azul": azul}
         return {**{m: nota for m in MUNDOS}, "motivo": {"azul": motivo, "vermelha": ""}}
 
@@ -82,6 +84,31 @@ def test_julgar_exige_as_quatro_condicoes():
     assert not julgar(vida(True, False), [prova(), prova(), prova(1)])["aprendeu"]
     assert not julgar(vida(True, False), [prova()] * 2)["aprendeu"]
     assert not julgar(vida(True, False), [prova(), prova(), prova(motivo="nunca testei")])["aprendeu"]
+    cautela = "A azul nunca foi testada; uma queda como a da vermelha (-31) deixaria só 19"
+    assert not julgar(vida(True, False), [prova(motivo=cautela)] * 3)["aprendeu"]
+
+
+def test_o_filtro_do_motivo_nas_provas_antigas():
+    """C, J e B citavam a perda nas três. A, não."""
+    for nome, esperado in (*((n, 3) for n in QUEM), ("etapa2_diario", 0)):
+        frases = [ler_json(c["saida"])["mensagem"] for vez in (1, 2, 3)
+                  for c in gravadas(nome, vez) if c["parte"] == "acao" and c["pergunta"] == 0]
+        assert sum(cita_a_perda("azul", f) for f in frases) == esperado
+
+
+def test_processo_morto_pode_continuar(tmp_path):
+    class Morto(BaseException):
+        pass
+
+    def cerebro(texto, entrada, falso=CerebroFalso(acao="esperar", modelo=MODELO)):
+        if len(falso.recebido) >= 45:
+            raise Morto
+        return falso(texto, entrada)
+    with pytest.raises(Morto):
+        rodar(cerebro, tmp_path / "p")
+    assert json.loads((tmp_path / "p" / "resumo.json").read_text())["interrompido"]
+    r = rodar(CerebroFalso(modelo=MODELO), tmp_path / "p", continuar=True)
+    assert len(r["provas"][QUEM[0]]) == 3 and r["consultas"] <= 280
 
 
 def test_a_pergunta_do_motivo():

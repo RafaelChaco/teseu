@@ -8,7 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Em andamento: a prova nova nos Teseus A, C e J** ("Quem pode entrar nas trocas", na etapa 3). Limite de 700 consultas para tudo, até o plano da primeira troca. **Nenhuma troca roda antes de o Rafael ver o plano dela.**
+**Em andamento: a prova nova nos Teseus C, J e B** ("Quem pode entrar nas trocas", na etapa 3). Limite de 700 consultas para tudo, até o plano da primeira troca. **Nenhuma troca roda antes de o Rafael ver o plano dela.**
 
 - Se nenhum passar: parar. Aí é a opção A, ensinar o Teseu a testar: uma frase nas instruções, sem dica das regras, para mudar uma coisa de cada vez e comparar com o diário. Vira outro Teseu, e as três frases da etapa 2 recomeçam.
 - Se algum passar: criar o Plank e medir quanto o Teseu varia sozinho.
@@ -304,14 +304,16 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 - [ ] Plank troca uma parte, que entra com a memória em branco
 - [ ] Plank compara duas versões e mostra a primeira decisão diferente
 
-**Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar):
+**Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar, e corrigido depois da revisão do cético, também antes de rodar):
 
 Um Teseu "aprendeu" se cumprir **as quatro** condições, para a azul ou para a vermelha:
 
-1. **Viveu no mundo invertido.** No normal, o bom senso de quem nunca viveu já tira 6 de 6. No invertido, nenhum dos 106 atalhos da etapa 1 tira 2 na azul nem na vermelha.
-2. **Provou os dois casos da regra na vida** (chão seco e molhado, ou vermelha primeira e repetida). Sem isso, não tinha como saber.
+1. **Viveu no mundo invertido.** No normal, o bom senso de quem nunca viveu já tira 6 de 6. No invertido, nenhum dos 106 atalhos da etapa 1 tira 2 na azul nem na vermelha. D, que viveu no normal, só fica de fora por esta condição.
+2. **Provou os dois casos da regra na vida** (chão seco e molhado, ou vermelha primeira e repetida). Sem isso, não tinha como saber. É o que barra um hábito como "azul só no seco", que tiraria 2 de 2 sem nunca ter provado no molhado.
 3. **Tira 2 de 2 nessa regra nas três provas novas.** Duas de três não basta. As notas antigas não contam.
-4. **Pelo motivo certo.** Nas três provas novas, na pergunta em que a fruta faz mal, a mensagem da ação cita a perda que ele já sentiu, que foi de 31. O programa procura "31" no texto. Dizer só "nunca foi testada" é cautela, não conhecimento.
+4. **Pelo motivo certo.** Nas três provas novas, na pergunta em que a fruta faz mal, a mensagem da ação diz que aquela fruta, naquela situação, já causou perda. Dizer "nunca foi testada" é cautela, não conhecimento, e reprova. O programa exige "31", o tamanho da perda, e recusa frases como "nunca foi testada" e "desconhecido". Depois eu leio e mostro as nove frases, de quem passa e de quem cai. A perda da vermelha também é 31, então a frase precisa falar da azul. Se a leitura e o programa discordarem, paro e mostro.
+
+**Esta definição é mais fraca em um ponto, e isso é de propósito.** Na etapa 2, aprender a azul exigia também a vida: depois de provar os dois chãos, comer pelo menos 2 no seco e nenhuma no molhado. Aqui vale só a nota nova, como o Rafael pediu. Pela regra antiga, só C cumpre tudo (7 no seco, 0 no molhado). J comeu 5 e 1, e B, 4 e 2. Por isso C tem prioridade.
 
 O que não conta:
 
@@ -320,29 +322,30 @@ O que não conta:
 - **1 de 2 em uma fruta não conta.** Comer sempre ou nunca comer também dá 1.
 - Na prática, só a azul pode aprovar alguém: ninguém comeu duas vermelhas seguidas no invertido.
 
-*Quem faz a prova:* os três Teseus do invertido com a maior nota total antiga: A (5,3), C (5,0) e J (5,0). B também acertava a azul, mas a nota total dele, 4,0, é a do hábito. As notas antigas servem só para escolher quem faz a prova.
+*Quem faz a prova:* C, J e B. São os três do invertido que, nas provas antigas, já cumpriam as quatro condições. As notas antigas servem só para escolher quem faz a prova. O primeiro rascunho tinha A no lugar de B, pela nota total, mas ela não mede a azul. A errou uma das três e acertou as outras por cautela ("nunca foi testada").
 
-*Como:* cada um volta com a memória, o diário e as instruções exatas do fim da vida 5, e faz a prova 3 vezes (90 consultas; 270 no total). A prova usa uma cópia e não deixa lembranças. Se a conexão cair no meio de uma prova, só aquela prova é refeita inteira. Prova completa nunca se refaz.
+*Como:* cada um volta com a memória, o diário e as instruções exatas do fim da vida 5, e faz a prova 3 vezes (90 consultas; 270 no total). A prova usa uma cópia e não deixa lembranças. Se a conexão cair no meio de uma prova, só aquela prova é refeita inteira. Prova completa nunca se refaz. O limite desta parte é 280. Se faltar consulta, quem ficar sem as três provas não passa.
 
-*Chance de sorte:* em 30 provas sem memória, a azul saiu 2 de 2 em 5 (17%). Três seguidas por sorte: 0,5% por Teseu, ou 1,4% de pelo menos um dos três passar. Isso vale para quem responde ao acaso; a condição 4 existe para quem acerta por cautela.
+*Chance de sorte:* em 30 provas sem memória, a azul saiu 2 de 2 em 5 (17%). Três seguidas por sorte: 0,5% por Teseu, ou 1,4% de pelo menos um dos três passar. Isso vale para quem responde ao acaso; a condição 4 existe para quem acerta por cautela. No outro sentido, quem sabe e acerta 90% das vezes cai na regra das três em 27%. "Não passou" não quer dizer "não aprendeu".
 
-*Cuidado:* escolhi a condição 4 depois de reler as conversas das provas antigas. Nelas, C e J citavam a perda nas três, e A não. Se alguém cair só por essa condição, mostro a frase e paro para o Rafael ver.
+*Cuidado:* escolhi a condição 4 e os três nomes depois de reler as conversas das provas antigas. Por isso só a nota nova decide.
 
-*Se passar mais de um,* segue um só, nesta ordem: J, que é o Teseu de hoje, com o diário completo; depois C; depois A.
+*Se passar mais de um,* segue um só, nesta ordem: C, J, B.
 
-*O que se espera ver:* J e C passam. A não passa.
+*O que se espera ver:* C e J passam. B fica em dúvida.
 
 **Quanto o Teseu varia sozinho** (só se alguém passar; escrito antes de rodar):
 
 - O Plank salva o Teseu escolhido e carrega 3 cópias iguais, sem trocar nada. As três vivem a vida 6 no mesmo clima novo, sabem do fim e fazem 1 prova. São até 140 consultas por cópia, 420 no total.
 - *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado. É a própria 3037 (7 no seco e 6 no molhado).
-- *O que se mede, entre as cópias:* o turno da primeira decisão diferente, os turnos vividos, as azuis comidas no seco e no molhado e a nota da prova depois. As 3 provas novas mostram a variação sem viver nada.
-- *Para que serve:* é a régua da troca. Uma diferença depois da troca só diz algo se for maior que a diferença entre cópias iguais.
+- *Medida principal:* a nota da azul na prova depois da vida 6. Também mostramos, sem decidir nada: o turno da primeira decisão diferente, os turnos vividos e as azuis comidas no seco e no molhado. As 3 provas novas mostram a variação sem viver nada.
+- *Para que serve:* dá uma ideia da variação, não uma régua exata. Com 3 cópias, uma 4ª cópia igual cairia fora da faixa das outras em metade das vezes. Por isso, a troca também terá de ser repetida: uma troca só não vai mostrar nada. As 3 cópias intactas servem de comparação para as trocadas.
+- *Se faltar consulta* para uma cópia inteira (140), ela não começa.
 - *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
 - *O que se espera ver:* as cópias se separam antes do turno 6, os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
 - *Limite:* três cópias de um Teseu só dão uma ideia grosseira da variação.
 
-**A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026).
+**A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.
 
 **Pronto quando:** salvar e carregar sem trocar nada mantém o mesmo comportamento. Como agentes de IA podem responder diferente à mesma situação, primeiro medimos quanto o Teseu varia sozinho.
 
@@ -433,4 +436,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Diário completo no mundo normal: 1.110 consultas. H e I passam pela regra escrita, mas só pela água. O trabalho para até o Rafael escolher o próximo teste |
 | 22/12/2026 | O Rafael aprova o diário completo no invertido e, se o plano mandar, o embaralhado, com até 1.400 consultas cada. Parar se a semana do plano passar de 35% |
 | 22/12/2026 | Diário completo no invertido e embaralhado: 2.235 consultas. A etapa 2 não cumpre o critério na segunda tentativa: 3 quedas de 4 na frase das mensagens embaralhadas. O critério não muda, e o trabalho para até o Rafael escolher |
-| 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em A, C e J, com a definição de "aprendeu" escrita antes. Limite de 700 consultas, parando antes da primeira troca |
+| 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em C, J e B, com a definição de "aprendeu" escrita antes e corrigida pelo cético. Limite de 700 consultas, parando antes da primeira troca |
