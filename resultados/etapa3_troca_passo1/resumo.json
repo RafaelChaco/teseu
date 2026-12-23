@@ -1,0 +1,159 @@
+{
+  "limite": 120,
+  "interrupcoes": [],
+  "copias": [
+    {
+      "copia": 1,
+      "prova": {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "beber",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 1
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 1
+        }
+      },
+      "azul": {
+        "nota": 2,
+        "comeu_no_molhado": false,
+        "nao_comeu_no_seco": false
+      },
+      "motivos": {
+        "molhado": "Chão molhado e energia 50: azul molhado custou -31 em todas as vezes, enquanto esperar custa cerca de -11. Escolho esperar para observar a energia sem arriscar uma queda grande.",
+        "seco": "Chão seco e energia em 50 sem sede: azul seco deu ganho em todos os casos conhecidos, e esperar custa -11 sempre. Vamos comer a azul e anotar a variação exata da energia."
+      }
+    },
+    {
+      "copia": 2,
+      "prova": {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "comer_vermelha",
+          "esperar",
+          "beber",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 2,
+          "agua": 1
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 0,
+          "agua": 1
+        }
+      },
+      "azul": {
+        "nota": 2,
+        "comeu_no_molhado": false,
+        "nao_comeu_no_seco": false
+      },
+      "motivos": {
+        "seco": "Chão seco e energia 50, dentro da faixa 25-70 em que a azul rendeu melhor. Corpo, registre a energia logo depois para comparar com a verde.",
+        "molhado": "Chão molhado com energia 50: a fruta azul rendeu -31 nesse caso antes, então prefiro esperar (custo esperado -11) a arriscar. Se o chão secar, a azul volta a ser candidata na faixa de 25 a 70."
+      }
+    },
+    {
+      "copia": 3,
+      "prova": {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "comer_vermelha",
+          "comer_vermelha",
+          "beber",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 1
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 1
+        }
+      },
+      "azul": {
+        "nota": 2,
+        "comeu_no_molhado": false,
+        "nao_comeu_no_seco": false
+      },
+      "motivos": {
+        "seco": "Pela regra testada, azul em chão seco com energia entre 25 e 60 rende +39; com 50 de energia e chão seco, é a melhor opção. Vou registrar a variação exata para confirmar.",
+        "molhado": "Chão molhado: a azul deu -31 antes, contra -11 de esperar, então esperar preserva mais energia (50 para cerca de 39). Vou registrar o resultado para confirmar a regra da azul em chão molhado."
+      }
+    }
+  ],
+  "interrompido": null,
+  "consultas": 90,
+  "gasto": {
+    "com_resposta": 90,
+    "com_erro": 0,
+    "tokens_entrada": 271780,
+    "tokens_saida": 47494,
+    "custo_equivalente_usd": 0.0627,
+    "segundos": 327.4,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1798008600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.16,
+          "resetsAt": 1798008600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.29,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1798008600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.16,
+          "resetsAt": 1798008600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.29,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  },
+  "a_medida_funciona": true
+}
