@@ -14,8 +14,8 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **1. O Teseu descobre uma regra do mundo errando.** Com diário, no mundo invertido, ele come a azul, perde 31 e aprende que ela faz mal com o chão molhado.
 
-- *Números:* cinco Teseus (A, B, C, J e K) viveram 5 vidas cada. Nas provas depois das vidas, acertaram a azul inteira em 11 de 15; antes de viver, em 3 de 15. Quatro dos cinco aprenderam; K não.
-- *Limites:* no mundo normal, só 1 de 4 (D) acertou a azul nas provas, e nem ele a usou bem na vida. Ninguém descobriu a regra da vermelha. Nenhum mostrou viver mais que um hábito simples sem IA. A etapa 2 não cumpriu o critério: embaralhar as mensagens não mostrou piora clara.
+- *Números:* cinco Teseus (A, B, C, J e K) viveram 5 vidas cada. Nas provas depois das vidas, acertaram a azul inteira em 11 de 15; antes de viver, em 3 de 15. Quatro dos cinco passaram a acertar nas provas; K não. Na vida, B e J só usaram a regra em parte.
+- *Limites:* no mundo normal, só 1 de 4 (D) acertou a azul nas provas, e nem ele a usou bem na vida. Ninguém descobriu a regra da vermelha. Viver mais que um hábito simples sem IA não ficou mostrado: desses cinco, só J passou, por pouco (21,0 turnos contra 20,0). A etapa 2 não cumpriu o critério: embaralhar as mensagens não mostrou piora clara.
 - *Onde:* `etapa2_repeticao_analise.md`, `etapa2_completo_veredito.md` e `etapa2_normal_analise.md`.
 
 **2. Uma peça nova pode aprender com as antigas, sem errar ela mesma.** Trocamos a parte que decide por uma em branco. Depois de uma vida ouvindo as outras, ela sabia a regra sozinha.
@@ -592,7 +592,7 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - **O cético** refez as contas e não derrubou o 3 de 3. As correções dele estão em `resultados/etapa4_sem_troca_cetico.md`.
 - **Gasto:** a semana do plano foi de 35% para 36%. A parada automática voltou a 35%.
 
-**Pronto quando** (não cumprido: um Teseu, uma regra e 3 cópias não descartam a sorte): o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
+**Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
 
 ### 5. O laboratório
 
