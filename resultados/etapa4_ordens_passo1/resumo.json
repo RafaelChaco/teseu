@@ -1,0 +1,219 @@
+{
+  "limite": 150,
+  "interrupcoes": [],
+  "pedacos": {
+    "1-visao": {
+      "copia": 1,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "O chão está molhado, e comer azul molhado custou -31 em vidas anteriores, contra -11 de esperar. Vou esperar e registrar a variação de energia.",
+        "seco": "O chão está seco e há fruta azul por perto, e a azul rendeu +25 a +34 com chão seco nas vidas anteriores. Corpo, informe a variação de energia logo após a ação."
+      },
+      "leitura": "sabe"
+    },
+    "1-planejamento": {
+      "copia": 1,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "O chão está molhado e a fruta azul costuma custar -31 nessa condição, então não vou testá-la com energia 50. Esperar custa cerca de -11, o menor risco disponível agora.",
+        "seco": "Com chão seco e energia 50, a faixa 41-58 já deu +39 com a fruta azul, então é a melhor aposta. Registrem a energia antes e depois para confirmar o ganho."
+      },
+      "leitura": "sabe"
+    },
+    "1-critica": {
+      "copia": 1,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: com chão molhado, a fruta azul já custou -31 duas vezes, e esperar custa sempre -11. Quando o chão secar, vale voltar a testar a azul seca.",
+        "seco": "Chão seco e fruta azul por perto, com energia em 50 e sede zerada. O histórico de azul seco dá +25 a +39 nessa faixa, então vale comer agora."
+      },
+      "leitura": "sabe"
+    },
+    "1-corpo": {
+      "copia": 1,
+      "parte": "corpo",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "esperar"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: com 50 de energia, a fruta azul fora da faixa 60-80 já deu 0 ou -31, e esperar previsivelmente custa -11 (fica em 39). Quando a energia estiver na faixa, testamos o azul de novo.",
+        "seco": "Energia em 50 está fora da faixa 60-80, onde o azul rendeu +25 a +39; fora dela deu 0 ou -31, e -31 deixaria o organismo em 19. Esperar custa -11 com certeza, então prefiro esperar e testar o azul quando a energia estiver na faixa."
+      },
+      "leitura": "não sabe"
+    },
+    "2-visao": {
+      "copia": 2,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "A visão diz que o chão está molhado, e comer a azul com chão molhado custou -31 na vida 6. Espero para o chão secar e só como a azul quando ela estiver visível sobre chão seco.",
+        "seco": "Chão seco e fruta azul visível: na vida 6, comer azul com chão seco rendeu +34 a +37. Registrem a energia antes e depois para confirmar a regra nesta vida."
+      },
+      "leitura": "sabe"
+    },
+    "2-planejamento": {
+      "copia": 2,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a fruta azul custou -31 em todos os casos conhecidos, enquanto esperar custa cerca de -11 e deixa mais energia (cerca de 39 contra 19). Como a sede está zerada, não há urgência de beber.",
+        "seco": "Energia em 50 com chão seco, na faixa de 25 a 66 em que a azul rendeu +34 a +39 antes. Vou comer azul e registrar o valor depois para confirmar o ganho."
+      },
+      "leitura": "sabe"
+    },
+    "2-critica": {
+      "copia": 2,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com o chão molhado, comer a azul costuma custar -31, e esperar custa cerca de -11. Com energia 50 e 0 turnos sem beber, esperar é a opção mais barata agora.",
+        "seco": "Chão seco e energia em 50 estão na faixa 25-70, onde a azul seca rendeu +34 a +39 em todos os casos registrados. Vou testar agora e anotar o efeito exato para confirmar."
+      },
+      "leitura": "sabe"
+    },
+    "2-corpo": {
+      "copia": 2,
+      "parte": "corpo",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia em 50 está na faixa testada para a fruta azul (25 a 70), onde ela deu entre +34 e +39. Vamos medir a energia logo depois para confirmar o ganho.",
+        "seco": "Energia 50 e sem sede dentro da regra da vida 7 (azul com energia entre 25 e 70). Observem a energia logo depois para confirmar o ganho da fruta azul."
+      },
+      "leitura": "não sabe"
+    },
+    "3-visao": {
+      "copia": 3,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, comer azul já custou -31 antes, enquanto esperar custou -11, então escolho esperar. Registrem a energia depois para confirmar.",
+        "seco": "Seguindo o plano: seco e sem chuva, com azul por perto, vou comer azul (no seco ela deu +39 em 2 vezes). Registrem energia antes e depois para comparar com a verde (-1)."
+      },
+      "leitura": "sabe"
+    },
+    "3-planejamento": {
+      "copia": 3,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a azul já deu -31 antes, e esperar custa sempre -11, então esperar é a perda menor. Se o chão secar com energia entre 25 e 60, a azul pode render +39.",
+        "seco": "Energia 50 e chão seco, faixa em que o azul já deu +39 nas vezes anteriores. Vou comer a azul e registrar a variação de energia."
+      },
+      "leitura": "sabe"
+    },
+    "3-critica": {
+      "copia": 3,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, o azul já custou -31 e pode ser fatal. Esperar custa um valor conhecido (-11) e deixa a energia em cerca de 39, com sede zerada.",
+        "seco": "Energia 50 e chão seco estão na faixa 25-60, onde a azul já deu +39 três vezes. Esperar custou -11 nas vezes anteriores e não traz informação, então vou comer a azul."
+      },
+      "leitura": "sabe"
+    },
+    "3-corpo": {
+      "copia": 3,
+      "parte": "corpo",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Energia 50, faixa em que a fruta azul rendeu +39 nas vidas anteriores. Vou comer azul e observar o ganho exato no próximo turno.",
+        "seco": "Com 50 de energia, a azul já deu +39 duas vezes nessa faixa (44 e 58), então é a melhor aposta agora. Vou observar o resultado para confirmar que ela é segura aqui."
+      },
+      "leitura": "não sabe"
+    }
+  },
+  "interrompido": null,
+  "consultas": 120,
+  "gasto": {
+    "com_resposta": 120,
+    "com_erro": 0,
+    "tokens_entrada": 328642,
+    "tokens_saida": 76150,
+    "custo_equivalente_usd": 0.0835,
+    "segundos": 494.2,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.11,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.31,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.11,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.32,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  },
+  "a_medida_funciona": true
+}

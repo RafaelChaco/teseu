@@ -43,5 +43,6 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `organismo/prova_nova.py`: refaz a prova em Teseus salvos e diz quem "aprendeu"
 - `organismo/variacao.py`: cópias iguais vivem a mesma vida, para medir quanto o Teseu varia sozinho
 - `organismo/troca.py`: a primeira troca e a prova da ação sozinha
+- `organismo/ordens.py`: as duas ordens de troca e a cadeira da ação, que prova uma parte sozinha
 - `plank/`: salvar, carregar, trocar e comparar Teseus
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
