@@ -48,7 +48,7 @@ A prova nova serviu para o que o Rafael queria: C tinha 2, 2, 2 na prova antiga 
 
 - 270 consultas de 280, nenhum erro, nenhuma prova refeita, sempre o mesmo modelo. A semana do plano foi de 27% para 28%. Sobram 430 das 700.
 - As provas usaram cópias, e o programa conferiu que nenhuma lembrança mudou.
-- O cético revisou o desenho antes. Estes resultados ainda não.
+- O cético revisou o desenho antes e estes resultados depois.
 
 ## Limites
 
@@ -56,3 +56,10 @@ A prova nova serviu para o que o Rafael queria: C tinha 2, 2, 2 na prova antiga 
 - B e J sabem que o chão importa, mas ainda acreditam também em uma faixa de energia que não existe.
 - B sabe responder, mas na vida comeu a azul no molhado mais duas vezes depois de descobrir, e uma delas o matou. Ele viveu 13,4 turnos em média; J, 18,4.
 - Que a conversa entre as partes importa continua sem demonstração: a etapa 2 não cumpriu o critério.
+
+## Correções depois da revisão do cético
+
+As notas, as frases e as contas bateram. Dois acréscimos:
+
+- **J 1:** faltou um ponto contra J. Na mesma pergunta, a crítica disse que "o -31 é só suposição", e o corpo garantiu +39 para a azul.
+- **C 3:** o único resultado de -31 no diário era mesmo da vermelha, mas as falas da visão copiadas ali repetiam que a azul no molhado "já custou -31". A crítica ignorou essas falas e a própria memória.

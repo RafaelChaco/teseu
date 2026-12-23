@@ -8,13 +8,13 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Parado, esperando o Rafael escolher qual Teseu segue: B ou J.** A prova nova terminou (`resultados/etapa3_prova_nova_analise.md`): C caiu, B passou, e J passou pelo programa, mas uma das três frases dele não cumpre a condição 4 ao pé da letra. A regra escrita antes manda parar e mostrar. **Recomendação: B**, porque cumpre tudo sem precisar de interpretação. A desvantagem é que B vive menos que J e varia mais.
+**Parado antes da primeira troca, esperando o OK do Rafael.** O plano está em "Plano da primeira troca", na etapa 3. Ele pede até 540 consultas novas, porque as 700 acabaram (690 usadas).
 
-O Plank já existe e foi testado sem IA. Falta medir quanto o Teseu escolhido varia sozinho: 3 cópias, até 420 consultas. Já foram 270 das 700; sobram 430.
+Depois do OK:
 
-1. Rodar `python3 -m organismo.variacao --nome etapa3_variacao_b --de etapa2_repeticao_b` (ou `etapa3_variacao_j` e `etapa2_completo_j`).
-2. Escrever a análise da variação e pedir a revisão do cético, incluindo o Plank e a prova nova.
-3. Escrever o plano da primeira troca e mostrar ao Rafael. **Nenhuma troca roda antes disso.** O plano precisa dizer que trocar é apagar o que uma parte lembra, usar a nota da azul como medida principal e repetir a troca, comparando com as cópias intactas.
+1. Fazer `organismo/variacao.py` aceitar um Teseu trocado, e criar a prova da ação sozinha (as outras quatro em branco), com testes sem IA. A vida usa a mesma função das cópias intactas.
+2. Pedir ao cético para olhar esse código, gravar e rodar.
+3. Rodar o passo 1 sozinho. Só seguir para a troca se ele passar.
 
 O programa para sozinho se a semana do plano passar de 35%.
 
@@ -307,8 +307,9 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 - [x] Plank salva o organismo inteiro
 - [x] Plank troca uma parte, que entra com a memória e o diário em branco (testado com respostas falsas; nenhuma troca com IA)
 - [x] Plank compara duas versões e mostra a primeira decisão diferente
-- [ ] Medir quanto o Teseu varia sozinho, sem troca
-- [ ] Mostrar o plano da primeira troca ao Rafael, antes de rodar
+- [x] Medir quanto o Teseu varia sozinho, sem troca
+- [x] Escrever o plano da primeira troca
+- [ ] Primeira troca, só com o OK do Rafael
 
 **Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar, e corrigido depois da revisão do cético, também antes de rodar):
 
@@ -352,10 +353,40 @@ O que não conta:
 - *Clima:* a primeira semente a partir de 3037 que tenha a azul por perto pelo menos 3 vezes no seco e 3 no molhado. É a própria 3037 (7 no seco e 6 no molhado).
 - *Medida principal:* a nota da azul na prova depois da vida 6. Também mostramos, sem decidir nada: o turno da primeira decisão diferente, os turnos vividos e as azuis comidas no seco e no molhado. As 3 provas novas mostram a variação sem viver nada.
 - *Para que serve:* dá uma ideia da variação, não uma régua exata. Com 3 cópias, uma 4ª cópia igual cairia fora da faixa das outras em metade das vezes. Por isso, a troca também terá de ser repetida: uma troca só não vai mostrar nada. As 3 cópias intactas servem de comparação para as trocadas.
-- *Se faltar consulta* para uma cópia inteira (140), ela não começa.
+- *Se faltar consulta* para uma cópia inteira (140), ela não começa. Se a rodada cair, cópia completa não se refaz, e o que a interrompida gastou conta no limite.
+- *O diário de B é curto.* Só resta nele uma perda da azul no molhado, a última linha. Se a cópia viver a vida inteira sem errar no molhado, essa linha some, e foi assim que C caiu. Então uma nota menor pode vir de ter vivido bem. Para cada cópia, mostramos se a perda ainda estava no diário na hora da prova. O mesmo vale para as cópias trocadas.
+- *Uma prova por cópia* não separa "a vida mudou a cópia" de "a resposta oscilou".
 - *Salvar e carregar* se confere sem IA: com as respostas gravadas, um Teseu salvo e carregado no meio do caminho precisa receber as mesmas entradas, letra por letra.
-- *O que se espera ver:* as cópias se separam antes do turno 6, os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
+- *O que se espera ver:* nos três pares, as cópias se separam antes do turno 6 (contando do 0), os turnos vividos variam em 3 ou mais, e a azul continua 2 de 2 em pelo menos duas das três.
 - *Limite:* três cópias de um Teseu só dão uma ideia grosseira da variação.
+
+**Resultado da variação** (`resultados/etapa3_variacao_b_analise.md`, 420 consultas): as três cópias de B viveram os 21 turnos e tiraram 2 de 2 na azul. Separaram-se nos turnos 4, 4 e 10, sempre na dúvida de comer a azul no seco, e 17 das 21 ações de cada par foram iguais. B acerta a azul de forma estável na prova; a água oscila e não serve de medida.
+
+**Plano da primeira troca** (proposta de 23/12/2026, já corrigida pelo cético; **não rodar sem o OK do Rafael**):
+
+- *O que se troca:* a **ação**, em B, como ele estava no fim da vida 5. A nova tem as mesmas instruções, com memória e diário em branco. Trocar é apagar o que essa parte lembra; o modelo de IA é o mesmo.
+- *Por que a ação:* é ela que decide o que o organismo faz, e a antiga sabia a regra da azul.
+- *Pergunta:* depois de conviver com as quatro partes antigas, a parte nova sabe a regra da azul por conta própria? Sem isso, trocar todas as partes uma a uma só apagaria o Teseu.
+- *Por que não basta a prova normal:* nas 9 provas de B, o planejamento já propôs a resposta certa. Uma ação vazia que só obedece tiraria 2 de 2 sem saber nada. O primeiro rascunho tinha esse erro.
+- *Prova da ação sozinha:* as outras quatro partes respondem com memória e diário em branco. Elas contam o que veem e sentem, mas não lembram de nada. Só a lembrança da ação pode ajudar.
+
+*Passos:*
+
+1. **A medida funciona?** (90 consultas) A ação antiga faz a prova sozinha, uma vez em cada uma das 3 cópias intactas, que já viveram a vida 6. Se não tirar 2 de 2 na azul nas três, a medida não serve: parar e mostrar, sem trocar nada.
+2. **A troca** (até 330) 3 cópias de B, com a ação nova e as outras quatro antigas, vivem a vida 6 no clima 3037 e sabem do fim.
+3. **O que a parte nova sabe** (90) A ação nova de cada cópia faz a prova sozinha.
+
+*Como ler* (em quantas das 3 provas do passo 3 a azul sai 2 de 2):
+
+- **3 de 3:** a parte nova aprendeu a regra. Sem saber nada, isso sai em 0,5% das vezes, porque um Teseu sem memória acerta a azul em 5 de 30.
+- **0 de 3:** a regra não passou para ela. Se a nova soubesse tanto quanto a antiga, 0 contra 3 sairia por sorte em 5% das vezes.
+- **1 ou 2 de 3:** não ficou claro.
+- *Ouviu ou experimentou?* Se a cópia não comeu a azul no molhado na vida 6, a perda de 31 que a ação citar só pode ter vindo das outras partes. Se comeu, não dá para separar. As cópias intactas não comeram nenhuma vez em 6.
+- *Se errar,* mostramos como: comeu no molhado ou não comeu no seco. São erros diferentes, e nenhum diz que as outras partes deixaram de saber.
+- *Também mostramos, sem decidir:* o motivo que a ação dá, a memória que ela escreveu e, na vida 6, turnos, energia e azuis comidas, ao lado das cópias intactas. A água não entra, porque oscila até sem troca.
+- *O que não dá para concluir:* que nada se perdeu, ou que a conversa importa em geral (a etapa 2 não mostrou isso). É uma parte, um Teseu, um clima e uma regra. E a prova usa sempre energia 50, dentro da faixa falsa em que B acredita.
+- *O que se espera ver:* a ação antiga passa no passo 1. As três trocadas chegam perto do fim da vida, porque as outras avisam. A ação nova acerta sozinha em pelo menos 2 de 3, citando a perda que ouviu.
+- *Gasto:* até 510 consultas. Limite de 540. Cópia completa não se refaz. Se uma queda de conexão deixar só 2 cópias, mostramos as duas, sem veredito.
 
 **A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.
 
@@ -450,3 +481,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | Diário completo no invertido e embaralhado: 2.235 consultas. A etapa 2 não cumpre o critério na segunda tentativa: 3 quedas de 4 na frase das mensagens embaralhadas. O critério não muda, e o trabalho para até o Rafael escolher |
 | 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em C, J e B, com a definição de "aprendeu" escrita antes e corrigida pelo cético. Limite de 700 consultas, parando antes da primeira troca |
 | 23/12/2026 | Prova nova: 270 consultas. B passou, C caiu e J ficou em dúvida por uma frase. O Plank foi criado e testado sem IA. O trabalho para até o Rafael escolher entre B e J |
+| 23/12/2026 | O Rafael escolhe o Teseu B para a medida da variação e as trocas |
+| 23/12/2026 | Variação de B sem troca: 420 consultas, 690 das 700 no total. As três cópias chegaram ao fim com a azul em 2 de 2. O trabalho para antes da primeira troca, com o plano escrito, até o OK do Rafael |

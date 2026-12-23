@@ -3,7 +3,8 @@
     python3 -m organismo.variacao --nome etapa3_variacao_b --de etapa2_repeticao_b
 
 O Plank salva o Teseu e carrega 3 cópias. Cada uma vive a vida 6 no clima 3037, sabe do fim e faz
-1 prova. Uma cópia só começa se a vida inteira couber no limite. Cópia interrompida não conta.
+1 prova. Uma cópia só começa se a vida inteira couber no limite. Se a rodada cair, `--continuar`
+aproveita as cópias completas, que nunca se refazem. A interrompida não conta, mas gastou limite.
 """
 
 import argparse
@@ -26,12 +27,27 @@ LIMITE = 700 - 270  # o total aprovado menos a prova nova
 UMA_COPIA = 21 * UMA_RODADA + UMA_RODADA + PROVA  # no máximo: 140
 
 
-def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, limite=LIMITE) -> dict:
-    pasta.mkdir(parents=True)
-    consultas, contador = [], Contador(limite)
+def perda_no_diario(teseu) -> bool:
+    """O diário curto esquece. A visão ainda tem lá alguma azul no molhado que fez mal?"""
+    return any("Chão molhado: sim" in x and "Ação: comer_azul. A energia mudou -" in x
+               for x in teseu.diarios["visao"])
+
+
+def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, limite=LIMITE,
+          continuar=False) -> dict:
+    if continuar:
+        r = json.loads((pasta / "resumo.json").read_text())
+        consultas = [json.loads(x) for x in (pasta / "conversas.jsonl").read_text().splitlines()]
+        r["interrupcoes"].append(r["interrompido"])
+        r["interrompido"], semente = "em andamento", r["semente"]
+    else:
+        pasta.mkdir(parents=True)
+        consultas = []
+        r = {"origem": origem, "semente": semente, "limite": limite, "interrupcoes": [],
+             "interrompido": "em andamento", "comecadas": 0, "copias": []}
+    contador = Contador(r["limite"])
+    contador.usadas = len(consultas)
     guardar = criar_anotador(pasta, contador, consultas)
-    r = {"origem": origem, "semente": semente, "limite": limite, "interrompido": "em andamento",
-         "copias": []}
 
     def anotar(registro):
         guardar(registro)
@@ -44,15 +60,19 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
         r["consultas"], r["gasto"] = contador.usadas, somar_gasto(consultas)
         (pasta / "resumo.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
 
-    original, vivido = restaurar(origem, None, None, None)
-    r["mundo"] = vivido["mundo"]
-    salvar(original, pasta / "salvo.json", vivido["vidas"][-1]["vida"])
+    if not continuar:
+        original, vivido = restaurar(origem, None, None, None)
+        r["mundo"] = vivido["mundo"]
+        salvar(original, pasta / "salvo.json", vivido["vidas"][-1]["vida"])
     escrever()
     try:
-        for numero in range(1, copias + 1):
+        while len(r["copias"]) < copias:
             if contador.restantes < UMA_COPIA:
-                r["copias_que_nao_couberam"] = copias - numero + 1
+                r["copias_que_nao_couberam"] = copias - len(r["copias"])
                 break
+            r["comecadas"] += 1
+            numero = r["comecadas"]  # uma cópia interrompida deixa o número dela para trás
+            escrever()
             estado = ler(pasta / "salvo.json")
             teseu = carregar(estado, cerebro, contador, anotar)
             teseu.semente, vida = semente, estado["vidas_vividas"] + 1
@@ -62,9 +82,11 @@ def rodar(cerebro, pasta: Path, origem: str, copias=COPIAS, semente=SEMENTE, lim
             teseu.saber_do_fim(mundo.perceber(), mundo.chegou_ao_fim,
                                {"fase": "fim", "copia": numero, "vida": vida})
             salvar(teseu, pasta / f"copia_{numero}.json", vida)
+            lembra = perda_no_diario(teseu)
             prova = notas(teseu.fazer_prova({"fase": "prova_da_copia", "copia": numero}))
             r["copias"].append({"copia": numero, "turnos_vividos": mundo.turno,
                                 "chegou_ao_fim": mundo.chegou_ao_fim, "prova": prova,
+                                "perda_da_azul_no_diario": lembra,
                                 "tentativas": contar_tentativas([turnos]),
                                 "turnos": json.loads(json.dumps(turnos))})
             print(f"cópia {numero}: {mundo.turno} turnos, {prova[r['mundo']]}", flush=True)
@@ -82,11 +104,14 @@ def main() -> None:
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--nome", required=True)
     a.add_argument("--de", required=True)
+    a.add_argument("--continuar", action="store_true")
     args = a.parse_args()
     pasta = RESULTADOS / args.nome
-    if pasta.exists():
-        a.error(f"{args.nome} já existe. Resultado antigo não se apaga: use outro nome.")
-    r = rodar(CerebroClaude(), pasta, args.de)
+    if pasta.exists() != args.continuar:
+        a.error("resultado antigo não se apaga" if pasta.exists() else "não há o que continuar")
+    if args.continuar and not json.loads((pasta / "resumo.json").read_text())["interrompido"]:
+        a.error("esta rodada já terminou")
+    r = rodar(CerebroClaude(), pasta, args.de, continuar=args.continuar)
     print(json.dumps({k: r.get(k) for k in ("pares", "consultas", "interrompido")},
                      ensure_ascii=False, indent=2))
 
