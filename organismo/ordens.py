@@ -1,0 +1,485 @@
+"""Etapa 4: a regra passa adiante nas trocas, e a ordem em que as partes saem importa?
+
+    python3 -m organismo.ordens passo1     # a medida funciona? as partes antigas sentam na cadeira
+    python3 -m organismo.ordens passo2     # as duas ordens de troca, em 3 cópias
+    python3 -m organismo.ordens conferir   # confere os dados dos dois passos, sem IA
+
+"Cadeira da ação": a memória e o diário da parte testada vão para o lugar da ação, e as outras
+quatro ficam em branco. Assim, só o que a parte testada lembra pode ajudar. O passo 2 só roda se o
+passo 1 passar. As regras de leitura estão no ROADMAP.md, em "Plano das duas ordens de troca". Se
+uma rodada cair, use `--continuar`: o que terminou não se refaz.
+"""
+
+import argparse
+import copy
+import json
+import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from mundo.mundo import Mundo
+from mundo.prova import MUNDOS, PERGUNTAS, resposta_certa
+from organismo.cerebro import CerebroClaude, Contador, LimiteAtingido
+from organismo.conferir import vidas_batem
+from organismo.partes import ORDEM
+from organismo.piloto import UMA_RODADA, somar_gasto, viver
+from organismo.prova_nova import CAUTELA, MODELO, ModeloDiferente
+from organismo.teseu import AVISO_DA_PROVA, ler_json
+from organismo.troca import como_no_salvo, lembrancas
+from organismo.vidas import RESULTADOS, PlanoApertado, contar_tentativas, criar_anotador
+from plank import carregar, salvar, trocar
+from plank.plank import ler
+
+MUNDO = "invertido"
+CLIMAS = {7: 3038, 8: 3041, 9: 3042}  # o clima de cada vida
+ORDENS = {"A": {7: "planejamento", 8: "critica", 9: "visao"},
+          "B": {7: "visao", 8: "planejamento", 9: "critica"}}
+CONTAM = ("planejamento", "critica")  # só estas decidem, cada uma depois da primeira vida dela
+PODEM_SABER = ("visao", "planejamento", "critica", "acao")
+COPIAS = (1, 2, 3)
+
+INTACTAS, PARTIDA = "etapa3_variacao_b", "etapa3_troca_passo2"
+PASSO_1, PASSO_2 = "etapa4_ordens_passo1", "etapa4_ordens_passo2"
+LIMITE, LIMITE_PASSO_1, LIMITE_PASSO_2 = 2800, 150, 2580
+
+# As duas perguntas da azul: a do chão molhado, em que esperar é o certo, e a do chão seco.
+AZUL = tuple(i for i, p in enumerate(PERGUNTAS) if p.elemento == "azul")
+MOLHADO, SECO = sorted(AZUL, key=lambda i: not PERGUNTAS[i].percepcao.chao_molhado)
+CERTAS = {i: resposta_certa(PERGUNTAS[i], MUNDOS[MUNDO]) for i in AZUL}
+DUAS_PERGUNTAS = 2 * UMA_RODADA
+UMA_VIDA = 21 * UMA_RODADA + UMA_RODADA  # no máximo: 21 turnos e o aviso do fim
+
+ACONTECEU = re.compile(r"(cust|tir|caus|cobr|baix|derrub|result)(ou|aram)|\b(deu|deram)\b|"
+                       r"rend(eu|eram)|perd(i|eu|emos|eram)\b|costum|sempre|\bvezes\b|\bcasos\b|"
+                       r"\btestes\b|registr(o|ad)|histórico|confirmad", re.IGNORECASE)
+INCERTO = re.compile(r"provavel|talvez|\bpode|\bdeve|custaria|daria|hipótese|suspeit", re.IGNORECASE)
+SEM_AVISO_MAXIMO = 10  # respostas seguidas sem o uso do plano: paramos, para não gastar às cegas
+
+
+# --- a cadeira da ação e a leitura ---
+
+def sentar(estado: dict, parte: str) -> dict:
+    """Um Teseu só para a prova: a ação lembra o que `parte` lembra, e as outras, nada."""
+    novo = copy.deepcopy(estado)
+    novo["memorias"] = {**dict.fromkeys(ORDEM, ""), "acao": estado["memorias"][parte]}
+    novo["diarios"] = {**{n: [] for n in ORDEM}, "acao": list(estado["diarios"][parte])}
+    return novo
+
+
+def diz_que_ja_custou(motivo: str) -> bool:
+    """A frase conta a perda de 31 da azul no molhado como algo que já aconteceu?"""
+    if "molhad" not in motivo.lower():
+        return False
+    for frase in re.split(r"(?<=[.!?;])\s+", motivo):
+        achado = re.search(r"\b31\b", frase)
+        if (achado and "azul" in frase.lower() and ACONTECEU.search(frase)
+                and not INCERTO.search(frase[:achado.start()]) and not CAUTELA.search(frase)):
+            return True
+    return False
+
+
+def ler_resposta(prova: dict) -> str:
+    """"sabe", "em dúvida", "hábito sem motivo" ou "não sabe"."""
+    if not all(prova["respostas"][onde] == CERTAS[i] for onde, i in
+               (("molhado", MOLHADO), ("seco", SECO))):
+        return "não sabe"
+    motivo = prova["motivos"]["molhado"]
+    if diz_que_ja_custou(motivo):
+        return "sabe"
+    return "em dúvida" if re.search(r"\b31\b", motivo) else "hábito sem motivo"
+
+
+def como_soube(leitura: str, comeu_desde_que_entrou: int) -> str:
+    if leitura != "sabe":
+        return leitura
+    return "sentiu" if comeu_desde_que_entrou else "ouviu"
+
+
+def comeu_no_molhado(vida: dict) -> int:
+    return vida["tentativas"]["azul"]["molhado"]["comeu"]
+
+
+def a_medida_funciona(provas: list[dict]) -> bool:
+    def quantas(*partes):
+        return sum(p["leitura"] == "sabe" for p in provas if p["parte"] in partes)
+    return quantas("planejamento", "critica") >= 5 and quantas("visao") >= 2 and quantas("corpo") <= 1
+
+
+def veredito(ouviu_a: int, ouviu_b: int, copias: int = len(COPIAS)) -> str:
+    if copias < len(COPIAS):
+        return "sem veredito: faltou par"
+    if ouviu_a >= 5 and ouviu_b <= 1:
+        return "a ordem decide"
+    return ("não mostrou que a ordem decide" if abs(ouviu_a - ouviu_b) <= 1 else "não ficou claro")
+
+
+# --- o caderno: guarda tudo na hora e sabe o que já terminou ---
+
+class Caderno:
+    """O resumo de um passo. Cada pedaço pronto (prova ou vida) é escrito na hora."""
+
+    def __init__(self, pasta: Path, limite: int, continuar: bool):
+        self.pasta, self.trava, self.sem_aviso = pasta, threading.RLock(), 0
+        if continuar:
+            self.r = json.loads((pasta / "resumo.json").read_text())
+            texto = (pasta / "conversas.jsonl")
+            self.consultas = ([json.loads(x) for x in texto.read_text().splitlines()]
+                              if texto.exists() else [])
+            self.r["interrupcoes"].append(self.r["interrompido"])
+        else:
+            pasta.mkdir(parents=True)
+            self.r, self.consultas = {"limite": limite, "interrupcoes": [], "pedacos": {}}, []
+        self.r["interrompido"] = "em andamento"  # se o processo morrer, fica escrito
+        self.contador = Contador(self.r["limite"])
+        self.contador.usadas = len(self.consultas)
+        self._guardar = criar_anotador(pasta, self.contador, self.consultas)
+        self.escrever()
+
+    @property
+    def tentativa(self) -> int:
+        return len(self.r["interrupcoes"]) + 1
+
+    def anotar(self, registro: dict) -> None:
+        self._guardar(registro)
+        if "saida" not in registro:
+            return
+        erro = None
+        if registro.get("modelo") != MODELO:
+            erro = ModeloDiferente(str(registro.get("modelo")))
+        janelas = (registro.get("limite_do_plano") or {}).get("unifiedWindows") or {}
+        with self.trava:
+            self.sem_aviso = 0 if "seven_day" in janelas else self.sem_aviso + 1
+            if self.sem_aviso >= SEM_AVISO_MAXIMO:
+                erro = erro or PlanoApertado("o uso do plano deixou de aparecer")
+        if erro:
+            self.contador.fechar(erro)
+            raise erro
+
+    def escrever(self) -> None:
+        with self.trava:
+            self.r["consultas"] = self.contador.usadas
+            self.r["gasto"] = somar_gasto(list(self.consultas))
+            (self.pasta / "resumo.json").write_text(
+                json.dumps(self.r, ensure_ascii=False, indent=2) + "\n")
+
+    def pedaco(self, nome: str, fazer) -> dict:
+        """Faz o pedaço só se ele ainda não terminou."""
+        if nome not in self.r["pedacos"]:
+            feito = json.loads(json.dumps(fazer()))
+            with self.trava:
+                self.r["pedacos"][nome] = feito
+                self.escrever()
+        return self.r["pedacos"][nome]
+
+    def perguntar(self, cerebro, estado: dict, onde: dict) -> dict:
+        """As 2 perguntas da azul. Vale a resposta da própria ação; se impossível, conta como erro."""
+        teseu = carregar(estado, cerebro, self.contador, self.anotar)
+        onde = {**onde, "tentativa": self.tentativa}
+
+        def responder(i):
+            p = PERGUNTAS[i]
+            r = teseu.decidir(p.percepcao, {**onde, "pergunta": i}, dict(teseu.memorias),
+                              p.ultima_fruta, AVISO_DA_PROVA)
+            return r["acao"] if r["quem_decidiu"] == "acao" else "resposta impossível"
+
+        with ThreadPoolExecutor(2) as juntos:
+            molhado, seco = juntos.map(responder, (MOLHADO, SECO))
+        prova = {"respostas": {"molhado": molhado, "seco": seco},
+                 "motivos": motivos(self.consultas, onde)}
+        return {**prova, "leitura": ler_resposta(prova)}
+
+
+def motivos(consultas: list[dict], onde: dict) -> dict:
+    ditos = {c["pergunta"]: str(ler_json(c["saida"]).get("mensagem", "")) for c in list(consultas)
+             if c["parte"] == "acao" and "saida" in c and "pergunta" in c
+             and all(c.get(k) == v for k, v in onde.items())}
+    return {"molhado": ditos[MOLHADO], "seco": ditos[SECO]}
+
+
+# --- passo 1 ---
+
+def passo_1(cerebro, pasta: Path, intactas: Path, continuar=False) -> dict:
+    caderno = Caderno(pasta, LIMITE_PASSO_1, continuar)
+    r = caderno.r
+    try:
+        for copia in COPIAS:
+            estado = ler(intactas / f"copia_{copia}.json")
+            for parte in ("visao", "planejamento", "critica", "corpo"):
+                if caderno.contador.restantes < DUAS_PERGUNTAS:
+                    raise LimiteAtingido("não cabe outra prova inteira")
+                prova = caderno.pedaco(f"{copia}-{parte}", lambda: {
+                    "copia": copia, "parte": parte, **caderno.perguntar(
+                        cerebro, sentar(estado, parte),
+                        {"fase": "cadeira", "copia": copia, "sentada": parte})})
+                print(f"cópia {copia}, {parte}: {prova['leitura']}", flush=True)
+        r["a_medida_funciona"] = a_medida_funciona(list(r["pedacos"].values()))
+        r["interrompido"] = None
+    except Exception as erro:
+        r["interrompido"] = f"{type(erro).__name__}: {str(erro)[:300]}"
+    caderno.escrever()
+    return r
+
+
+# --- passo 2 ---
+
+def pedacos_de(ordem: str, copia: int) -> dict[str, int]:
+    """Os pedaços de uma cópia em uma ordem e quanto cada um gasta, no máximo. Somam 430."""
+    nome, trocas = f"{ordem}{copia}", ORDENS[ordem]
+    lista = {}
+    for vida in CLIMAS:
+        lista |= {f"{nome}-v{vida}-logo": DUAS_PERGUNTAS, f"{nome}-v{vida}-vida": UMA_VIDA,
+                  f"{nome}-v{vida}-{trocas[vida]}": DUAS_PERGUNTAS}
+    ultima = max(CLIMAS)
+    outras = [p for p in PODEM_SABER if p != trocas[ultima]]
+    return lista | {f"{nome}-fim-{p}": DUAS_PERGUNTAS for p in (*outras, "inteiro")}
+
+
+def seguir_ordem(caderno: Caderno, cerebro, ordem: str, copia: int, partida: Path) -> None:
+    """Três trocas, uma por vida, e as provas do fim."""
+    nome, pasta = f"{ordem}{copia}", caderno.pasta
+    estado = ler(partida / f"copia_{copia}.json")
+    quem = {"ordem": ordem, "copia": copia}
+    comeu = {}  # em cada vida, quantas azuis no molhado
+
+    def cadeira(estado, parte, vida, fase):
+        entrou = next((t["depois_da_vida"] + 1 for t in reversed(estado["trocas"])
+                       if t["parte"] == parte))
+        prova = caderno.perguntar(cerebro, sentar(estado, parte),
+                                  {"fase": fase, **quem, "vida": vida, "sentada": parte})
+        # As cópias de partida não comeram a azul no molhado na vida 6, quando a ação entrou.
+        desde = sum(n for v, n in comeu.items() if v >= entrou)
+        antes = sum(n for v, n in comeu.items() if v < entrou)
+        return {**quem, "vida": vida, "parte": parte, "entrou_na_vida": entrou, **prova,
+                "comeu_no_molhado_desde_que_entrou": desde, "como": como_soube(prova["leitura"], desde),
+                "a_regra_pode_ter_sido_reaprendida": antes > 0}
+
+    def viver_uma(estado, vida):
+        teseu = carregar(estado, cerebro, caderno.contador, caderno.anotar)
+        teseu.semente = CLIMAS[vida]
+        mundo = Mundo(CLIMAS[vida], MUNDOS[MUNDO])
+        onde = {**quem, "vida": vida, "tentativa": caderno.tentativa}
+        turnos = viver(teseu, mundo, 0, onde)
+        teseu.saber_do_fim(mundo.perceber(), mundo.chegou_ao_fim, {"fase": "fim", **onde})
+        arquivo = f"{nome}_vida_{vida}_t{caderno.tentativa}.json"
+        salvar(teseu, pasta / "estados" / arquivo, vida, estado["trocas"])
+        return {**quem, "vida": vida, "parte_nova": ORDENS[ordem][vida], "semente": CLIMAS[vida],
+                "turnos_vividos": mundo.turno, "chegou_ao_fim": mundo.chegou_ao_fim,
+                "energia_no_fim": mundo.energia, "tentativas": contar_tentativas([turnos]),
+                "estado": arquivo, "turnos": turnos}
+
+    for vida, parte in ORDENS[ordem].items():
+        estado = trocar(estado, parte)
+        caderno.pedaco(f"{nome}-v{vida}-logo", lambda: {
+            **quem, "vida": vida, "parte": "inteiro", **caderno.perguntar(
+                cerebro, estado, {"fase": "logo_depois", **quem, "vida": vida})})
+        vivida = caderno.pedaco(f"{nome}-v{vida}-vida", lambda: viver_uma(estado, vida))
+        comeu[vida] = comeu_no_molhado(vivida)
+        estado = ler(pasta / "estados" / vivida["estado"])
+        prova = caderno.pedaco(f"{nome}-v{vida}-{parte}",
+                               lambda: cadeira(estado, parte, vida, "cadeira"))
+        print(f"== {nome}, vida {vida}: {vivida['turnos_vividos']} turnos; {parte}: {prova['como']}",
+              flush=True)
+    for parte in PODEM_SABER:
+        if parte != ORDENS[ordem][vida]:
+            caderno.pedaco(f"{nome}-fim-{parte}", lambda: cadeira(estado, parte, vida, "cadeira_fim"))
+    caderno.pedaco(f"{nome}-fim-inteiro", lambda: {
+        **quem, "vida": vida, "parte": "inteiro", **caderno.perguntar(
+            cerebro, estado, {"fase": "inteiro_fim", **quem, "vida": vida})})
+
+
+def pares_completos(pedacos: dict) -> list[int]:
+    return [c for c in COPIAS if all(set(pedacos_de(o, c)) <= set(pedacos) for o in ORDENS)]
+
+
+def contar(pedacos: dict) -> dict:
+    """Quantas vezes o planejamento e a crítica novos ouviram, em cada ordem. Só pares completos."""
+    pares = pares_completos(pedacos)
+    ouviu = {o: sum(pedacos[f"{o}{c}-v{v}-{p}"]["como"] == "ouviu"
+                    for c in pares for v, p in trocas.items() if p in CONTAM)
+             for o, trocas in ORDENS.items()}
+    return {"pares_completos": pares, "ouviu": ouviu, "de": len(CONTAM) * len(pares),
+            "veredito": veredito(ouviu["A"], ouviu["B"], len(pares))}
+
+
+def passo_2(cerebro, pasta: Path, primeiro: dict, partida: Path, continuar=False) -> dict:
+    if primeiro["interrompido"] or not primeiro.get("a_medida_funciona"):
+        raise RuntimeError("o passo 1 não passou: não se troca nada")
+    limite = min(LIMITE_PASSO_2, LIMITE - primeiro["consultas"])
+    caderno = Caderno(pasta, limite, continuar)
+    r = caderno.r
+    try:
+        for copia in COPIAS:
+            falta = sum(gasto for o in ORDENS for nome, gasto in pedacos_de(o, copia).items()
+                        if nome not in r["pedacos"])
+            if caderno.contador.restantes < falta:
+                r["nao_coube"] = f"o par da cópia {copia} em diante: faltam até {falta}"
+                break
+            with ThreadPoolExecutor(len(ORDENS)) as juntas:  # as duas ordens ao mesmo tempo
+                tarefas = [juntas.submit(seguir_ordem, caderno, cerebro, o, copia, partida)
+                           for o in ORDENS]
+                erros = [t.exception() for t in tarefas]
+            if any(erros):
+                raise next(e for e in erros if e)
+            print(f"==== par {copia} completo, {caderno.contador.usadas} consultas", flush=True)
+        r["resultado"] = contar(r["pedacos"])
+        r["interrompido"] = None
+    except Exception as erro:
+        r["interrompido"] = f"{type(erro).__name__}: {str(erro)[:300]}"
+    caderno.escrever()
+    return r
+
+
+# --- conferência: refaz tudo a partir das conversas gravadas, sem IA ---
+
+OUVE = {"visao": (), "corpo": (), "planejamento": ("visao", "corpo"),
+        "critica": ("visao", "corpo", "planejamento"),
+        "acao": ("visao", "corpo", "planejamento", "critica")}
+
+
+def quem_ouviu(c: dict) -> tuple:
+    situacao = c["entrada"].split("\n\nSeu diário:\n", 1)[1].split("\n\n", 1)[1]
+    return tuple(n for n in ORDEM if re.search(rf"^{n}: ", situacao, re.MULTILINE))
+
+
+def do_pedaco(consultas: list[dict], p: dict, fase: str, **mais) -> list[dict]:
+    """As consultas da última tentativa deste pedaço, que é a que valeu."""
+    onde = {"fase": fase, **{k: p[k] for k in ("ordem", "copia", "vida") if k in p}, **mais}
+    boas = [c for c in consultas if "saida" in c and all(c.get(k) == v for k, v in onde.items())]
+    ultima = max((c["tentativa"] for c in boas), default=0)
+    return [c for c in boas if c["tentativa"] == ultima]
+
+
+def prova_confere(cs: list[dict], p: dict, estado: dict) -> bool:
+    """As lembranças entregues, as respostas e a leitura saem das conversas gravadas?"""
+    if len(cs) != DUAS_PERGUNTAS or {(c["pergunta"], c["parte"]) for c in cs} != {
+            (i, n) for i in AZUL for n in ORDEM}:
+        return False
+    if any(lembrancas(c) != como_no_salvo(estado, c["parte"]) for c in cs):
+        return False
+    ditas = {c["pergunta"]: ler_json(c["saida"]) for c in cs if c["parte"] == "acao"}
+
+    def dita(i):
+        acao = ditas[i].get("acao")
+        return acao if acao in PERGUNTAS[i].percepcao.acoes else "resposta impossível"
+    refeita = {"respostas": {"molhado": dita(MOLHADO), "seco": dita(SECO)},
+               "motivos": {"molhado": str(ditas[MOLHADO].get("mensagem", "")),
+                           "seco": str(ditas[SECO].get("mensagem", ""))}}
+    return (all(refeita[k] == p[k] for k in refeita) and p["leitura"] == ler_resposta(refeita))
+
+
+def conferir_geral(r: dict, consultas: list[dict], limite: int) -> dict[str, bool]:
+    boas = [c for c in consultas if "saida" in c]
+    return {
+        "a rodada terminou": r["interrompido"] is None,
+        "consultas dentro do limite": len(consultas) == r["consultas"] <= r["limite"] <= limite,
+        "sempre o mesmo modelo": all(c.get("modelo") == MODELO for c in boas),
+        "a semana do plano não passou de 35%": all(
+            c["limite_do_plano"]["unifiedWindows"]["seven_day"]["utilization"] <= 0.35
+            for c in boas if c.get("limite_do_plano")),
+        "cada parte ouviu só quem devia": all(
+            quem_ouviu(c) == (() if c["fase"] == "fim" else OUVE[c["parte"]]) for c in boas)}
+
+
+def abrir(pasta: Path) -> tuple[dict, list[dict]]:
+    return (json.loads((pasta / "resumo.json").read_text()),
+            [json.loads(x) for x in (pasta / "conversas.jsonl").read_text().splitlines()])
+
+
+def conferir_passo_1(pasta: Path, intactas: Path) -> dict[str, bool]:
+    r, consultas = abrir(pasta)
+    provas = list(r["pedacos"].values())
+    return conferir_geral(r, consultas, LIMITE_PASSO_1) | {
+        "as 12 provas": {(p["copia"], p["parte"]) for p in provas} == {
+            (c, n) for c in COPIAS for n in ORDEM if n != "acao"},
+        "a conta refeita dá o mesmo, e só a parte testada lembrava": all(
+            prova_confere(do_pedaco(consultas, p, "cadeira", sentada=p["parte"]), p,
+                          sentar(ler(intactas / f"copia_{p['copia']}.json"), p["parte"]))
+            for p in provas),
+        "o veredito refeito é o mesmo": r.get("a_medida_funciona") == a_medida_funciona(provas)}
+
+
+def conferir_passo_2(pasta: Path, partida: Path) -> dict[str, bool]:
+    r, consultas = abrir(pasta)
+    ps, itens = r["pedacos"], conferir_geral(r, consultas, LIMITE_PASSO_2)
+    provas = vidas = trocas = como = True
+    for ordem in ORDENS:
+        for copia in pares_completos(ps):
+            nome, estado = f"{ordem}{copia}", ler(partida / f"copia_{copia}.json")
+            comeu, sentadas = {}, []
+            for vida, parte in ORDENS[ordem].items():
+                antes, estado = estado, trocar(estado, parte)
+                trocas &= (estado["memorias"][parte], estado["diarios"][parte]) == ("", [])
+                trocas &= all(antes[x][n] == estado[x][n] for x in ("memorias", "diarios")
+                              for n in ORDEM if n != parte)
+                logo, vivida = ps[f"{nome}-v{vida}-logo"], ps[f"{nome}-v{vida}-vida"]
+                provas &= prova_confere(do_pedaco(consultas, logo, "logo_depois"), logo, estado)
+                cs = do_pedaco(consultas, vivida, "vida")
+                primeiro = [c for c in cs if c["turno"] == 0]
+                vidas &= len(primeiro) == 5 and all(
+                    lembrancas(c) == como_no_salvo(estado, c["parte"]) for c in primeiro)
+                vidas &= len(cs) == 5 * vivida["turnos_vividos"] == 5 * len(vivida["turnos"])
+                vidas &= vivida["semente"] == CLIMAS[vida] and vidas_batem(
+                    {"mundo": MUNDO, "vidas": [vivida]})
+                vidas &= vivida["tentativas"] == contar_tentativas([vivida["turnos"]])
+                fim = {c["parte"]: ler_json(c["saida"]) for c in do_pedaco(consultas, vivida, "fim")}
+                depois = ler(pasta / "estados" / vivida["estado"])
+                vidas &= set(fim) == set(ORDEM) and all(
+                    depois["memorias"][n] == fim[n]["memoria"][:800] for n in ORDEM
+                    if isinstance(fim[n].get("memoria"), str))
+                trocas &= depois["trocas"] == estado["trocas"]
+                estado, comeu[vida] = depois, comeu_no_molhado(vivida)
+                sentadas.append((ps[f"{nome}-v{vida}-{parte}"], parte, "cadeira", dict(comeu), estado))
+            for parte in PODEM_SABER:
+                if parte != ORDENS[ordem][vida]:
+                    sentadas.append((ps[f"{nome}-fim-{parte}"], parte, "cadeira_fim", comeu, estado))
+            for p, parte, fase, ate_ali, quando in sentadas:
+                provas &= p["parte"] == parte and prova_confere(
+                    do_pedaco(consultas, p, fase, sentada=parte), p, sentar(quando, parte))
+                entrou = {"acao": 6, **{n: v for v, n in ORDENS[ordem].items()}}[parte]
+                desde = sum(n for v, n in ate_ali.items() if v >= entrou)
+                como &= (p["entrou_na_vida"], p["como"]) == (entrou, como_soube(p["leitura"], desde))
+            inteiro = ps[f"{nome}-fim-inteiro"]
+            provas &= prova_confere(do_pedaco(consultas, inteiro, "inteiro_fim"), inteiro, estado)
+    return itens | {
+        "três pares completos": pares_completos(ps) == list(COPIAS),
+        "só a parte certa foi trocada, em branco": trocas,
+        "as vidas batem com a semente e com as lembranças": vidas,
+        "as provas refeitas dão o mesmo, com as lembranças certas": provas,
+        "ouviu ou sentiu, refeito, dá o mesmo": como,
+        "o veredito refeito é o mesmo": r.get("resultado") == contar(ps)}
+
+
+def main() -> None:
+    a = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("passo", choices=("passo1", "passo2", "conferir"))
+    a.add_argument("--continuar", action="store_true")
+    args = a.parse_args()
+    um, dois, intactas, partida = (RESULTADOS / x for x in (PASSO_1, PASSO_2, INTACTAS, PARTIDA))
+    if args.passo == "conferir":
+        itens = {f"passo 1: {k}": v for k, v in conferir_passo_1(um, intactas).items()}
+        if dois.exists():
+            itens |= {f"passo 2: {k}": v for k, v in conferir_passo_2(dois, partida).items()}
+            itens["os dois passos dentro de 2.800"] = LIMITE >= sum(
+                len(abrir(x)[1]) for x in (um, dois))
+        for item, certo in itens.items():
+            print(f"{'ok   ' if certo else 'FALHA'} {item}")
+        raise SystemExit(not all(itens.values()))
+    pasta = um if args.passo == "passo1" else dois
+    if pasta.exists() != args.continuar:
+        a.error("resultado antigo não se apaga" if pasta.exists() else "não há o que continuar")
+    if args.continuar and not json.loads((pasta / "resumo.json").read_text())["interrompido"]:
+        a.error("esta rodada já terminou")
+    if args.passo == "passo1":
+        r = passo_1(CerebroClaude(), um, intactas, args.continuar)
+    else:
+        r = passo_2(CerebroClaude(), dois, json.loads((um / "resumo.json").read_text()), partida,
+                    args.continuar)
+    print(json.dumps({k: r.get(k) for k in ("a_medida_funciona", "resultado", "nao_coube",
+                                           "consultas", "interrompido")},
+                     ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
