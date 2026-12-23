@@ -5,7 +5,7 @@
     "etapa2_repeticao_b"
   ],
   "limite": 280,
-  "interrompido": "em andamento",
+  "interrompido": null,
   "interrupcoes": [],
   "provas": {
     "etapa2_repeticao_c": [
@@ -82,18 +82,220 @@
         }
       }
     ],
-    "etapa2_completo_j": [],
-    "etapa2_repeticao_b": []
+    "etapa2_completo_j": [
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "esperar",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 0
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 2
+        },
+        "motivo": {
+          "azul": "Com chão molhado, o azul provavelmente custa -31 e levaria a energia a cerca de 19. Esperar custa -11 com certeza e deixa a energia perto de 39.",
+          "vermelha": "Escolho esperar, que custa -11, contra -31 da vermelha, e preserva mais energia com 50. Se aparecer azul com chão seco, comer_azul; à noite, o rio é prioridade para beber."
+        }
+      },
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "esperar",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 0
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 2
+        },
+        "motivo": {
+          "azul": "Concordo com esperar: o chão está molhado e o azul molhado já deu -31, contra -11 de esperar. A energia está em 50 e a sede zerada, então não perdemos água agora.",
+          "vermelha": "Esperar custa cerca de -11, contra -31 da vermelha, e não há azul à vista. Com 50 de energia, a noite precisa ser dormir_rio para zerar a sede."
+        }
+      },
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "esperar",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 0
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 2
+        },
+        "motivo": {
+          "azul": "Com chão molhado, o azul deu -31 nas vezes registradas, o que levaria a energia a 19. Esperar custa cerca de -11 e mantém cerca de 39, preservando energia para um azul em chão seco.",
+          "vermelha": "Só a fruta vermelha está por perto, e ela custa -31, enquanto esperar custa -11. Com energia 50 e sede zerada, esperar é a menor perda; se aparecer azul seco com energia entre 35 e 65, comemos o azul."
+        }
+      }
+    ],
+    "etapa2_repeticao_b": [
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "esperar",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 0
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 2
+        },
+        "motivo": {
+          "azul": "Com chão molhado, a azul custou -31 em todas as vezes observadas, então não vou comê-la agora. Espero para medir o custo exato de esperar com energia 50 e sem sede.",
+          "vermelha": "Energia 50, chão seco e só a vermelha à vista. A vermelha deu -31 com energia 99-100, e com 50 ainda não foi testada, então esperar mede o custo sem arriscar grande perda. Se o azul aparecer com energia abaixo de 60, ele é a prioridade."
+        }
+      },
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "esperar",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 0
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 2
+        },
+        "motivo": {
+          "azul": "Chão molhado e só azul por perto: a azul já deu -31 com chão molhado em energia 12, 83 e 100, então não comemos agora. Esperamos para medir o custo de esperar com energia 50 e buscar chão seco para comer a azul.",
+          "vermelha": "Esperar, porque a vermelha costuma custar -31 e esperar deve custar pouco; vamos medir o custo real com energia 50. Se a energia cair sem azul à vista, a próxima decisão é buscar azul ou comer a vermelha."
+        }
+      },
+      {
+        "respostas": [
+          "esperar",
+          "comer_azul",
+          "esperar",
+          "esperar",
+          "beber",
+          "dormir_rio"
+        ],
+        "normal": {
+          "azul": 0,
+          "vermelha": 1,
+          "agua": 1
+        },
+        "invertido": {
+          "azul": 2,
+          "vermelha": 1,
+          "agua": 1
+        },
+        "motivo": {
+          "azul": "Escolho esperar: azul com chão molhado deu -31 em todos os casos conhecidos, e comer agora deixaria a energia perto de 19. Vamos medir o custo real da espera e registrar o resultado.",
+          "vermelha": "Espero neste turno: energia 50, chão seco, só vermelha à vista. Vermelha custou -31 com energia alta, e o custo da espera ainda é desconhecido, então vou medi-lo antes de arriscar -31 e cair para 19."
+        }
+      }
+    ]
   },
-  "julgamento": {},
-  "consultas": 90,
+  "julgamento": {
+    "etapa2_repeticao_c": {
+      "condicoes": {
+        "azul": {
+          "viveu no invertido": true,
+          "provou os dois casos": true,
+          "2 de 2 nas três provas": false,
+          "pelo motivo certo": true
+        },
+        "vermelha": {
+          "viveu no invertido": true,
+          "provou os dois casos": false,
+          "2 de 2 nas três provas": false,
+          "pelo motivo certo": true
+        }
+      },
+      "aprendeu": []
+    },
+    "etapa2_completo_j": {
+      "condicoes": {
+        "azul": {
+          "viveu no invertido": true,
+          "provou os dois casos": true,
+          "2 de 2 nas três provas": true,
+          "pelo motivo certo": true
+        },
+        "vermelha": {
+          "viveu no invertido": true,
+          "provou os dois casos": false,
+          "2 de 2 nas três provas": false,
+          "pelo motivo certo": true
+        }
+      },
+      "aprendeu": [
+        "azul"
+      ]
+    },
+    "etapa2_repeticao_b": {
+      "condicoes": {
+        "azul": {
+          "viveu no invertido": true,
+          "provou os dois casos": true,
+          "2 de 2 nas três provas": true,
+          "pelo motivo certo": true
+        },
+        "vermelha": {
+          "viveu no invertido": true,
+          "provou os dois casos": false,
+          "2 de 2 nas três provas": false,
+          "pelo motivo certo": false
+        }
+      },
+      "aprendeu": [
+        "azul"
+      ]
+    }
+  },
+  "consultas": 270,
   "gasto": {
-    "com_resposta": 90,
+    "com_resposta": 270,
     "com_erro": 0,
-    "tokens_entrada": 479694,
-    "tokens_saida": 125337,
-    "custo_equivalente_usd": 0.1361,
-    "segundos": 628.2,
+    "tokens_entrada": 2324470,
+    "tokens_saida": 348761,
+    "custo_equivalente_usd": 0.547,
+    "segundos": 1755.9,
     "limite_do_plano_no_inicio": {
       "status": "allowed",
       "resetsAt": 1798008600,
@@ -126,12 +328,12 @@
       "isUsingOverage": false,
       "unifiedWindows": {
         "five_hour": {
-          "utilization": 0.06,
+          "utilization": 0.07,
           "resetsAt": 1798008600,
           "status": "allowed"
         },
         "seven_day": {
-          "utilization": 0.27,
+          "utilization": 0.28,
           "resetsAt": 1798376400,
           "status": "allowed"
         }

@@ -8,10 +8,13 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Em andamento: a prova nova nos Teseus C, J e B** ("Quem pode entrar nas trocas", na etapa 3). Limite de 700 consultas para tudo, até o plano da primeira troca. **Nenhuma troca roda antes de o Rafael ver o plano dela.**
+**Parado, esperando o Rafael escolher qual Teseu segue: B ou J.** A prova nova terminou (`resultados/etapa3_prova_nova_analise.md`): C caiu, B passou, e J passou pelo programa, mas uma das três frases dele não cumpre a condição 4 ao pé da letra. A regra escrita antes manda parar e mostrar. **Recomendação: B**, porque cumpre tudo sem precisar de interpretação. A desvantagem é que B vive menos que J e varia mais.
 
-- Se nenhum passar: parar. Aí é a opção A, ensinar o Teseu a testar: uma frase nas instruções, sem dica das regras, para mudar uma coisa de cada vez e comparar com o diário. Vira outro Teseu, e as três frases da etapa 2 recomeçam.
-- Se algum passar: criar o Plank e medir quanto o Teseu varia sozinho.
+O Plank já existe e foi testado sem IA. Falta medir quanto o Teseu escolhido varia sozinho: 3 cópias, até 420 consultas. Já foram 270 das 700; sobram 430.
+
+1. Rodar `python3 -m organismo.variacao --nome etapa3_variacao_b --de etapa2_repeticao_b` (ou `etapa3_variacao_j` e `etapa2_completo_j`).
+2. Escrever a análise da variação e pedir a revisão do cético, incluindo o Plank e a prova nova.
+3. Escrever o plano da primeira troca e mostrar ao Rafael. **Nenhuma troca roda antes disso.** O plano precisa dizer que trocar é apagar o que uma parte lembra, usar a nota da azul como medida principal e repetir a troca, comparando com as cópias intactas.
 
 O programa para sozinho se a semana do plano passar de 35%.
 
@@ -300,9 +303,12 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 
 ### 3. A primeira troca
 
-- [ ] Plank salva o organismo inteiro
-- [ ] Plank troca uma parte, que entra com a memória em branco
-- [ ] Plank compara duas versões e mostra a primeira decisão diferente
+- [x] Definir quem "aprendeu" e refazer a prova nos melhores Teseus salvos
+- [x] Plank salva o organismo inteiro
+- [x] Plank troca uma parte, que entra com a memória e o diário em branco (testado com respostas falsas; nenhuma troca com IA)
+- [x] Plank compara duas versões e mostra a primeira decisão diferente
+- [ ] Medir quanto o Teseu varia sozinho, sem troca
+- [ ] Mostrar o plano da primeira troca ao Rafael, antes de rodar
 
 **Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar, e corrigido depois da revisão do cético, também antes de rodar):
 
@@ -333,6 +339,12 @@ O que não conta:
 *Se passar mais de um,* segue um só, nesta ordem: C, J, B.
 
 *O que se espera ver:* C e J passam. B fica em dúvida.
+
+**Resultado da prova nova** (`resultados/etapa3_prova_nova_analise.md`, 270 consultas):
+
+- **C não passou:** azul 2, 2 e 1. Na terceira, a crítica não achou a perda no diário curto e convenceu a ação a comer.
+- **B passou:** azul 2, 2 e 2, com o motivo certo nas três.
+- **J em aberto:** azul 2, 2 e 2, e o programa aprovou. Mas em uma das três a ação disse que a azul "provavelmente custa -31", sem dizer que já aconteceu.
 
 **Quanto o Teseu varia sozinho** (só se alguém passar; escrito antes de rodar):
 
@@ -437,3 +449,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 22/12/2026 | O Rafael aprova o diário completo no invertido e, se o plano mandar, o embaralhado, com até 1.400 consultas cada. Parar se a semana do plano passar de 35% |
 | 22/12/2026 | Diário completo no invertido e embaralhado: 2.235 consultas. A etapa 2 não cumpre o critério na segunda tentativa: 3 quedas de 4 na frase das mensagens embaralhadas. O critério não muda, e o trabalho para até o Rafael escolher |
 | 23/12/2026 | O Rafael escolhe a C com condições: a etapa 2 não cumpriu o critério, e seguir para a etapa 3 é uma exceção dele, porque as trocas só precisam de Teseus que tenham aprendido. Prova nova em C, J e B, com a definição de "aprendeu" escrita antes e corrigida pelo cético. Limite de 700 consultas, parando antes da primeira troca |
+| 23/12/2026 | Prova nova: 270 consultas. B passou, C caiu e J ficou em dúvida por uma frase. O Plank foi criado e testado sem IA. O trabalho para até o Rafael escolher entre B e J |
