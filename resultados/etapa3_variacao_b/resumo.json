@@ -1,0 +1,21 @@
+{
+  "origem": "etapa2_repeticao_b",
+  "semente": 3037,
+  "limite": 430,
+  "interrupcoes": [],
+  "interrompido": "em andamento",
+  "comecadas": 1,
+  "copias": [],
+  "mundo": "invertido",
+  "consultas": 0,
+  "gasto": {
+    "com_resposta": 0,
+    "com_erro": 0,
+    "tokens_entrada": 0,
+    "tokens_saida": 0,
+    "custo_equivalente_usd": 0,
+    "segundos": 0,
+    "limite_do_plano_no_inicio": null,
+    "limite_do_plano_no_fim": null
+  }
+}
