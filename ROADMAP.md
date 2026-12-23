@@ -4,17 +4,20 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 3. A primeira troca, **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
+**Etapa atual:** 3 fechada; a 4 espera o Rafael. Chegamos aqui **por exceção**: a etapa 2 não cumpriu o critério (ver "Exceção", no fim da etapa 2)
 
 ## Próximo passo
 
-**Em andamento: a primeira troca, aprovada pelo Rafael em 23/12/2026.** O plano está em "Plano da primeira troca", na etapa 3. São até 540 consultas novas, além das 690 já usadas. Parar se a medida não funcionar no passo 1, se a semana do plano passar de 35%, se uma rodada falhar ou se uma conferência não passar.
+**Etapa 3 fechada em 23/12/2026. Parado antes da etapa 4, esperando o Rafael.** A primeira troca funcionou: a ação nova de B aprendeu a regra da azul ouvindo as outras (`resultados/etapa3_troca_analise.md`). Não rodar nenhuma consulta antes de ele aprovar um plano e um gasto para a etapa 4.
 
-O código está pronto e testado sem IA (`organismo/troca.py`), e o cético já o revisou. Passos:
+Para desenhar a etapa 4, uma conversa nova precisa saber:
 
-1. `python3 -m organismo.troca passo1` e `python3 -m organismo.troca conferir`. Se a medida não funcionar ou uma conferência falhar, parar e mostrar.
-2. `python3 -m organismo.troca passo2` (dar 2 horas de limite ao comando) e `conferir` de novo.
-3. Escrever a análise, pedir a revisão do cético e mostrar ao Rafael. Se uma rodada cair, usar `--continuar`.
+- **Ponto de partida:** as 3 cópias com a ação nova, `resultados/etapa3_troca_passo2/copia_1.json` a `copia_3.json`, que já viveram a vida 6. As intactas estão em `resultados/etapa3_variacao_b/`.
+- **Gasto:** cada troca nova custa até 420 consultas (3 cópias, 1 vida e 1 prova). As quatro trocas que faltam dão cerca de 1.700, sem contar as comparações. As 1.200 consultas de 23/12 levaram a semana do plano de 27% para 29%.
+- **Falta decidir como medir as outras partes sozinhas.** A prova sozinha funciona para a ação, porque é ela que responde. Para visão, corpo, planejamento e crítica, é preciso escrever antes o que conta como saber.
+- **O corpo de B nunca soube a regra da azul.** Trocá-lo não testa a passagem dela.
+- **Pista para testar:** o que as outras não dizem na hora demora mais a passar para a parte nova.
+- Usar climas novos, a partir da semente 3038.
 
 O programa para sozinho se a semana do plano passar de 35%.
 
@@ -309,7 +312,7 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 - [x] Plank compara duas versões e mostra a primeira decisão diferente
 - [x] Medir quanto o Teseu varia sozinho, sem troca
 - [x] Escrever o plano da primeira troca
-- [ ] Primeira troca, só com o OK do Rafael
+- [x] Primeira troca: a ação de B
 
 **Quem pode entrar nas trocas** (escrito em 23/12/2026, antes de rodar, e corrigido depois da revisão do cético, também antes de rodar):
 
@@ -389,7 +392,16 @@ O que não conta:
 - *Resposta impossível:* se a ação responder algo que não é opção, a resposta contada seria de outra parte. A conferência falha, e o trabalho para.
 - *Gasto:* até 510 consultas. Limite de 540, com até 120 no passo 1. Cópia completa não se refaz. Se uma queda de conexão deixar só 2 cópias, mostramos as duas, sem veredito.
 
+**Resultado da primeira troca** (`resultados/etapa3_troca_analise.md`, 510 consultas):
+
+- **A parte nova aprendeu a regra da azul:** sozinha, acertou em 3 de 3 cópias. A ação antiga também tinha feito 3 de 3.
+- **Aprendeu ouvindo:** nenhuma cópia comeu a azul no molhado na vida 6, e todas citam a perda de 31.
+- **As três chegaram vivas ao fim,** como as intactas.
+- **Pista, não conclusão:** no turno 3, as três ações novas fizeram algo caro (vermelha ou beber de dia) que as intactas não fizeram.
+
 **A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.
+
+**Resultado: etapa fechada em 23/12/2026.** Salvar e carregar mantém tudo o que o Teseu recebe igual, letra por letra, e a variação sem troca foi medida antes da troca. A etapa 2 continua sem cumprir o critério dela.
 
 **Pronto quando:** salvar e carregar sem trocar nada mantém o mesmo comportamento. Como agentes de IA podem responder diferente à mesma situação, primeiro medimos quanto o Teseu varia sozinho.
 
@@ -485,3 +497,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | O Rafael escolhe o Teseu B para a medida da variação e as trocas |
 | 23/12/2026 | Variação de B sem troca: 420 consultas, 690 das 700 no total. As três cópias chegaram ao fim com a azul em 2 de 2. O trabalho para antes da primeira troca, com o plano escrito, até o OK do Rafael |
 | 23/12/2026 | O Rafael aprova a primeira troca inteira, com a medida nova (a ação faz a prova sozinha) e até 540 consultas novas |
+| 23/12/2026 | Primeira troca feita com 510 consultas: a ação nova de B aprendeu a regra da azul ouvindo as outras, 3 de 3. A etapa 3 fecha, e o trabalho para antes da etapa 4 |
