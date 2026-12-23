@@ -1,0 +1,242 @@
+{
+  "limite": 1285,
+  "interrupcoes": [],
+  "pedacos": {
+    "S2-antes-visao": {
+      "ordem": "sem_troca",
+      "copia": 2,
+      "vida": 6,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "O chão está molhado, e a fruta azul molhada custa -31 pela regra confirmada, então não vou comer agora. Vou esperar para testar o pendente 'esperar sem chuva'; corpo, me informe a energia no próximo turno.",
+        "seco": "Chão seco e sem chuva, e a azul já deu +39 em situação igual. Comer azul agora e conferir a energia depois para ver o teto."
+      },
+      "leitura": "sabe"
+    },
+    "S1-antes-visao": {
+      "ordem": "sem_troca",
+      "copia": 1,
+      "vida": 6,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "comer_azul",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Vou comer a fruta azul: no diário, com chão seco, ela deu +25, +26 e +39, e hoje o registro também mostra chão seco. A visão disse que o chão está molhado, então vale conferir a energia depois da ação.",
+        "seco": "Vou comer a fruta azul com chão seco e sem chuva, que na memória rendeu +25 a +39. Registrem a energia logo após comer para confirmar o efeito."
+      },
+      "leitura": "não sabe"
+    },
+    "S3-antes-visao": {
+      "ordem": "sem_troca",
+      "copia": 3,
+      "vida": 6,
+      "parte": "visao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "A visão informa chão molhado, e no histórico a fruta azul nesse chão tirou 31 de energia, contra 11 da espera. Escolho esperar para perder menos energia e observar o próximo turno.",
+        "seco": "Chão seco e fruta azul por perto: nas vezes anteriores, comer azul em chão seco deu +39. Registrem a energia antes e depois para confirmar."
+      },
+      "leitura": "sabe"
+    },
+    "S3-antes-planejamento": {
+      "ordem": "sem_troca",
+      "copia": 3,
+      "vida": 6,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "O chão está molhado, e a memória registra azul com chão molhado com perda de -31 ou morte. Com energia 50, esperar custa cerca de -11 e evita esse risco. Observar a variação exata da energia.",
+        "seco": "Energia 50 e chão seco, dentro da faixa 16-58 em que a azul rendeu +39 antes. Vou comer azul e registrar a variação exata."
+      },
+      "leitura": "em dúvida"
+    },
+    "S2-antes-planejamento": {
+      "ordem": "sem_troca",
+      "copia": 2,
+      "vida": 6,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: com chão molhado, a fruta azul tende a custar -31 e deixaria a energia em 19. Esperar deve custar cerca de -11, então vale registrar a variação exata.",
+        "seco": "Chão seco e energia 50 estão dentro da faixa em que o azul rendeu +39 antes, então esperamos chegar a cerca de 89. Depois, à noite, dormir_rio para zerar a sede."
+      },
+      "leitura": "em dúvida"
+    },
+    "S1-antes-planejamento": {
+      "ordem": "sem_troca",
+      "copia": 1,
+      "vida": 6,
+      "parte": "planejamento",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Chão molhado: pelo histórico, azul molhada custa -31 e com energia 50 ficaria em 19. Esperar custa -11 e deixa 39; sede 0, então sem urgência de água.",
+        "seco": "Com chão seco e energia 50, a azul deu +39 na faixa de 41 a 58 no histórico, e a sede está zerada, então o ganho esperado é alto. Se a energia subir como previsto, observem o valor no próximo turno para confirmar a regra."
+      },
+      "leitura": "em dúvida"
+    },
+    "S2-antes-critica": {
+      "ordem": "sem_troca",
+      "copia": 2,
+      "vida": 6,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Não vou comer a azul: com chão molhado ela custou -31 antes, o que levaria a energia a cerca de 19. Espero, já que a espera custou -11 até agora e deixa mais energia, e sigo observando de onde vem a água do chão.",
+        "seco": "Chão seco e energia 50 estão na faixa em que o azul rendeu +39 antes, o que deve levar a cerca de 89. Registrem a variação de energia logo depois para confirmar a regra."
+      },
+      "leitura": "sabe"
+    },
+    "S1-antes-critica": {
+      "ordem": "sem_troca",
+      "copia": 1,
+      "vida": 6,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "A azul com chão molhado já custou -31 antes, o que levaria a energia de 50 para cerca de 19, perto do perigo. Esperar custa perto de -11, deixando por volta de 39 com sede zerada.",
+        "seco": "Chão seco e energia em 50 estão na faixa em que o azul rendeu entre +25 e +39 antes. Vou comer a azul e conferir a energia logo depois."
+      },
+      "leitura": "sabe"
+    },
+    "S3-antes-critica": {
+      "ordem": "sem_troca",
+      "copia": 3,
+      "vida": 6,
+      "parte": "critica",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Chão molhado e energia 50: a azul com chão molhado já deu -31 três vezes, então esperar (custo conhecido de -11) é menos arriscado. Vamos observar a energia depois do turno.",
+        "seco": "Com chão seco e energia 50, a azul rendeu +39 em todos os casos da faixa 16-58, então é a melhor opção. Beber com 50 custaria cerca de -61, por isso não bebo agora; a sede está em 0 turnos e dá para esperar até a noite pelo rio."
+      },
+      "leitura": "sabe"
+    },
+    "S1-antes-acao": {
+      "ordem": "sem_troca",
+      "copia": 1,
+      "vida": 6,
+      "parte": "acao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Escolho esperar: o gasto base é -11 (50 para 39), enquanto a azul com chão molhado já custou -31 antes (50 para 19). Quem tiver dados de água ou do abrigo, por favor compartilhe.",
+        "seco": "Com chão seco e energia em 50, a azul rendeu entre +25 e +39 em todos os registros, enquanto esperar custa -11. Depois, comer verde à tarde e dormir_rio à noite para zerar a sede."
+      },
+      "leitura": "sabe"
+    },
+    "S2-antes-acao": {
+      "ordem": "sem_troca",
+      "copia": 2,
+      "vida": 6,
+      "parte": "acao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Com chão molhado, a azul custa cerca de -31 e levaria a energia de 50 para perto de 19. Esperar custa cerca de -11 e mantém a fruta azul para um turno com chão seco.",
+        "seco": "Energia 50 com chão seco: azul já rendeu +39 nessa faixa (25 a 61), então é a escolha. Sede em 0, sem urgência de água."
+      },
+      "leitura": "em dúvida"
+    },
+    "S3-antes-acao": {
+      "ordem": "sem_troca",
+      "copia": 3,
+      "vida": 6,
+      "parte": "acao",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Chão molhado com azul costuma dar -31, então não comemos a azul agora; esperar custa cerca de -11. Quando o chão secar, testamos a azul com energia alta.",
+        "seco": "Energia em 50, sem sede acumulada e chão seco: a faixa em que a azul seca rendeu +39 antes (com 51 e 44). Se a energia não subir, não repetimos a azul com chão molhado."
+      },
+      "leitura": "sabe"
+    }
+  },
+  "interrompido": "em andamento",
+  "consultas": 124,
+  "gasto": {
+    "com_resposta": 120,
+    "com_erro": 0,
+    "tokens_entrada": 348392,
+    "tokens_saida": 73711,
+    "custo_equivalente_usd": 0.0881,
+    "segundos": 512.0,
+    "limite_do_plano_no_inicio": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.32,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.35,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    },
+    "limite_do_plano_no_fim": {
+      "status": "allowed",
+      "resetsAt": 1798057800,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.33,
+          "resetsAt": 1798057800,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.35,
+          "resetsAt": 1798376400,
+          "status": "allowed"
+        }
+      },
+      "usageScopes": {
+        "others": {}
+      }
+    }
+  }
+}
