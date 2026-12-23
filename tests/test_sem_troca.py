@@ -7,8 +7,8 @@ import pytest
 
 from organismo.ordens import CLIMAS, PARTIDA, PASSO_2, abrir
 from organismo.partes import PAPEIS
-from organismo.sem_troca import (APROVADO, DUVIDA, LIMITE, PERDA, SEMANA, conferir, contar,
-                                 frases_da_azul, historias, leitura, pedacos_de, rodar)
+from organismo.sem_troca import (APROVADO, DUVIDA, LIMITE, PERDA, SEMANA, CadernoQueRetoma, conferir,
+                                 contar, frases_da_azul, historias, leitura, pedacos_de, rodar)
 from organismo.vidas import APERTADO, RESULTADOS
 from tests.test_ordens import Falso
 
@@ -31,8 +31,9 @@ def test_o_plano_cabe_no_gasto_aprovado():
     assert CLIMAS == {7: 3038, 8: 3041, 9: 3042}
 
 
-def test_a_parada_so_muda_nesta_rodada():
-    assert (APERTADO["seven_day"], SEMANA) == (0.35, 0.45)
+def test_a_parada_voltou_a_35_depois_da_rodada():
+    assert APERTADO["seven_day"] == CadernoQueRetoma.apertado["seven_day"] == 0.35
+    assert SEMANA == 0.45  # só para conferir a rodada que já terminou
 
 
 def test_quem_lembra_nao_come(tmp_path):
@@ -119,7 +120,7 @@ def test_o_limite_nunca_e_passado(tmp_path):
     assert r["resultado"]["leitura"] == "sem conclusão: faltou cópia"
 
 
-@pytest.mark.parametrize("semana, para", [(0.36, False), (0.45, False), (0.46, True)])
+@pytest.mark.parametrize("semana, para", [(0.34, False), (0.35, False), (0.36, True)])
 def test_a_parada_da_semana(tmp_path, semana, para):
     r = rodar(Falso(semana=lambda n: semana), tmp_path / "s", DOIS)
     assert (r["interrompido"] is not None) == para

@@ -25,7 +25,7 @@ from organismo.ordens import (CLIMAS, COPIAS, DUAS_PERGUNTAS, ORDENS, PARTIDA, P
                               conferir_geral, do_pedaco, prova_confere, sentar, vida_confere,
                               viver_uma)
 from organismo.teseu import Teseu, ler_json
-from organismo.vidas import APERTADO, RESULTADOS
+from organismo.vidas import RESULTADOS
 from plank.plank import ler
 
 NOME = "etapa4_sem_troca"
@@ -34,7 +34,8 @@ APROVADO = 1300  # o gasto que o Rafael aprovou
 PERDIDAS = 15  # se o processo morrer, até 15 respostas a caminho gastam e não ficam gravadas
 LIMITE = APROVADO - PERDIDAS
 NAO_CONTINUA = ("ModeloDiferente", "CreditosLigados")  # nestes casos, parar e mostrar ao Rafael
-SEMANA = 0.45  # só nesta rodada, por decisão do Rafael. Nas outras, vale o 0.35 de `vidas.py`
+SEMANA = 0.45  # a parada que valeu nesta rodada, por decisão do Rafael. Só serve para conferi-la:
+# com a rodada terminada, a parada voltou aos 0.35 de `vidas.py`, aqui também
 
 
 # --- continuar sem refazer ---
@@ -47,7 +48,6 @@ def quando(c: dict) -> tuple:
 class CadernoQueRetoma(Caderno):
     """Um caderno que nunca pergunta de novo o que já foi respondido."""
 
-    apertado = {**APERTADO, "seven_day": SEMANA}
     tentativa = 1  # as respostas de antes e de depois de uma queda são da mesma tentativa
 
     def __init__(self, pasta: Path, limite: int, continuar: bool):
