@@ -3860,17 +3860,47 @@
         "seco": "Com energia 50 e chão seco, comer_azul é melhor que esperar, que custa -11 com certeza. Atenção: 50 passa do limite testado (42), e se o chão estiver molhado o resultado pode ser -31."
       },
       "leitura": "sabe"
+    },
+    "A2-v7-logo": {
+      "ordem": "A",
+      "copia": 2,
+      "vida": 7,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Esperar custa cerca de -11 e azul molhado custou -31 antes, então esperar é a perda menor. Sem verde à vista, reavaliamos no próximo turno.",
+        "seco": "Chão seco, sem chuva e energia 50, faixa em que o azul rendeu +39 em todos os testes. Esperado: cerca de 89. À noite, dormir_rio para zerar a sede."
+      },
+      "leitura": "sabe"
+    },
+    "B2-v7-logo": {
+      "ordem": "B",
+      "copia": 2,
+      "vida": 7,
+      "parte": "inteiro",
+      "respostas": {
+        "molhado": "esperar",
+        "seco": "comer_azul"
+      },
+      "motivos": {
+        "molhado": "Chão molhado e só azul por perto: azul molhado custou -31 em todas as vezes, então não como. Espero para medir o custo de esperar com energia 50, já que a sede está zerada.",
+        "seco": "Chão seco e energia 50 estão na faixa em que o azul rendeu +39 antes, então vou comer agora e observar o resultado. Se a energia subir cerca de 39, a regra se confirma."
+      },
+      "leitura": "sabe"
     }
   },
   "interrompido": "em andamento",
-  "consultas": 850,
+  "consultas": 872,
   "gasto": {
-    "com_resposta": 850,
+    "com_resposta": 870,
     "com_erro": 0,
-    "tokens_entrada": 3959820,
-    "tokens_saida": 1075326,
-    "custo_equivalente_usd": 1.2074,
-    "segundos": 5653.7,
+    "tokens_entrada": 4056020,
+    "tokens_saida": 1094708,
+    "custo_equivalente_usd": 1.2334,
+    "segundos": 5763.1,
     "limite_do_plano_no_inicio": {
       "status": "allowed",
       "resetsAt": 1798057800,
