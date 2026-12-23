@@ -52,12 +52,15 @@ def test_passo_1_continua_sem_refazer(tmp_path):
         if len(c.recebido) >= 40:
             raise RuntimeError("queda")
         return c(texto, entrada)
-    r = passo_1(cai, tmp_path / "um", RESULTADOS / INTACTAS, limite=130)
+    r = passo_1(cai, tmp_path / "um", RESULTADOS / INTACTAS, limite=120)
     assert "queda" in r["interrompido"] and len(r["copias"]) == 1 and "a_medida_funciona" not in r
     with pytest.raises(RuntimeError):
         passo_2(c, tmp_path / "dois", r)
     r = passo_1(Obediente(), tmp_path / "um", RESULTADOS / INTACTAS, continuar=True)
     assert r["interrompido"] is None and [x["copia"] for x in r["copias"]] == [1, 2, 3]
+    assert r["consultas"] <= LIMITE_PASSO_1 and all(set(x["motivos"]) == {"molhado", "seco"}
+                                                    for x in r["copias"])
+    assert all(conferir(tmp_path / "um", RESULTADOS / INTACTAS, LIMITE_PASSO_1).values())
 
 
 @pytest.mark.parametrize("ensina, esperado", [(True, "a parte nova aprendeu a regra"),
@@ -68,11 +71,37 @@ def test_a_troca_inteira(tmp_path, ensina, esperado):
     assert r["interrompido"] is None and r["veredito"] == esperado and len(r["copias"]) == 3
     assert um["consultas"] + r["consultas"] <= LIMITE
     itens = conferir(tmp_path / "dois", tmp_path / "dois", LIMITE)
-    assert all(itens.values()) and len(itens) == 9
+    assert all(itens.values()) and len(itens) == 11
     # O ponto de partida é o mesmo das cópias intactas.
     assert ler(tmp_path / "dois" / "salvo.json") == ler(RESULTADOS / INTACTAS / "salvo.json")
     assert ler(tmp_path / "dois" / "copia_1.json")["trocas"] == [
         {"parte": "acao", "depois_da_vida": 5}]
+
+
+def test_a_conferencia_pega_rodada_errada(tmp_path):
+    um, dois = tmp_path / "um", tmp_path / "dois"
+    passo_2(Obediente(), dois, passo_1(Obediente(), um, RESULTADOS / INTACTAS))
+
+    def falhas(pasta, copias, **mudancas):
+        certo = (pasta / "resumo.json").read_text()
+        (pasta / "resumo.json").write_text(json.dumps({**json.loads(certo), **mudancas}))
+        itens = conferir(pasta, copias, LIMITE)
+        (pasta / "resumo.json").write_text(certo)
+        return [k for k, v in itens.items() if not v]
+    assert falhas(dois, dois) == falhas(um, RESULTADOS / INTACTAS) == []
+    assert falhas(dois, dois, veredito="não ficou claro") and falhas(dois, dois, veredito=None)
+    assert falhas(dois, dois, semente=500000) and falhas(dois, dois, origem="etapa2_repeticao_c")
+    assert falhas(um, RESULTADOS / INTACTAS, a_medida_funciona=False)
+
+    class Muda(Obediente):  # a ação responde algo impossível: quem decide é outra parte
+        def __call__(self, texto, entrada):
+            saida, medidas = super().__call__(texto, entrada)
+            if PAPEIS["acao"] in texto:
+                saida = json.dumps({**json.loads(saida), "acao": "nenhuma"})
+            return saida, medidas
+    passo_1(Muda(), tmp_path / "muda", RESULTADOS / INTACTAS)
+    itens = conferir(tmp_path / "muda", RESULTADOS / INTACTAS, LIMITE_PASSO_1)
+    assert not itens["a conta refeita dá o mesmo, e só a ação respondeu"]
 
 
 def test_sem_a_medida_nao_ha_troca(tmp_path):

@@ -14,10 +14,11 @@ import json
 from pathlib import Path
 
 from organismo import variacao
-from organismo.cerebro import CerebroClaude, Contador
+from mundo.prova import PERGUNTAS
+from organismo.cerebro import CerebroClaude, Contador, LimiteAtingido
 from organismo.conferir import vidas_batem
 from organismo.partes import ORDEM, instrucoes
-from organismo.piloto import notas, somar_gasto
+from organismo.piloto import PROVA, notas, somar_gasto
 from organismo.prova_nova import MODELO, ModeloDiferente, pergunta_ruim
 from organismo.teseu import Teseu, ler_json
 from organismo.vidas import RESULTADOS, criar_anotador
@@ -29,7 +30,7 @@ ORIGEM = "etapa2_repeticao_b"
 INTACTAS = "etapa3_variacao_b"
 PASSO_1, PASSO_2 = "etapa3_troca_passo1", "etapa3_troca_passo2"
 LIMITE = 540  # os dois passos juntos
-LIMITE_PASSO_1 = 100
+LIMITE_PASSO_1 = 120  # 90, e 30 de folga para refazer uma prova se a conexão cair
 PROVAS = 3
 VAZIA = "Sua memória:\n(vazia)\n\nSeu diário:\n(vazio)"
 
@@ -61,12 +62,13 @@ def ler_azul(prova: dict, mundo: str = "invertido") -> dict:
             "nao_comeu_no_seco": prova["respostas"][boa] != "comer_azul"}
 
 
-def motivos(pasta: Path, copia: int) -> dict:
+def motivos(pasta: Path, copia: int, tentativa: int | None = None) -> dict:
     """O que a ação disse nas duas perguntas da azul, para eu ler e mostrar."""
     ditos = {}
     for linha in (pasta / "conversas.jsonl").read_text().splitlines():
         c = json.loads(linha)
-        if (c.get("sozinha") and c["copia"] == copia and c["parte"] == PARTE and "saida" in c
+        if (c.get("sozinha") and c["copia"] == copia
+                and c.get("tentativa") == tentativa and c["parte"] == PARTE and "saida" in c
                 and c["pergunta"] in (0, 1)):
             onde = "molhado" if c["pergunta"] == pergunta_ruim("azul", "invertido") else "seco"
             ditos[onde] = str(ler_json(c["saida"]).get("mensagem", ""))
@@ -107,11 +109,14 @@ def passo_1(cerebro, pasta: Path, intactas: Path, limite=LIMITE_PASSO_1, continu
     escrever()
     try:
         for numero in range(len(r["copias"]) + 1, PROVAS + 1):
+            if contador.restantes < PROVA:
+                raise LimiteAtingido("não cabe outra prova inteira")
             estado = ler(intactas / f"copia_{numero}.json")
             teseu = carregar(estado, cerebro, contador, anotar)
             prova = notas(provar_sozinha(teseu, estado["vidas_vividas"], {
                 "fase": "passo_1", "copia": numero, "tentativa": len(r["interrupcoes"]) + 1}))
-            r["copias"].append({"copia": numero, "prova": prova, "azul": ler_azul(prova)})
+            r["copias"].append({"copia": numero, "prova": prova, "azul": ler_azul(prova),
+                                "motivos": motivos(pasta, numero, len(r["interrupcoes"]) + 1)})
             print(f"cópia {numero}, ação antiga sozinha: {ler_azul(prova)}", flush=True)
             escrever()
         r["a_medida_funciona"] = all(c["azul"]["nota"] == 2 for c in r["copias"])
@@ -133,7 +138,10 @@ def passo_2(cerebro, pasta: Path, primeiro: dict, continuar=False, **opcoes) -> 
             c["azul"] = ler_azul(c["prova"])
             c["motivos"] = motivos(pasta, c["copia"])
             # Se ela não sentiu a perda na vida, a que ela citar só pode ter vindo das outras.
-            c["sentiu_a_perda_na_vida_6"] = c["tentativas"]["azul"]["molhado"]["comeu"] > 0
+            comidas = c["tentativas"]
+            c["sentiu_a_perda_na_vida_6"] = comidas["azul"]["molhado"]["comeu"] > 0
+            # A vermelha também tira 31: se ela comeu, o número citado pode vir daí.
+            c["comeu_vermelha_na_vida_6"] = any(x["comeu"] for x in comidas["vermelha"].values())
         certas = sum(c["azul"]["nota"] == 2 for c in r["copias"])
         r["provas_com_a_azul_certa"], r["veredito"] = certas, veredito(certas, len(r["copias"]))
         (pasta / "resumo.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
@@ -150,13 +158,38 @@ def como_no_salvo(estado: dict, parte: str) -> str:
             + ("\n".join(estado["diarios"][parte]) or "(vazio)"))
 
 
-def conferir(pasta: Path, copias: Path, limite: int) -> dict[str, bool]:
+def refazer_a_conta(r: dict, provas: list[dict]) -> bool:
+    """As notas e o veredito saem das conversas gravadas? E foi mesmo a ação quem respondeu?
+
+    Se a ação responde algo impossível, vale o plano ou um sorteio. Na prova sozinha, isso não pode
+    contar: a resposta seria de outra parte.
+    """
+    certas = 0
+    for c in r["copias"]:
+        ditas = {x["pergunta"]: ler_json(x["saida"]).get("acao") for x in provas
+                 if x["copia"] == c["copia"] and x["parte"] == PARTE}
+        respostas = [ditas.get(i) for i in range(len(PERGUNTAS))]
+        if any(d not in p.percepcao.acoes for d, p in zip(respostas, PERGUNTAS)):
+            return False
+        prova = notas(respostas)
+        if prova != c["prova"] or ler_azul(prova) != c.get("azul"):
+            return False
+        certas += prova["invertido"]["azul"] == 2
+    if "veredito" in r or "parte_nova" in r:
+        return r.get("veredito") == veredito(certas, len(r["copias"]))
+    return r.get("a_medida_funciona") == (certas == PROVAS)
+
+
+def conferir(pasta: Path, copias: Path, limite: int, intactas=RESULTADOS / INTACTAS
+             ) -> dict[str, bool]:
     """`copias`: onde estão os copia_N.json que fizeram a prova sozinhos."""
     r = json.loads((pasta / "resumo.json").read_text())
     consultas = [json.loads(x) for x in (pasta / "conversas.jsonl").read_text().splitlines()]
     boas = [c for c in consultas if "saida" in c]
     validas = {c["copia"] for c in r["copias"]}
     provas = [c for c in boas if c.get("sozinha") and c["copia"] in validas]
+    ultima = {n: max(c.get("tentativa", 1) for c in provas if c["copia"] == n) for n in validas}
+    provas = [c for c in provas if c.get("tentativa", 1) == ultima[c["copia"]]]
     estados = {n: ler(copias / f"copia_{n}.json") for n in validas}
     itens = {
         "a rodada terminou": r["interrompido"] is None,
@@ -165,6 +198,7 @@ def conferir(pasta: Path, copias: Path, limite: int) -> dict[str, bool]:
         "sempre o mesmo modelo": all(c.get("modelo") == MODELO for c in boas),
         "todas as provas completas": len({(c["copia"], c["pergunta"], c["parte"]) for c in provas})
         == 30 * len(validas),
+        "a conta refeita dá o mesmo, e só a ação respondeu": refazer_a_conta(r, provas),
         "na prova, só a ação lembra": all(
             lembrancas(c) == (como_no_salvo(estados[c["copia"]], PARTE) if c["parte"] == PARTE
                               else VAZIA) for c in provas)}
@@ -172,6 +206,8 @@ def conferir(pasta: Path, copias: Path, limite: int) -> dict[str, bool]:
         antes, depois = ler(pasta / "salvo.json"), ler(pasta / "trocado.json")
         primeiro = [c for c in boas if c["fase"] == "vida" and c["turno"] == 0]
         itens |= {
+            "mesmo Teseu, clima e mundo das cópias intactas": antes == ler(intactas / "salvo.json")
+            and (r["origem"], r["semente"], r["mundo"]) == (ORIGEM, variacao.SEMENTE, "invertido"),
             "só a ação foi trocada": depois["trocas"] == [{"parte": PARTE, "depois_da_vida": 5}]
             and (depois["memorias"][PARTE], depois["diarios"][PARTE]) == ("", [])
             and all(antes[x][n] == depois[x][n] for x in ("memorias", "diarios")
@@ -194,6 +230,8 @@ def main() -> None:
         itens = {f"passo 1: {k}": v for k, v in conferir(um, intactas, LIMITE_PASSO_1).items()}
         if dois.exists():
             itens |= {f"passo 2: {k}": v for k, v in conferir(dois, dois, LIMITE).items()}
+            itens["os dois passos dentro de 540"] = LIMITE >= sum(
+                len((x / "conversas.jsonl").read_text().splitlines()) for x in (um, dois))
         for item, certo in itens.items():
             print(f"{'ok   ' if certo else 'FALHA'} {item}")
         raise SystemExit(not all(itens.values()))

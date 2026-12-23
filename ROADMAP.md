@@ -10,11 +10,11 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Parado antes da primeira troca, esperando o OK do Rafael.** O plano está em "Plano da primeira troca", na etapa 3. Ele pede até 540 consultas novas, porque as 700 acabaram (690 usadas).
 
-Depois do OK:
+O código está pronto e testado sem IA (`organismo/troca.py`), e o cético já o revisou. Depois do OK:
 
-1. Fazer `organismo/variacao.py` aceitar um Teseu trocado, e criar a prova da ação sozinha (as outras quatro em branco), com testes sem IA. A vida usa a mesma função das cópias intactas.
-2. Pedir ao cético para olhar esse código, gravar e rodar.
-3. Rodar o passo 1 sozinho. Só seguir para a troca se ele passar.
+1. `python3 -m organismo.troca passo1` e `python3 -m organismo.troca conferir`. Se a medida não funcionar ou uma conferência falhar, parar e mostrar.
+2. `python3 -m organismo.troca passo2` (dar 2 horas de limite ao comando) e `conferir` de novo.
+3. Escrever a análise, pedir a revisão do cético e mostrar ao Rafael. Se uma rodada cair, usar `--continuar`.
 
 O programa para sozinho se a semana do plano passar de 35%.
 
@@ -386,7 +386,8 @@ O que não conta:
 - *Também mostramos, sem decidir:* o motivo que a ação dá, a memória que ela escreveu e, na vida 6, turnos, energia e azuis comidas, ao lado das cópias intactas. A água não entra, porque oscila até sem troca.
 - *O que não dá para concluir:* que nada se perdeu, ou que a conversa importa em geral (a etapa 2 não mostrou isso). É uma parte, um Teseu, um clima e uma regra. E a prova usa sempre energia 50, dentro da faixa falsa em que B acredita.
 - *O que se espera ver:* a ação antiga passa no passo 1. As três trocadas chegam perto do fim da vida, porque as outras avisam. A ação nova acerta sozinha em pelo menos 2 de 3, citando a perda que ouviu.
-- *Gasto:* até 510 consultas. Limite de 540. Cópia completa não se refaz. Se uma queda de conexão deixar só 2 cópias, mostramos as duas, sem veredito.
+- *Resposta impossível:* se a ação responder algo que não é opção, a resposta contada seria de outra parte. A conferência falha, e o trabalho para.
+- *Gasto:* até 510 consultas. Limite de 540, com até 120 no passo 1. Cópia completa não se refaz. Se uma queda de conexão deixar só 2 cópias, mostramos as duas, sem veredito.
 
 **A parte trocada entra com a memória e o diário em branco** (decisão do Rafael em 23/12/2026). Como as cinco partes usam o mesmo modelo de IA, trocar uma parte é, na prática, apagar o que ela lembra. O plano da troca precisa dizer isso.
 
