@@ -12,8 +12,12 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 Para continuar, uma conversa nova precisa saber:
 
-- **O que falta decidir:** se antes de trocar o corpo (passo 3) vale rodar **cópias sem troca** nas vidas 7 a 9. A regra se perdeu nas duas ordens, e só essa comparação diz se foi a troca ou esquecimento comum. Seriam 3 cópias de `resultados/etapa3_troca_passo2/`, nos climas 3038, 3041 e 3042, com até cerca de 1.200 consultas. É a minha recomendação.
-- **Se for o passo 3:** as seis histórias, já com quatro partes trocadas, estão em `resultados/etapa4_ordens_passo2/estados/`, nos arquivos da vida 9. Mas quase nada da regra original resta nelas: o que sabem da azul, em boa parte, reaprenderam perdendo 31.
+- **O que falta decidir:** o que vem antes de trocar o corpo (passo 3).
+  - *Cópias sem troca (minha recomendação):* 3 cópias de `resultados/etapa3_troca_passo2/` vivem as vidas 7 a 9, nos climas 3038, 3041 e 3042. As partes esqueceram muito nas duas ordens, e isso mostra se cópias sem troca esquecem igual. São 990 consultas de vida, mais 10 por prova: cerca de 1.200. **Não responde se a ordem decide.**
+  - *Repetir as duas ordens com cópias novas:* é o que responderia se a ordem decide. Custa até 860 por par.
+  - *Ir direto ao passo 3,* trocar o corpo.
+- **Antes de rodar as cópias sem troca,** escrever quantas contam como "esqueceu igual". Mostrar também o que está escrito na memória: a prova chama de "em dúvida" quem escreve "pode custar -31".
+- **Se for o passo 3:** as seis histórias, já com quatro partes trocadas, estão em `resultados/etapa4_ordens_passo2/estados/`, nos arquivos da vida 9. Só na A, cópia 2, a regra que resta veio inteira do Teseu original. Nas outras cinco, o Teseu comeu a azul no molhado e perdeu 31 de novo.
 - **A cadeira da ação funciona** (`organismo/ordens.py`), e `python3 -m organismo.ordens conferir` refaz tudo sem IA.
 - **Tempo:** cada par de histórias levou cerca de 35 minutos. O limite de um processo em segundo plano é de 2 horas.
 - Usar climas novos a partir da semente 3043, a não ser para comparar com o que já rodou.
@@ -500,8 +504,11 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - **Veredito do passo 2: não ficou claro.** "Ouviu" em 4 de 6 provas na ordem A e em 1 de 6 na B. A regra pedia pelo menos 5 na A.
 - **Na A,** o planejamento novo aprendeu ouvindo nas três cópias. A crítica nova também soube nas três, mas em duas o Teseu tinha comido a azul no molhado, e isso conta como "sentiu".
 - **Na B,** ninguém ouviu do Teseu original. O único "ouviu" veio de uma regra reaprendida na vida 8.
-- **Pista, não conclusão:** o esquecimento foi grande dos dois lados. Na A, a visão antiga perdeu a regra em duas cópias, e no fim nem o planejamento nem a crítica souberam. Na B, a ação antiga a perdeu nas três. Sem cópias intactas nas mesmas vidas, não dá para dizer se a causa é a troca ou o diário curto.
-- **A crença falsa da energia passou adiante** em 5 das 6 histórias.
+- **Pistas, vistas depois dos dados:**
+  - Na A, cópia 2, a regra original atravessou as três trocas, sem ninguém comer a azul no molhado. No fim, ela está no planejamento e na ação, que já são partes trocadas.
+  - O esquecimento foi comum. A visão antiga perdeu a regra em duas cópias da A, e a ação antiga, nas três da B.
+  - Uma das críticas "sentiu" da A já sabia antes de o Teseu comer. Contá-la daria 5 a 1, mas a regra foi escrita antes e não muda.
+  - A crença falsa da energia apareceu em partes novas em 3 das 6 histórias.
 - **Gasto:** a semana do plano foi de 31% para 33%.
 
 **Pronto quando:** o cético não conseguir explicar o resultado por sorte, vazamento das regras ou erro no código.
