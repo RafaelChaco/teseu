@@ -12,7 +12,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **O que falta, nesta ordem:**
 
-1. **Publicar o site.** O Rafael pensou no Vercel, que funciona com o repositório privado. Antes, ligar `site/capa.png` à página como imagem de capa, para o link aparecer bem no LinkedIn. Só com o OK dele.
+1. **Publicar o site no Vercel.** O Rafael deu o OK em 24/12/2026, e o repositório está pronto: `vercel.json` manda rodar `site/publicar.py`, que põe no ar só a página e a capa. Falta o Rafael importar o repositório no Vercel, com a conta dele. Depois disso, cada merge na `main` atualiza o site sozinho. Anotar o endereço aqui e no `README.md`.
 2. **Decidir se o repositório fica público.** Ele é privado. Se abrir, o e-mail do Rafael aparece nos commits. Uma busca por formatos comuns de chaves no histórico, em 24/12/2026, não achou nada.
 3. **Texto final e LinkedIn**, em uma conversa nova. Use as 3 descobertas e a frase logo abaixo.
 
@@ -763,3 +763,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael testa o site com pessoas de fora e conta que deu tudo certo. As respostas, palavra por palavra, não foram anotadas aqui |
 | 24/12/2026 | O Rafael desiste do vídeo curto: acha que não compensa. O projeto termina com o site, o repositório e o LinkedIn |
 | 24/12/2026 | O repositório ganha um README na entrada e a licença MIT. Continua privado |
+| 24/12/2026 | O Rafael decide publicar o site no Vercel. Vão ao ar só a página e a imagem de capa. O repositório continua privado |
