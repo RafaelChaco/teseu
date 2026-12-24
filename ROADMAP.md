@@ -8,7 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. **Uma decisão está com o Rafael:** aprovar ou não a "terceira tentativa" da etapa 2 (o plano está no fim da etapa 2). Sem o OK dele, nada roda. Com o OK, ela só começa a partir de 27/12/2026, depois de programar o que o plano lista, e o site muda conforme o resultado. Nada sai do GitHub sem o OK do Rafael.
+**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site diz o que ficou aberto em cada uma. Nada sai do GitHub sem o OK do Rafael.
 
 **O que falta, nesta ordem:**
 
@@ -327,7 +327,7 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
 
-**Plano da terceira tentativa** (PROPOSTA de 24/12/2026, revisada pelo cético. **Nada foi rodado.** Só roda com o OK do Rafael):
+**Plano da terceira tentativa** (proposta de 24/12/2026, revisada pelo cético. **NÃO APROVADA: o Rafael decidiu deixar como está. Nada foi rodado.** Fica aqui só como registro):
 
 - **Pergunta:** o Teseu piora com as mensagens embaralhadas? As três frases do critério não mudam.
 - **O que o OK do Rafael precisa aceitar, sabendo que:**
@@ -737,3 +737,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | Site pronto, com três partidas gravadas. O cético achou um número errado (21,0 contra 20,0 misturava duas médias) e limites faltando. Corrigido no site e aqui |
 | 24/12/2026 | O Rafael acha a primeira versão do site "meia boca" e pede menos texto, nada sobre o processo, letras novas, animações melhores e partidas mais claras. Site refeito: o navio troca as tábuas uma a uma, as cinco tábuas viram o Teseu, e cada partida mostra só 3 ou 4 momentos |
 | 24/12/2026 | O Rafael gosta do site novo, mas acha que as etapas 2 e 4 em aberto tiram credibilidade. O site passa a dizer o que ficou aberto em cada uma, e o plano de uma terceira tentativa da etapa 2 fica escrito, à espera do OK. Nada foi rodado |
+| 24/12/2026 | Decisão do Rafael: deixar as etapas 2 e 4 como estão, sem a terceira tentativa. O critério não muda, e o experimento continua encerrado |
