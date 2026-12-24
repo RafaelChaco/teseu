@@ -8,7 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Continuar a etapa 5, em uma conversa nova.** Não há mais rodadas do experimento. A etapa 5 usa só o que já está gravado em `resultados/`. Nada sai do GitHub sem o OK do Rafael.
+**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. **Uma decisão está com o Rafael:** aprovar ou não a "terceira tentativa" da etapa 2 (o plano está no fim da etapa 2). Sem o OK dele, nada roda. Com o OK, ela só começa a partir de 27/12/2026, depois de programar o que o plano lista, e o site muda conforme o resultado. Nada sai do GitHub sem o OK do Rafael.
 
 **O que falta, nesta ordem:**
 
@@ -326,6 +326,37 @@ A etapa só cumpre o critério se as três frases se cumprirem. A conta está pr
 *Chance de sorte, sem aprender nada, com D e E juntos:* cerca de 12% a 23% na frase 1 e 16% na frase 3. Isso não muda o critério, mas aparece ao lado do resultado.
 
 **Por que começar no invertido:** o bom senso sozinho tira 6 de 6 e sobrevive no mundo normal. No invertido, tira 0 e morre por volta do 4º turno. Lá, acertar mostra aprendizado.
+
+**Plano da terceira tentativa** (PROPOSTA de 24/12/2026, revisada pelo cético. **Nada foi rodado.** Só roda com o OK do Rafael):
+
+- **Pergunta:** o Teseu piora com as mensagens embaralhadas? As três frases do critério não mudam.
+- **O que o OK do Rafael precisa aceitar, sabendo que:**
+  1. *Reabre o experimento.* Em 23/12 ficou escrito que qualquer resultado encerrava o experimento. O texto final vai contar que voltamos atrás.
+  2. *Muda a conta da frase 2,* e a conta nova foi escolhida depois de ver os dados antigos. Os quatro pares antigos não passariam nela: a chance de sorte deles é de 6%, e ela pede 5%.
+  3. *É a terceira tentativa.* Somando as três, a chance de alguma acusar piora por sorte é de uns 10% (conta do cético, com a conta nova ainda sem o mínimo de 1/3 de ponto).
+  4. *Compra uma resposta melhor, não a aprovação.* Deixar "não cumpriu" escrito, como está, também é uma saída honesta, e sem gasto.
+- **Por que tentar de novo:** o teste de antes era fraco. Com 2 pares e 4 quedas exigidas, ele só acusaria uma piora média (1 ponto e 3 turnos) em cerca de 42% das vezes. Isso já estava escrito antes de L e M.
+- **O Teseu é o mesmo** de H a M: mesmas instruções, diário completo e modelo.
+- **Quem vive:** 6 pares novos, 12 Teseus, todos no mundo invertido. Em cada par, um vive com a conversa normal e outro com ela embaralhada, nos mesmos 5 climas e **ao mesmo tempo**. Os climas vão pela ordem: 3043 a 3072. J, K, L e M não entram na conta nova, porque já sabemos o resultado deles.
+- **Protocolo:** o de J a M, sem mudança. Normal: 3 provas antes, 5 vidas e 3 provas depois. Embaralhado: 5 vidas, 3 provas embaralhadas e 3 limpas. Só as embaralhadas entram na conta.
+- **A conta nova da frase 2:** em cada par, *piora = queda na nota + queda nos turnos ÷ 3*. A troca de 1 ponto por 3 turnos é a "piora média" que o cético já usava em 22/12. "Piorou" pede as três coisas:
+  - a nota média cai pelo menos 1/3 de ponto. Sem isso, a regra aceitaria um Teseu que só vive menos;
+  - a média de turnos cai;
+  - a chance de uma piora tão grande sair por sorte é de no máximo 5%, contada trocando os rótulos dos pares de todas as 64 formas.
+  - Se a nota e os turnos não caírem, é "não mostrou piora". O resto é "não ficou claro". Nenhum dos dois cumpre. A nota, os turnos e a regra antiga aparecem ao lado, separados.
+- **Por que 6 pares** (`resultados/etapa2_terceira_conta.txt`, sem IA; conta grosseira, a partir de só 9 Teseus): com 4, a menor chance possível é 6%, e a regra nunca acusaria nada. Com 6:
+  - uma piora média é acusada em 65% a 88% das vezes;
+  - uma do tamanho já visto nos pares antigos (0,7 ponto e 2,4 turnos), em 43% a 59%;
+  - sem piora nenhuma, há alarme falso em cerca de 2%. Se só os turnos caírem, 5 turnos, ela acusa em 16% a 18%.
+- **As outras duas frases** também são medidas, sem afrouxar: a nota e os turnos precisam subir em cada um dos 6 Teseus normais, como antes. H e I já mediram o mundo normal. Basta um não subir para a etapa falhar, mesmo com piora clara: algo entre 10% e 40% das vezes, na estimativa do cético.
+- **Chance de a etapa inteira cumprir o critério,** juntando tudo numa conta grosseira: 40% a 80% se a piora real for média, e 25% a 55% se for do tamanho já visto.
+- **Ninguém olha o resultado no meio.** A conta fica programada e testada antes da primeira consulta, e só roda com os 6 pares completos. A tela não mostra notas nem turnos. Não há parada antecipada nem par a mais.
+- **Se cair no meio,** continua de onde parou. O par só é refeito se isso for impossível, no máximo 1 vez, nos climas de reserva 3073 a 3077. Vida cortada pelo limite de 700 não é interrupção: sai da conta dos dois do par, como em `criterio.py`. Vida curta ou nota baixa nunca é motivo para refazer.
+- **Gasto:** cerca de 6.700 consultas, com limite de 8.400 no total, contando o que for refeito. São uns 6 a 8 pontos da semana do plano. Só a partir de 27/12/2026.
+- **O que falta programar antes, com testes e sem IA:** a conta nova; o limite total; não começar um par com a semana acima de 33% (a parada em 35% continua); parar na hora se o modelo mudar ou se o aviso de uso não vier; continuar de onde parou; esconder notas e turnos da tela.
+- **Qualquer resultado encerra a etapa 2,** e não haverá quarta tentativa. Se não houver 6 pares completos, ela também se encerra, sem cumprir.
+- **O que não dá para concluir:** se piorar, pode ser a confusão das mensagens velhas, e não a falta da conversa. Se não mostrar piora, isso não prova que a conversa não importa, porque a visão e o corpo continuam verdadeiros. As provas limpas ajudam a separar, mas não decidem.
+- **O que se espera ver:** os turnos caem. A nota cai pouco, porque quem não descobre a azul já tira 4 de qualquer jeito. Esse é o maior risco de dar "não ficou claro".
 
 **Exceção: seguimos para a etapa 3 sem a etapa 2 cumprir o critério** (decisão do Rafael em 23/12/2026):
 
@@ -705,3 +736,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael aprova o plano do site e as 3 perguntas, e pede a origem do projeto e uma página animada |
 | 24/12/2026 | Site pronto, com três partidas gravadas. O cético achou um número errado (21,0 contra 20,0 misturava duas médias) e limites faltando. Corrigido no site e aqui |
 | 24/12/2026 | O Rafael acha a primeira versão do site "meia boca" e pede menos texto, nada sobre o processo, letras novas, animações melhores e partidas mais claras. Site refeito: o navio troca as tábuas uma a uma, as cinco tábuas viram o Teseu, e cada partida mostra só 3 ou 4 momentos |
+| 24/12/2026 | O Rafael gosta do site novo, mas acha que as etapas 2 e 4 em aberto tiram credibilidade. O site passa a dizer o que ficou aberto em cada uma, e o plano de uma terceira tentativa da etapa 2 fica escrito, à espera do OK. Nada foi rodado |
