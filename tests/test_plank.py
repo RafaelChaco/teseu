@@ -1,4 +1,4 @@
-"""O Plank, com respostas gravadas ou falsas: nenhuma IA é consultada."""
+"""O Plank ligado ao Teseu, com respostas gravadas ou falsas: nenhuma IA é consultada."""
 
 import json
 import threading
@@ -11,11 +11,11 @@ from organismo.cerebro import Contador
 from organismo.partes import ORDEM
 from organismo.piloto import viver
 from organismo.prova_nova import MODELO, restaurar
+from organismo.salvos import carregar, comparar, salvar
 from organismo.teseu import Teseu
 from organismo.variacao import UMA_COPIA, perda_no_diario, rodar
 from organismo.vidas import RESULTADOS
-from plank import carregar, comparar, salvar, trocar
-from plank.plank import ler
+from plank import ler, trocar
 from tests.test_organismo import CerebroFalso
 
 
@@ -94,6 +94,20 @@ def test_salvar_nao_apaga_e_carregar_nao_mistura(tmp_path):
     assert b.memorias == estado["memorias"] and b.diarios == estado["diarios"] != a.diarios
     with pytest.raises(ValueError):
         carregar({**estado, "instrucoes": {}}, None, None)
+
+
+SALVOS = [p for p in sorted(RESULTADOS.rglob("*.json")) if p.read_text().startswith(
+    '{\n  "vidas_vividas"')]
+
+
+def test_os_teseus_salvos_abrem_e_dao_o_mesmo_arquivo(tmp_path):
+    """Os 36 Teseus do experimento, abertos e salvos de novo, letra por letra."""
+    assert len(SALVOS) == 36
+    for i, original in enumerate(SALVOS):
+        estado = ler(original)
+        novo = tmp_path / f"{i}.json"
+        salvar(carregar(estado, None, None), novo, estado["vidas_vividas"], estado["trocas"])
+        assert novo.read_bytes() == original.read_bytes(), original
 
 
 def test_comparar_acha_a_primeira_decisao_diferente():

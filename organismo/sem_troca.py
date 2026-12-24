@@ -26,7 +26,7 @@ from organismo.ordens import (CLIMAS, COPIAS, DUAS_PERGUNTAS, ORDENS, PARTIDA, P
                               viver_uma)
 from organismo.teseu import Teseu, ler_json
 from organismo.vidas import RESULTADOS
-from plank.plank import ler
+from plank import ler
 
 NOME = "etapa4_sem_troca"
 SEM_TROCA = "sem_troca"  # o que vai no lugar da ordem, nas conversas

@@ -25,12 +25,12 @@ from organismo.conferir import vidas_batem
 from organismo.partes import ORDEM
 from organismo.piloto import UMA_RODADA, somar_gasto, viver
 from organismo.prova_nova import CAUTELA, MODELO, ModeloDiferente
+from organismo.salvos import carregar, salvar
 from organismo.teseu import AVISO_DA_PROVA, ler_json
 from organismo.troca import como_no_salvo, lembrancas
 from organismo.vidas import (APERTADO, RESULTADOS, PlanoApertado, contar_tentativas,
                              criar_anotador)
-from plank import carregar, salvar, trocar
-from plank.plank import ler
+from plank import ler, trocar
 
 MUNDO = "invertido"
 CLIMAS = {7: 3038, 8: 3041, 9: 3042}  # o clima de cada vida

@@ -9,7 +9,7 @@ from organismo.prova_nova import MODELO
 from organismo.troca import (INTACTAS, LIMITE, LIMITE_PASSO_1, conferir, ler_azul, passo_1,
                              passo_2, veredito)
 from organismo.vidas import RESULTADOS
-from plank.plank import ler
+from plank import ler
 
 
 class Obediente:

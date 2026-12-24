@@ -40,6 +40,11 @@ class Teseu:
         self.com_diario, self.diario_completo = com_diario, diario_completo
         self.diarios: dict[str, list[str]] = {parte: [] for parte in ORDEM}
 
+    @property
+    def instrucoes(self) -> dict[str, str]:
+        """As instruções de cada parte, para o Plank guardar."""
+        return {n: instrucoes(n, self.com_diario, self.diario_completo) for n in ORDEM}
+
     def escrever_diario(self, vida: int, p: Percepcao, decisao: dict, variacao: int) -> None:
         """Só a vida escreve no diário. A prova lê, mas não passa por aqui."""
         for parte in ORDEM:
