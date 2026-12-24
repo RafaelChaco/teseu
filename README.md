@@ -1,14 +1,12 @@
 # O Cérebro de Teseu
 
-![O navio de Teseu, com o título do projeto](site/capa.png)
+[![O navio de Teseu, com o título do projeto](site/capa.png)](https://cerebro-teseu.vercel.app/)
+
+**[Veja a história em cerebro-teseu.vercel.app](https://cerebro-teseu.vercel.app/)**
 
 Os gregos trocavam as tábuas do navio de Teseu conforme apodreciam. Quando não sobra nenhuma original, ainda é o mesmo navio?
 
 Aqui, o navio é um organismo feito de **cinco agentes de IA**. Ele aprende a sobreviver em um mundo com regras secretas, e depois trocamos as peças dele. **O que fica do que ele aprendeu?**
-
-## Veja a história
-
-Baixe o arquivo [`site/index.html`](site/index.html) e abra no navegador. É um arquivo só e funciona sem internet.
 
 ## Como funciona
 
@@ -29,7 +27,7 @@ São pistas, não provas. Todas são sobre a regra da fruta azul.
 | Uma peça nova pode aprender ouvindo as antigas | A ação nova acertou em 3 de 3 cópias, sem ter comido a azul no molhado | Com outras peças, nem sempre funcionou: 5 de 12 provas |
 | Ele volta a errar sem nenhuma troca nova | 3 de 3 cópias comeram a azul no molhado de novo | Não sabemos se ele esqueceu. Uma delas ainda tinha a regra anotada |
 
-**O que ficou em aberto:** duas das quatro etapas do experimento, a 2 e a 4, não cumpriram o critério que escrevemos antes. Não mostramos que a conversa entre as peças faz diferença. O corpo nunca foi trocado, então o navio inteiro não foi testado. As outras limitações estão no fim do site.
+**O que ficou em aberto:** duas das quatro etapas do experimento, a 2 e a 4, não cumpriram o critério que escrevemos antes. Não mostramos que a conversa entre as peças faz diferença. O corpo nunca foi trocado, então o navio inteiro não foi testado. As outras limitações estão no fim [do site](https://cerebro-teseu.vercel.app/).
 
 ## Rode você mesmo
 
@@ -63,7 +61,7 @@ O Plank é a ferramenta que criamos para salvar, carregar, trocar e comparar age
 
 | Pasta ou arquivo | O que tem |
 |---|---|
-| [`site/`](site) | A história contada em uma página |
+| [`site/`](site) | O código da página que conta a história |
 | [`plank/`](plank) | A ferramenta, com guia e exemplo |
 | [`mundo/`](mundo) | O mundo, as regras secretas e a prova |
 | [`organismo/`](organismo) | As cinco peças e os experimentos |

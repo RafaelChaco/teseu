@@ -4,17 +4,17 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 5, em andamento. O site está pronto e passou no teste com pessoas de fora. O Plank está documentado, e o repositório está arrumado. Falta publicar. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
+**Etapa atual:** 5, em andamento. O site está pronto e passou no teste com pessoas de fora. O Plank está documentado, e o site está no ar. Falta o LinkedIn. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
 
 ## Próximo passo
 
-**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site traz a conclusão e um pop-up com as limitações e o motivo de cada teste não feito. Nada sai do GitHub sem o OK do Rafael.
+**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site traz a conclusão e um pop-up com as limitações e o motivo de cada teste não feito. Nada novo é publicado sem o OK do Rafael.
 
-**O que falta, nesta ordem:**
+**O que falta:**
 
-1. **Publicar o site no Vercel.** O Rafael deu o OK em 24/12/2026, e o repositório está pronto: `vercel.json` manda rodar `site/publicar.py`, que põe no ar só a página e a capa. Falta o Rafael importar o repositório no Vercel, com a conta dele. Depois disso, cada merge na `main` atualiza o site sozinho. Anotar o endereço aqui e no `README.md`.
-2. **Decidir se o repositório fica público.** Ele é privado. Se abrir, o e-mail do Rafael aparece nos commits. Uma busca por formatos comuns de chaves no histórico, em 24/12/2026, não achou nada.
-3. **Texto final e LinkedIn**, em uma conversa nova. Use as 3 descobertas e a frase logo abaixo.
+1. **Texto final e LinkedIn**, em uma conversa nova. Use as 3 descobertas e a frase logo abaixo. O Rafael quer pôr o projeto na área de Projetos do perfil.
+
+**No ar:** https://cerebro-teseu.vercel.app/ (Vercel). Cada merge na `main` atualiza o site sozinho: `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
 
 **O vídeo ficou de fora:** em 24/12/2026 o Rafael achou que não compensa.
 
@@ -643,7 +643,7 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - [x] Teste com pessoas de fora: o Rafael fez e contou que deu tudo certo (`site/perguntas.md`)
 - [x] Plank documentado para outra pessoa usar (`plank/README.md`)
 - [x] Repositório arrumado: `README.md` na entrada e licença MIT
-- [ ] Site publicado
+- [x] Site publicado: https://cerebro-teseu.vercel.app/
 - [ ] Texto final e publicação no LinkedIn
 - Vídeo curto: fora, por decisão do Rafael
 
@@ -764,3 +764,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael desiste do vídeo curto: acha que não compensa. O projeto termina com o site, o repositório e o LinkedIn |
 | 24/12/2026 | O repositório ganha um README na entrada e a licença MIT. Continua privado |
 | 24/12/2026 | O Rafael decide publicar o site no Vercel. Vão ao ar só a página e a imagem de capa. O repositório continua privado |
+| 24/12/2026 | O Rafael publica o site em https://cerebro-teseu.vercel.app/ e abre o repositório |
