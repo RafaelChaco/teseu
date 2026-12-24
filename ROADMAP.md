@@ -12,7 +12,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **O que falta:**
 
-1. **LinkedIn:** só a área de Projetos do perfil, sem post, por decisão do Rafael. O texto está escrito, e quem publica é ele. Mídias sugeridas: o site, `site/pecas.png` e o repositório.
+1. **LinkedIn:** só a área de Projetos do perfil, sem post, por decisão do Rafael. O texto está escrito, e quem publica é ele. A única mídia é o site, que leva ao repositório pelo link "Ver o código".
 
 **No ar:** https://cerebro-teseu.vercel.app/ (Vercel). Cada merge na `main` atualiza o site sozinho: `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
 
@@ -767,3 +767,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael publica o site em https://cerebro-teseu.vercel.app/ e abre o repositório |
 | 24/12/2026 | O Rafael decide pôr o projeto só na área de Projetos do LinkedIn, sem post. O README ganha um banner (`site/banner.png`) |
 | 24/12/2026 | O Rafael não gosta do banner novo: o README volta à capa original (`site/capa.png`) |
+| 24/12/2026 | O Rafael usa só o site como mídia no LinkedIn. O fim do site ganha um link "Ver o código", que leva ao repositório |
