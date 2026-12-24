@@ -14,7 +14,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 1. **LinkedIn:** só a área de Projetos do perfil, sem post, por decisão do Rafael. O texto está escrito, e quem publica é ele. A única mídia é o site, que leva ao repositório pelo link "Ver o código".
 
-**No ar:** https://cerebro-teseu.vercel.app/ (Vercel). Cada merge na `main` atualiza o site sozinho: `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
+**No ar:** https://cerebro-teseu.vercel.app/ (Vercel). **O site não se atualiza com os merges daqui.** O Vercel está ligado a uma cópia privada deste repositório, a `cerebro-teseu`, que ele criou ao publicar. Para mudar o site, é preciso enviar o `site/index.html` novo para a pasta `site/` da cópia. Lá, `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
 
 **O vídeo ficou de fora:** em 24/12/2026 o Rafael achou que não compensa.
 
@@ -768,3 +768,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael decide pôr o projeto só na área de Projetos do LinkedIn, sem post. O README ganha um banner (`site/banner.png`) |
 | 24/12/2026 | O Rafael não gosta do banner novo: o README volta à capa original (`site/capa.png`) |
 | 24/12/2026 | O Rafael usa só o site como mídia no LinkedIn. O fim do site ganha um link "Ver o código", que leva ao repositório |
+| 24/12/2026 | O link "Ver o código" está no ar. O Rafael enviou a página à mão para a cópia que o Vercel usa |
