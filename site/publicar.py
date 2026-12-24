@@ -1,6 +1,6 @@
 """Prepara o que vai para a internet: python3 site/publicar.py
 
-O Vercel roda isto sozinho a cada mudança na main. Só dois arquivos vão para a pasta `publico/`: a
+O Vercel roda isto para publicar. Só dois arquivos vão para a pasta `publico/`: a
 página e a imagem de capa. A página ganha as linhas que o LinkedIn lê para mostrar o link.
 """
 
