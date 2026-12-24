@@ -10,7 +10,9 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Nenhum. O projeto está encerrado.** Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, sem cumprir o critério, e o fim do site diz isso, com o motivo de cada teste não feito. Para retomar um dia, veja "Para depois". Nada novo é publicado sem o OK do Rafael.
 
-**No ar:** https://cerebro-teseu.vercel.app/ (Vercel). **O site não se atualiza com os merges daqui.** O Vercel está ligado a uma cópia privada deste repositório, a `cerebro-teseu`, que ele criou ao publicar. Para mudar o site, é preciso enviar o `site/index.html` novo para a pasta `site/` da cópia. Lá, `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
+**No ar:** https://cerebro-teseu.vercel.app/ (Vercel). **O site não se atualiza com os merges daqui.** Em 24/12/2026 o Rafael desconectou o Vercel do GitHub e apagou a `cerebro-teseu`, a cópia privada que o Vercel usava. Este é o único repositório, e ele é público desde 24/12/2026. Para mudar o site um dia, conecte este repositório em Settings → Git, no projeto do Vercel. O `vercel.json` já manda rodar `site/publicar.py`, que publica só a página e a capa. Não apague o projeto no Vercel: é ele que mantém o site no ar.
+
+**Defeito conhecido no site:** em telas de celular, dentro de "Ver os 21 turnos desta partida", a barra de energia às vezes cobre a fala do Teseu. Em 390 px de largura, são 10 momentos, na 2ª e na 3ª partida (o pior é o turno 19 da 3ª). A história principal não tem o problema.
 
 **O vídeo ficou de fora:** em 24/12/2026 o Rafael achou que não compensa.
 
@@ -768,3 +770,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael usa só o site como mídia no LinkedIn. O fim do site ganha um link "Ver o código", que leva ao repositório |
 | 24/12/2026 | O link "Ver o código" está no ar. O Rafael enviou a página à mão para a cópia que o Vercel usa |
 | 24/12/2026 | O Rafael põe o projeto na área de Projetos do LinkedIn e encerra o projeto |
+| 24/12/2026 | Revisão final: site e testes em ordem, com um defeito pequeno no celular (ver "Próximo passo"). O Rafael desconecta o Vercel do GitHub e apaga a cópia `cerebro-teseu`. Fica um repositório só |
