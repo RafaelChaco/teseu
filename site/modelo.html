@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O cérebro de Teseu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cinco agentes de IA formam um só organismo. O que fica do que ele aprendeu quando as peças são trocadas? Três partidas gravadas, turno a turno.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2b31'/%3E%3Cpath d='M4 19h24l-5 7H9z' fill='%23d99a4e'/%3E%3Cpath d='M16 5v13H8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Titulo;src:url(data:font/woff2;base64,%FONTE_TITULO%) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Texto;src:url(data:font/woff2;base64,%FONTE_TEXTO%) format("woff2");font-weight:200 800;font-display:block}
+:root{color-scheme:light;
+ --tinta:#0b2b31;--claro:#f3f8f4;--papel:#f3f6f1;--mar:#0f4c55;--areia:#ecc46a;--barro:#23555c;
+ --velha:#8b5a33;--nova:#eab56a;--azul:#3346c9;--vermelha:#cf3527;--verde:#4d8a34;
+ --visao:#f5bd45;--corpo:#ee7d64;--planejamento:#63bda9;--critica:#bd97dd;--acao:#fdfdf8;
+ --barra:44px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--barra);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tinta);color:var(--tinta);font:400 17px/1.55 Texto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Titulo,Impact,sans-serif;font-weight:800;line-height:1.04;margin:0;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(56px,13vw,148px)}
+h2{font-size:clamp(42px,8vw,92px)}
+h3{font-size:clamp(29px,4.4vw,46px);line-height:1.12}
+p{margin:0 0 .8em}p:last-child{margin-bottom:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.escuro :focus-visible,.topo :focus-visible{outline-color:#fff}
+.faixa{position:relative;padding:clamp(56px,9vw,120px) max(20px,6vw)}
+.faixa>*{max-width:1120px;margin-inline:auto}
+
+/* barra do alto: um naviozinho anda na linha d'água conforme a página rola */
+.topo{position:fixed;inset:0 0 auto;z-index:20;height:var(--barra);background:var(--tinta);color:var(--claro);display:flex;align-items:center;gap:20px;padding-inline:max(16px,3vw);font-size:15px}
+.topo strong{font:800 19px/1 Titulo,sans-serif;text-transform:uppercase;white-space:nowrap}
+.topo nav{margin-left:auto;display:flex;gap:18px}
+.topo a{text-decoration:none;padding:9px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.topo a[aria-current]{border-color:var(--visao)}
+.rumo{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:#2b6a72}
+.rumo i{position:absolute;inset:0;background:var(--visao);transform-origin:0 0;transform:scaleX(0)}
+.rumo svg{position:absolute;bottom:1px;left:0;width:26px;height:20px;margin-left:-13px}
+@media(max-width:899px) and (max-height:700px){.sol-grande{opacity:.35}}
+@media(max-width:760px){.rumo svg{display:none}.topo nav a{display:none}.topo nav a[aria-current]{display:block;border:0;color:#cfe3dc}}
+
+/* cenas: o palco gruda na tela e muda com a rolagem */
+.cena{position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.passo{position:absolute;z-index:5;left:max(20px,6vw);right:max(20px,6vw);top:calc(var(--barra) + 4svh);max-width:560px;opacity:0;visibility:hidden;will-change:transform,opacity}
+.passo.vivo{visibility:visible}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){.passo{top:19svh;max-width:min(38vw,680px)}.abre .passo{max-width:min(54vw,760px)}.passo h3{font-size:min(max(4.4vw,40px),13svh)}.abre .passo:has(q){max-width:min(46vw,680px)}#navio .passo.capa{top:calc(var(--barra) + 5svh);max-width:48vw}h1{font-size:min(9vw,17svh)}#navio .passo.capa p{max-width:36vw}}
+.passo p{font-size:clamp(17px,1.65vw,28px);line-height:1.45}
+.passo h2+p,.passo h3+p,.passo h1+p{margin-top:.7em}
+.arte{position:absolute;inset:0}
+.desce{display:inline-flex;gap:10px;align-items:center;font-weight:650}
+.desce i{width:12px;height:12px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);animation:pula 1.6s ease-in-out infinite}
+@keyframes pula{50%{transform:translateY(7px) rotate(45deg)}}
+
+/* cena do navio */
+#navio .palco{background:linear-gradient(#7cc4c0,#f7e3ac 62%)}
+.noite-cai{position:absolute;inset:0;background:var(--tinta);opacity:0}
+.sol-grande{position:absolute;width:min(44vw,340px);aspect-ratio:1;border-radius:50%;background:#fff3cd;left:62%;top:30%}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){.sol-grande{left:74%;top:16%}}
+.onda{position:absolute;left:-10%;width:max(120%,960px);height:46%;bottom:0}
+.onda svg{width:100%;height:100%;display:block}
+.o1{animation:mare 9s ease-in-out infinite alternate}.o2{animation:mare 6s ease-in-out infinite alternate-reverse}
+@keyframes mare{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.tabua{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;z-index:3}
+.tabua b{position:absolute;inset:0;border-radius:inherit;overflow:hidden;box-shadow:inset 0 -.25em 0 #0003}
+.tabua b::after{content:"";opacity:var(--veio,1);position:absolute;inset:38% 6% auto 9%;height:2px;background:#0002;box-shadow:40px 7px 0 #0001}
+.tabua span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);color:var(--claro);font-size:15px;font-weight:650;opacity:0;white-space:nowrap}
+.velha b{background:var(--velha)}
+.casco{position:absolute;left:0;top:0;z-index:2}
+.casco svg{display:block;width:100%;height:100%;overflow:visible}
+.fios{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.conta{position:absolute;z-index:6;right:max(20px,6vw);bottom:5svh;color:var(--claro);text-align:right;opacity:0}
+.conta b{display:block;font:800 clamp(64px,13vw,130px)/.85 Titulo,sans-serif}
+
+/* cena do caminho */
+#caminho .palco{background:var(--areia)}
+#labirinto{position:absolute;left:50%;bottom:8svh;width:min(88vw,56svh);height:min(88vw,56svh);transform:translateX(-50%);overflow:visible}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){#labirinto{left:auto;right:7vw;transform:none;bottom:12svh;width:min(46vw,74svh);height:min(46vw,74svh)}}
+
+/* cena da regra */
+#regra .palco{background:#bfe3e0}
+.ceu-chuva,.terra,.terra-molhada{position:absolute;inset:0}
+.ceu-chuva{background:#4d7f88;opacity:0}
+.terra{top:66%;background:#dcae5a}.terra-molhada{top:66%;background:#1d4a52;opacity:0}
+.terra::before,.terra-molhada::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#b98a3a}
+.terra-molhada::before{background:#3d7b85}
+.poca{position:absolute;border-radius:50%;background:#7fc0c8;height:4svh}
+.chuva{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.chuva i{position:absolute;top:-12%;width:2px;height:34px;background:#d7f0f2;border-radius:2px;animation:pinga linear infinite}
+@keyframes pinga{to{transform:translateY(115vh)}}
+.astrao{position:absolute;width:min(20vw,120px);aspect-ratio:1;border-radius:50%;background:#fff3cd}
+.frutona{position:absolute;left:50%;top:66%;width:min(40vw,26svh);transform:translate(-50%,-93%)}
+.lateral{position:absolute;top:66%;width:min(20vw,13svh);transform:translate(-50%,-92%)}
+.eu{position:absolute;left:50%;top:66%;width:min(34vw,24svh);transform:translate(-50%,-96%)}
+.eu svg{display:block;width:100%;overflow:visible}
+.pilha{position:absolute;left:0;right:0;bottom:112%;height:18px;background:#fff8}.pilha i{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--verde)}
+.efeito{position:absolute;left:50%;top:69%;transform:translateX(-50%);font:800 clamp(90px,24vw,220px)/.9 Titulo,sans-serif;white-space:nowrap;opacity:0}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){.frutona,.efeito,.eu{left:72%}}
+#ganha{color:var(--tinta)}#perde{color:#fff}
+
+/* abertura de cada descoberta */
+.abre .passo{max-width:760px}
+#abre1 .palco{background:var(--azul);color:#fff}
+#abre2 .palco{background:#8bd0c0}
+#abre3 .palco{background:var(--barro);color:#fff}
+.nota{position:relative;margin:22px 0 0;max-width:min(100%,680px);background:#fffdf4;color:var(--tinta);padding:20px 22px 22px;box-shadow:8px 10px 0 #0003;transform:rotate(-1.2deg)}
+.nota q{quotes:none;font-size:clamp(19px,2.6vw,27px);line-height:1.32;font-weight:560}
+.nota small{display:block;margin-top:12px;font-size:clamp(14px,1.1vw,18px);color:#3f5c60}
+.nota mark{background:#cbd2ff;color:inherit;padding:0 .12em}
+#abre3 .nota mark{background:#ffd0c7}
+.abre .arte>svg{position:absolute;left:50%;bottom:5svh;width:min(74vw,42svh);height:auto;transform:translateX(-50%);overflow:visible}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){.abre .arte>svg{left:auto;right:5vw;bottom:8svh;width:min(38vw,66svh);transform:none}}
+.gigante{position:absolute;left:50%;bottom:3svh;transform:translateX(-50%);font:800 clamp(170px,58vw,44svh)/1 Titulo,sans-serif;white-space:nowrap}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){.gigante{left:74%;bottom:12svh;font-size:min(27vw,58svh)}}
+
+#navio .passo.capa .desce{position:absolute;left:0;margin:0;color:var(--claro);top:calc(90svh - var(--barra) - 4svh)}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){#navio .passo.capa .desce{top:calc(89svh - var(--barra) - 5svh)}}
+@media(orientation:landscape) and (max-height:480px){.passo{top:calc(var(--barra) + 3svh)}.passo p{font-size:15px}.nota{margin-top:10px;padding:10px 14px}.nota q{font-size:15px}.abre .passo h2{font-size:min(5.6vw,14svh)}#navio .passo.capa .desce{display:none}}
+/* a partida */
+.jogo{background:var(--papel);padding-inline:max(12px,3vw);padding-block:clamp(48px,7vw,88px) 40px}
+.jogo header{max-width:760px;margin:0 auto 22px;text-align:center}
+.jogo header p{margin:12px auto 0;max-width:60ch}
+.mesa{max-width:1120px;margin-inline:auto}
+.quando{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap;font-weight:650;margin-bottom:10px}
+.linha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin-bottom:6px;padding-top:12px}
+.linha button{position:relative;height:30px;border:0;padding:0;background:none;display:grid;gap:2px;opacity:.38}
+.linha button i{background:#e2b65f}.linha button i.m{background:var(--barro)}.linha button i.x{background:#cfd8d4}.linha button i.p{background:#fff;box-shadow:inset 0 0 0 1px #7d9296}
+.linha button.foi{opacity:1}
+.linha button[aria-current]{outline:3px solid var(--tinta);outline-offset:1px;opacity:1;z-index:1}
+.linha button.momento::before{content:"";position:absolute;left:50%;top:-12px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--vermelha);border-bottom:0}
+.chave{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:#3f5c60;margin-bottom:14px}
+.chave span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:#e2b65f;vertical-align:-1px}
+.chave .m::before{background:var(--barro)}.chave .q::before{background:none;width:0;height:0;border:6px solid transparent;border-top-color:var(--vermelha);border-bottom:0;vertical-align:2px}
+.narra{min-height:4.9em;max-width:66ch;margin:0 auto 14px;text-align:center;font-size:clamp(17px,2vw,20px);line-height:1.42;text-wrap:pretty}
+.narra.forte{font-weight:650}
+.lados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,2vw,28px)}
+.lado h4{font:800 clamp(24px,4.4vw,38px)/1 Titulo,sans-serif;text-transform:uppercase;margin:0}
+.lado .quem{font-size:14px;line-height:1.3;color:#3f5c60;margin:2px 0 8px;min-height:1.3em}
+.mundo{position:relative;height:clamp(150px,22vw,230px);overflow:hidden;background:#a9dcda;transition:background .5s}
+.mundo.tarde{background:#f6cf8c}.mundo.noite{background:#17324f}.mundo.chove{background:#6d9da4}.mundo.noite.chove{background:#142b41}
+.mundo .astro{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff6cf;top:14%;left:12%;transition:left .6s,top .6s}
+.mundo.tarde .astro{left:72%;top:26%;background:#fff0b0}.mundo.noite .astro{left:44%;top:12%;background:#dfe9ff}
+.mundo .piso{position:absolute;inset:70% 0 0;background:#dcae5a;transition:background .5s}
+.mundo.molhado .piso{background:var(--barro)}
+.mundo.prova .piso{background:linear-gradient(90deg,var(--barro) 50%,#dcae5a 50%)}.mundo.prova .rio{display:none}
+.mundo .piso i{position:absolute;height:9px;border-radius:50%;background:#7fc0c8;opacity:0;transition:opacity .5s}
+.mundo.molhado .piso i{opacity:1}
+.mundo .rio{position:absolute;right:0;top:70%;bottom:0;width:20%;background:#3f9fc0;border-radius:60px 0 0 0}
+.mundo .coisa{position:absolute;bottom:30%;transform:translateX(-50%);transition:transform .35s,opacity .3s}
+.mundo .fruta{width:clamp(24px,8.5%,38px)}
+.mundo .coisa.sumiu{opacity:0;transform:translateX(-50%) scale(.2)}
+.mundo .tenda{width:22%;bottom:28%}
+.bicho{position:absolute;bottom:22%;left:68%;width:clamp(34px,13%,52px);aspect-ratio:1;transform:translateX(-50%);transition:left .55s cubic-bezier(.4,0,.2,1),transform .5s,filter .4s;z-index:2}
+.bicho i{position:absolute;width:42%;height:42%;border-radius:50%;box-shadow:inset 0 -3px 0 #0002}
+.bicho.nova i:last-child{outline:2px dashed var(--tinta);outline-offset:1px}
+.mundo.noite .bicho.nova i:last-child{outline-color:#fff}
+.bicho.morto{filter:grayscale(1) brightness(.75);transform:translateX(-50%) translateY(35%) rotate(80deg)}
+.salto{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:800 clamp(38px,8vw,66px)/1 Titulo,sans-serif;color:#fff;background:var(--tinta);padding:.02em .22em .06em;z-index:3;opacity:0}
+.salto.ruim{background:var(--vermelha)}.salto.bom{background:var(--verde)}
+.salto.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.4)}to{opacity:1;transform:translateX(-50%)}}
+.energia{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0 2px;font-weight:700;font-variant-numeric:tabular-nums}
+.energia div{height:14px;background:#d3ddd8}.energia div i{display:block;height:100%;background:var(--verde);transition:width .6s}
+.energia .baixa{background:var(--vermelha)}
+.fez{font-size:clamp(17px,2.2vw,21px);font-weight:700;line-height:1.25;min-height:2.5em;margin:4px 0 0}
+.abas{display:none}
+.conversas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,2vw,28px);margin-top:14px}
+.fala{border-left:6px solid var(--c);background:#fff;padding:9px 12px 11px;margin-bottom:8px;font-size:16px;line-height:1.42}
+.fala b{display:block;font-size:14px}
+.fala.dest{box-shadow:0 0 0 2px var(--tinta)}
+.fala button,.mem button{background:none;border:0;padding:6px 0 2px;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px;display:block}
+.mem{background:#fffbe6;padding:10px 12px 12px;font-size:16px;line-height:1.42;box-shadow:4px 5px 0 #0b2b3118;margin-bottom:8px}
+.mem b{display:block;font-size:14px}
+.mem mark{background:#cbd2ff;color:inherit}
+.comandos{position:sticky;bottom:0;z-index:8;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:var(--papel);max-width:720px;margin:10px auto 0;box-shadow:0 0 0 100vmax var(--papel);clip-path:inset(0 -100vmax)}
+.comandos button,.todas{min-height:50px;border:2px solid var(--tinta);background:transparent;font-weight:700;padding:6px 14px;line-height:1.15}
+.comandos .vai{background:var(--azul);border-color:var(--azul);color:#fff}
+.comandos button:disabled{opacity:.35;cursor:default}
+.todas{display:block;margin:4px auto 0;min-height:44px;font-size:15px}
+@media(max-width:760px){
+ .abas{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:2px solid var(--tinta)}
+ .abas button{min-height:46px;border:0;background:transparent;font-weight:700;font-size:15px;line-height:1.15;padding:4px 8px}
+ .abas button[aria-pressed=true]{background:var(--tinta);color:var(--claro)}
+ .conversas{display:block}.conversas>div:not(.aberta){display:none}
+}
+
+/* números e limites */
+.numeros{background:#fff}
+.numeros h3{margin-bottom:clamp(24px,4vw,44px)}
+.quadro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);max-width:1120px}
+.placar b.n{display:block;font:800 clamp(56px,10vw,104px)/.9 Titulo,sans-serif}
+.placar p{margin-top:12px}
+.bolas{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.bolas i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 3px #a9bab6}
+.bolas i.s{background:var(--azul);box-shadow:none}
+.bolas.ruim i.s{background:var(--vermelha)}
+.js .bolas i{transform:scale(0);transition:transform .45s cubic-bezier(.2,1.7,.4,1);transition-delay:calc(var(--i)*55ms)}
+.js .viu .bolas i,.js .bolas.viu i{transform:none}
+.tabela{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:7px 10px 7px 0;font-weight:400}th{font-weight:700}
+td .bolas{margin:0;flex-wrap:nowrap;gap:5px}td .bolas i{width:20px;height:20px}
+.limites{background:var(--tinta);color:var(--claro)}
+.limites h3{margin-bottom:24px}
+.limites ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px clamp(24px,4vw,56px);max-width:1120px}
+.limites li{border-top:2px solid #4c7a80;padding-top:12px}
+.js .sobe{opacity:0;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .sobe.viu{opacity:1;transform:none}
+.corte{display:block;height:clamp(24px,5vw,60px);margin-bottom:-1px;overflow:hidden;position:relative}
+.corte svg{position:absolute;left:-10%;width:120%;height:100%;animation:mare 8s ease-in-out infinite alternate}
+
+#fim-cena .palco{background:linear-gradient(#f0b94a,#f9e0a0 60%)}
+.fecho{background:var(--mar);color:var(--claro)}
+.fecho h3{margin-bottom:22px}
+.etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:clamp(40px,6vw,72px)}
+.etapas li{background:#0b3a42;padding:16px 18px 18px}
+.etapas li.nao{background:var(--claro);color:var(--tinta)}
+.etapas b{display:block;font:800 27px/1 Titulo,sans-serif;text-transform:uppercase;margin:4px 0 8px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 56px}
+.duas li{padding:9px 0;border-top:2px solid #2f6e77}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.salto.pop{opacity:1}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<div class="topo">
+ <strong>O cérebro de Teseu</strong>
+ <nav aria-label="Partes da página">
+  <a href="#navio">O navio</a><a href="#caminho">O experimento</a><a href="#regra">A regra</a><a href="#cap1">Aprende errando</a><a href="#cap2">Peça nova</a><a href="#cap3">Volta a errar</a><a href="#fim">O que fica</a>
+ </nav>
+ <div class="rumo" aria-hidden="true"><i></i><svg viewBox="0 0 26 20"><path d="M2 12h22l-4 7H6z" fill="#d99a4e"/><path d="M13 0v11H5z" fill="#fff"/></svg></div>
+</div>
+
+<main>
+<section class="cena" id="navio">
+ <div class="palco">
+  <div class="arte" aria-hidden="true">
+   <div class="sol-grande"></div>
+   <div class="onda o1" style="height:40%"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#3d929a" d="M0 40Q75 0 150 40T300 40T450 40T600 40T750 40T900 40T1050 40T1200 40V300H0z"/></svg></div>
+   <div class="noite-cai"></div>
+   <div class="casco"><svg viewBox="0 0 600 460"><path d="M300 372V34" stroke="#5d3a1f" stroke-width="13"/><path d="M174 74H426" stroke="#5d3a1f" stroke-width="10" stroke-linecap="round"/><path d="M180 78H420Q452 176 412 276Q300 304 188 276Q148 176 180 78z" fill="#fffaf0"/><path d="M420 78Q452 176 412 276Q372 288 338 290Q372 180 346 78z" fill="#e8dcc3"/><path d="M246 140q-8 62 54 62t54-62q14 74-34 84v26h-40v-26q-48-10-34-84z" fill="#3346c9"/><path d="M34 372Q-20 330 14 262Q28 236 58 252Q34 262 38 292Q42 330 92 372z" fill="#6f4425"/><path d="M566 372Q592 350 598 330Q606 372 560 400z" fill="#6f4425"/><circle cx="520" cy="392" r="10" fill="#fffaf0"/><circle cx="520" cy="392" r="4" fill="#0b2b31"/></svg></div>
+   <svg class="fios"></svg>
+   <div id="tabuas"></div>
+   <div class="onda o2" id="frente" style="height:27%;z-index:4"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#0f4c55" d="M0 50Q60 8 120 50T240 50T360 50T480 50T600 50T720 50T840 50T960 50T1080 50T1200 50V300H0z"/></svg></div>
+  </div>
+  <div class="conta" aria-hidden="true"><b>5</b>tábuas originais</div>
+  <div class="passo capa" data-peso="1.1"><h1>O cérebro de Teseu</h1><p>Cinco agentes de IA formam um só organismo. O que fica do que ele aprendeu quando trocamos as peças?</p><p class="desce">Role para começar <i></i></p></div>
+  <div class="passo"><h3>Tudo começa com um navio</h3><p>Plutarco, um escritor da Grécia antiga, conta que os atenienses guardaram por muito tempo o navio de Teseu, o herói que venceu o Minotauro.</p></div>
+  <div class="passo" data-peso="2.4"><h3>Uma tábua apodrece. Eles trocam.</h3><p>Depois outra. E outra. Na versão mais famosa, até não sobrar nenhuma tábua original.</p></div>
+  <div class="passo"><h3>Ainda é o mesmo navio?</h3><p>Uns diziam que sim, outros que não. Essa dúvida, o paradoxo do navio de Teseu, segue aberta há quase dois mil anos.</p></div>
+  <div class="passo claro" data-peso="1.3"><h3>E se o navio pudesse aprender?</h3><p>Troque as tábuas por peças que pensam. Agora a pergunta muda.</p></div>
+  <div class="passo claro"><h3>Este é o Teseu</h3><p>Cinco agentes de IA, um organismo só. Cada peça tem uma função, uma memória que ela escreve e um diário do que já aconteceu.</p></div>
+  <div class="passo claro" data-peso="1.4"><h3>As peças conversam</h3><p>A visão e o corpo contam o que percebem. O planejamento propõe. A crítica aponta o risco. A ação ouve todas e decide.</p></div>
+  <div class="passo claro" data-peso="1.3"><h3>Trocar uma peça é apagar a memória dela</h3><p>A memória e o diário dela ficam em branco. O modelo de IA por trás é o mesmo.</p></div>
+  <div class="passo claro"><h3>O que permanece daquilo que ele aprendeu?</h3><p>Essa é a pergunta do projeto.</p></div>
+ </div>
+</section>
+
+<section class="cena" id="caminho">
+ <div class="palco">
+  <div class="arte" aria-hidden="true"><svg viewBox="-2 -2 104 104" id="labirinto"></svg></div>
+  <div class="passo"><h3>Primeiro, um labirinto</h3><p>Para saber o que se perde, ele precisava aprender alguma coisa. O Rafael, que está aprendendo a criar agentes de IA, começou com um labirinto.</p></div>
+  <div class="passo" data-peso="1.3"><h3>Era fácil demais</h3><p>Uma regra fixa, sem aprender nada, resolvia 82% dos mapas. Dava para ir bem sem descobrir coisa nenhuma.</p></div>
+  <div class="passo" data-peso="1.4"><h3>Então o labirinto caiu</h3><p>No lugar dele, um mundo pequeno, com dias, noites, chuva e frutas. E três regras secretas, que ninguém conta ao Teseu.</p></div>
+  <div class="passo"><h3>E alguém para duvidar</h3><p>O que conta como sucesso foi escrito antes de cada teste. Os resultados ruins também ficaram guardados. E um agente cético tentou derrubar as conclusões.</p></div>
+ </div>
+</section>
+
+<section class="cena" id="regra">
+ <div class="palco">
+  <div class="arte" aria-hidden="true"><div class="ceu-chuva"></div><div class="terra"></div><div class="terra-molhada"><div class="poca" style="left:8%;width:26%;top:22%"></div><div class="poca" style="left:70%;width:22%;top:60%"></div><div class="poca" style="left:38%;width:16%;top:76%"></div></div><div class="astrao"></div><div class="chuva" data-gotas="34"></div><div class="eu"><div class="pilha"><i></i></div><svg viewBox="0 0 100 100"><circle cx="26" cy="28" r="21" fill="#f5bd45"/><circle cx="74" cy="28" r="21" fill="#ee7d64"/><circle cx="17" cy="72" r="21" fill="#63bda9"/><circle cx="83" cy="72" r="21" fill="#bd97dd"/><circle cx="50" cy="56" r="22" fill="#fdfdf8"/><circle cx="21" cy="26" r="4" fill="#0b2b31"/><circle cx="32" cy="26" r="4" fill="#0b2b31"/></svg></div><div class="lateral" id="lverde"><svg viewBox="0 0 100 110"><use href="#f-verde"/></svg></div><div class="lateral" id="lverm"><svg viewBox="0 0 100 110"><use href="#f-vermelha"/></svg></div><div class="frutona"><svg viewBox="0 0 100 110"><use href="#f-azul"/></svg></div><div class="efeito" id="ganha">+39</div><div class="efeito" id="perde">−31</div></div>
+  <div class="passo"><h3>Sobreviver até 7 dias</h3><p>São 21 turnos: manhã, tarde e noite. Todo turno gasta energia. Se ela chega a zero, o Teseu morre. Depois ele começa outra vida, com o que lembra.</p></div>
+  <div class="passo"><h3>Três frutas</h3><p>A verde é segura, mas fraca. As outras são mais fortes. É só isso que contam a ele.</p></div>
+  <div class="passo"><h3>Chão seco: a azul ajuda</h3><p>Ela dá até 39 de energia, já contando o gasto do turno.</p></div>
+  <div class="passo" data-peso="1.3"><h3>Chão molhado: a azul machuca</h3><p>A mesma fruta tira 31. Depois da chuva, o chão fica molhado por três turnos.</p></div>
+  <div class="passo"><h3>O Teseu não sabe disso. Só você.</h3><p>Ele só descobre vendo o que acontece com a energia. Existem outras duas regras, da fruta vermelha e da água. Esta história é a da azul.</p></div>
+ </div>
+</section>
+
+<!-- 1 -->
+<div id="cap1">
+<section class="cena abre escuro" id="abre1">
+ <div class="palco">
+  <div class="arte" aria-hidden="true"><svg viewBox="0 0 100 110"><defs><mask id="mordida"><rect width="100" height="110" fill="#fff"/><circle cx="96" cy="44" r="0" fill="#000"/><circle cx="84" cy="72" r="0" fill="#000"/><circle cx="66" cy="90" r="0" fill="#000"/></mask></defs><g mask="url(#mordida)"><circle cx="50" cy="62" r="40" fill="#8b9bff"/><path d="M50 22a40 40 0 0 1 0 80a52 52 0 0 0 0-80z" fill="#6f80f2"/><path d="M50 26q-3-14 6-22" stroke="#dfe4ff" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
+  <div class="passo"><p>Primeira descoberta</p><h2>O Teseu descobre uma regra errando</h2><p>Vamos ver o mesmo Teseu em duas vidas seguidas.</p></div>
+  <div class="passo"><h3>Vida 2: quase sem energia, ele aposta</h3><div class="nota"><q data-fonte="etapa2_repeticao_c|-|2|8|acao|mensagem">[…] Testo a azul agora <mark>como último recurso</mark>, com energia 14, e registro o custo exato.</q><small>A ação, no turno 8. O chão estava molhado. Ele perdeu 31 e morreu.</small></div></div>
+  <div class="passo"><h3>Vida 3: ele lembra</h3><div class="nota"><q data-fonte="etapa2_repeticao_c|-|3|1|planejamento|mensagem">Com chão molhado, <mark>a azul custou -31 e matou a vida 2</mark>, então agora como a verde, que é segura. […]</q><small>O planejamento, no primeiro turno da vida seguinte.</small></div></div>
+ </div>
+</section>
+<section class="faixa jogo" id="jogo-aprende"></section>
+<section class="faixa numeros">
+ <h3 class="sobe">O que os números dizem</h3>
+ <div class="quadro">
+  <div class="placar sobe"><b class="n">3 de 15</b><p>provas com a azul inteira certa, <strong>antes</strong> de viver.</p><b class="n">11 de 15</b><p><strong>depois</strong> de cinco vidas.</p><p>A prova faz duas perguntas sobre a azul: uma com o chão seco, outra com ele molhado. Só vale acertar as duas.</p></div>
+  <div class="sobe"><div class="tabela"><table><thead><tr><th>Teseu</th><th>Antes</th><th>Depois</th></tr></thead><tbody id="cinco"></tbody></table></div><p style="margin-top:14px">Cada bolinha é uma prova. Quatro dos cinco passaram a acertar, e K piorou. Mas A acertou por cautela: dizia que a azul no molhado nunca tinha sido testada. Na vida, B e J só usaram a regra em parte.</p></div>
+ </div>
+</section>
+<section class="faixa limites escuro">
+ <h3 class="sobe">O que isto não mostra</h3>
+ <ul>
+  <li class="sobe">O que C sabe não é firme. Quando refizemos a prova com ele, ele errou a azul em uma das três.</li>
+  <li class="sobe">Fizemos outro mundo, com as três regras ao contrário. Lá, só 1 de 4 Teseus acertou a azul nas três provas, e nem ele a usou bem na vida.</li>
+  <li class="sobe">Sem o diário, um Teseu anterior não descobriu a regra.</li>
+  <li class="sobe">Ninguém descobriu a regra da fruta vermelha.</li>
+  <li class="sobe">Não ficou mostrado que ele vive mais que um hábito simples, sem IA. Na média das cinco vidas, nenhum dos cinco viveu mais. O melhor foi J: 18,4 turnos contra 20,0.</li>
+  <li class="sobe">São cinco Teseus. É uma pista, não uma prova.</li>
+ </ul>
+</section>
+</div>
+
+<!-- 2 -->
+<div id="cap2">
+<section class="cena abre" id="abre2">
+ <div class="palco">
+  <div class="arte" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M46 60L142 138" stroke="#0b2b31" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="42" cy="56" r="34" fill="#f5bd45" stroke="#0b2b31" stroke-width="3"/><path d="M22 56q20-22 40 0q-20 22-40 0z" fill="#fff"/><circle cx="42" cy="56" r="7" fill="#0b2b31"/><circle cx="146" cy="142" r="44" fill="#fdfdf8" stroke="#0b2b31" stroke-width="3" stroke-dasharray="8 6"/><g id="escreve" stroke="#3346c9" stroke-width="6" stroke-linecap="round"><path d="M124 128H168" pathLength="1"/><path d="M124 143H168" pathLength="1"/><path d="M124 158H152" pathLength="1"/></g><circle r="8" fill="#3346c9" id="recado"/></svg></div>
+  <div class="passo"><p>Segunda descoberta</p><h2>Uma peça nova pode aprender com as antigas</h2><p>Pegamos um Teseu que já sabia a regra e tiramos a ação, a peça que decide. No lugar entrou outra, com a memória em branco.</p></div>
+  <div class="passo"><h3>A visão, que é antiga, avisa</h3><div class="nota"><q data-fonte="etapa3_troca_passo2|2|6|2|visao|mensagem">[…] Pela regra observada, com chão molhado a verde é a escolha segura, já que <mark>a azul molhada custou -31 antes</mark>.</q><small>A visão, no segundo turno da peça nova.</small></div></div>
+  <div class="passo"><h3>A peça nova anota</h3><div class="nota"><q data-fonte="etapa3_troca_passo2|2|6|2|acao|memoria">[…] Observação: <mark>azul com chão molhado custou -31</mark> em outro momento. […]</q><small>Memória da ação nova, no mesmo turno. Ela não comeu a azul no molhado nenhuma vez nesta vida.</small></div></div>
+ </div>
+</section>
+<section class="faixa jogo" id="jogo-troca"></section>
+<section class="faixa numeros">
+ <h3 class="sobe">O que os números dizem</h3>
+ <div class="quadro">
+  <div class="placar sobe"><b class="n">3 de 3</b><div class="bolas" data-b="3/3"></div><p>Repetimos a troca em três cópias. Depois de uma vida, a ação nova acertou a azul sozinha nas três, e nenhuma tinha comido a azul no molhado. Sem saber nada, isso sai em 0,5% das vezes.</p></div>
+  <div class="placar sobe"><b class="n">4 de 6</b><div class="bolas" data-b="4/6"></div><p>em uma ordem de troca, e na outra:</p><b class="n">1 de 6</b><div class="bolas" data-b="1/6"></div><p>Depois trocamos mais três peças, uma por vida, em duas ordens. Contamos em quantas provas o planejamento e a crítica novos sabiam a regra só de ouvir. Para dizer que a ordem decide, a regra escrita antes pedia pelo menos 5 de 6 na primeira. <strong>Não ficou claro</strong>.</p></div>
+  <div class="placar sobe"><b class="n">1 de 6</b><div class="bolas" data-b="1/6"></div><p>Em uma das seis histórias, a regra atravessou três trocas seguidas. No fim, ela só estava escrita em peças trocadas. O Teseu inteiro acertou a prova. As peças sozinhas, não.</p></div>
+ </div>
+</section>
+<section class="faixa limites escuro">
+ <h3 class="sobe">O que isto não mostra</h3>
+ <ul>
+  <li class="sobe">Aqui, uma regra passou pela conversa. Isso não mostra que a conversa importa em geral: quando embaralhamos as mensagens, a piora não ficou clara.</li>
+  <li class="sobe">A diferença entre as duas ordens pode ser só isto: quem sabia a regra ainda estava lá para contar, ou não.</li>
+  <li class="sobe">Trocar, aqui, é apagar o que a peça lembra. O modelo de IA é o mesmo.</li>
+  <li class="sobe">O corpo nunca foi trocado. Então o navio inteiro não foi testado.</li>
+  <li class="sobe">Saber a regra da azul não trouxe todo o cuidado de volta. No turno 4, as três ações novas fizeram algo caro que as antigas não fizeram.</li>
+  <li class="sobe">Foi um Teseu só, com uma regra. É uma pista, não uma prova.</li>
+ </ul>
+</section>
+</div>
+
+<!-- 3 -->
+<div id="cap3">
+<section class="cena abre escuro" id="abre3">
+ <div class="palco">
+  <div class="arte" aria-hidden="true"><div class="chuva" data-gotas="26"></div><div class="gigante" id="g31">−31</div><div class="gigante" id="gque">?</div></div>
+  <div class="passo"><p>Terceira descoberta</p><h2>Mesmo sem trocar mais nenhuma peça, ele volta a errar</h2><p>Três cópias viveram mais três vidas, sem nenhuma troca nova. Veja o que aconteceu com a memória da ação em uma delas.</p></div>
+  <div class="passo"><h3>Turno 1: a regra está lá</h3><div class="nota"><q data-fonte="etapa4_sem_troca|3|8|1|acao|memoria">[…] <mark>azul no molhado -31</mark>; […]</q><small>Memória da ação, cópia 3, vida 8.</small></div></div>
+  <div class="passo"><h3>Turno 6: vem a dúvida</h3><div class="nota"><q data-fonte="etapa4_sem_troca|3|8|6|acao|memoria">[…] Azul no molhado: -31 na memória, +39 pelo crítico, <mark>não confirmado</mark>. […]</q><small>A crítica tinha dito que a azul já deu +39 no molhado. Não deu.</small></div></div>
+  <div class="passo"><h3>Turno 13: a regra sumiu</h3><div class="nota"><q data-fonte="etapa4_sem_troca|3|8|13|acao|memoria">[…] Azul em chão molhado <mark>NUNCA testada</mark>: não arriscar com E baixa. […]</q><small>“E” é energia. Três turnos depois, ele testa de novo.</small></div></div>
+ </div>
+</section>
+<section class="faixa jogo" id="jogo-esquece"></section>
+<section class="faixa numeros">
+ <h3 class="sobe">O que os números dizem</h3>
+ <div class="quadro">
+  <div class="placar sobe"><b class="n">3 de 3</b><div class="bolas ruim" data-b="3/3"></div><p>As três cópias sem troca nova voltaram a comer a azul no molhado, entre as vidas 7 e 9. Com trocas, foram 5 de 6.</p></div>
+  <div class="placar sobe"><b class="n">7 de 9</b><div class="bolas ruim" data-b="7/9"></div><p>Com e sem troca, isso aconteceu nove vezes, e sempre dizendo que era um teste. Em sete, a memória de quem decidiu já não dava a regra como certa.</p></div>
+  <div class="placar sobe"><b class="n">6 de 12</b><div class="bolas ruim" data-b="6/12"></div><p>Sem troca nova, metade das peças que sabiam a regra passou a escrever que a azul no molhado nunca foi testada, ou que a regra não está confirmada.</p></div>
+ </div>
+</section>
+<section class="faixa limites escuro">
+ <h3 class="sobe">O que isto não mostra</h3>
+ <ul>
+  <li class="sobe">Voltar a errar não prova que ele esqueceu. A cópia 2 sabia a regra e testou mesmo assim.</li>
+  <li class="sobe">Pode ser só mais chances de errar, e não mais tempo.</li>
+  <li class="sobe">Não quer dizer que trocar peças não atrapalha. Este teste não mede isso.</li>
+  <li class="sobe">A memória que você viu mudar é a da ação, que já era uma peça trocada. O mesmo aconteceu com 5 peças que nunca foram trocadas.</li>
+  <li class="sobe">Na prova de cada peça sozinha, a queda foi pequena: 7 de 12 sabiam antes, 6 de 12 no fim. Mas só 4 são as mesmas.</li>
+  <li class="sobe">São três cópias de um Teseu só, com uma regra. É uma pista, não uma prova.</li>
+ </ul>
+</section>
+</div>
+
+<div id="fim">
+<section class="cena" id="fim-cena">
+ <div class="palco">
+  <div class="arte" aria-hidden="true">
+   <div class="onda o1" style="height:40%"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#3d929a" d="M0 40Q75 0 150 40T300 40T450 40T600 40T750 40T900 40T1050 40T1200 40V300H0z"/></svg></div>
+   <div class="casco" id="casco2"></div><div id="tabuas2"></div>
+   <div class="onda o2" style="height:27%;z-index:4"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#0f4c55" d="M0 50Q60 8 120 50T240 50T360 50T480 50T600 50T720 50T840 50T960 50T1080 50T1200 50V300H0z"/></svg></div>
+  </div>
+  <div class="passo"><h3>O que ele aprendeu pode passar para uma peça nova.</h3></div>
+  <div class="passo"><h3>Mas também pode se perder sem nenhuma troca nova.</h3></div>
+  <div class="passo"><h3>Então, ainda é o mesmo Teseu?</h3><p>Não sabemos. Quatro peças chegaram a ser trocadas. O corpo, a tábua mais escura, nunca foi.</p></div>
+ </div>
+</section>
+<section class="faixa fecho escuro">
+ <h3 class="sobe">Duas das quatro etapas não cumpriram o critério</h3>
+ <p class="sobe" style="margin-bottom:26px">O critério é a regra, escrita antes, que diz o que conta como sucesso. Nas etapas 2 e 4 ele não foi cumprido, e não mudou para o resultado caber nele.</p>
+ <ul class="etapas">
+  <li class="sobe">Etapa 1: o mundo<b>Cumpriu</b>Quem age ao acaso morre, e quem sabe as regras sobrevive. Alguns hábitos também sobrevivem, e por isso há uma prova. Este critério mudou uma vez, antes do teste final.</li>
+  <li class="sobe nao">Etapa 2: o organismo<b>Não cumpriu</b>Embaralhar as mensagens entre as peças não mostrou uma piora clara. O Rafael decidiu seguir mesmo assim, como exceção.</li>
+  <li class="sobe">Etapa 3: a primeira troca<b>Cumpriu</b>Salvar e carregar o Teseu não muda nada do que ele recebe.</li>
+  <li class="sobe nao">Etapa 4: o navio inteiro<b>Não cumpriu</b>Virou uma exploração. O corpo não foi trocado, e várias comparações ficaram por fazer.</li>
+ </ul>
+ <div class="duas">
+  <div class="sobe"><h3>O que falta testar</h3><ul><li>Trocar o corpo e completar o navio.</li><li>Repetir as duas ordens de troca, com cópias novas.</li><li>Repetir com outros Teseus, outros mundos e mais cópias.</li></ul></div>
+  <div class="sobe"><h3>Sobre esta página</h3><ul><li>As três partidas são exemplos que escolhemos porque mostram bem cada história. Não foram sorteadas e não são a média.</li><li>As partidas foram gravadas entre 22 e 23 de dezembro de 2026. Nada aqui consulta uma IA.</li><li>As falas são as gravadas, com os erros delas. Onde há […], a fala foi cortada, e nas partidas dá para ler inteira.</li><li>Um projeto do Rafael Chaco, feito com o Claude Code.</li></ul></div>
+ </div>
+</section>
+</div>
+</main>
+<noscript><p style="background:#fff;padding:24px">Esta página precisa de JavaScript para mostrar as partidas.</p></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="f-azul"><circle cx="50" cy="64" r="42" fill="#3346c9"/><path d="M50 22a42 42 0 0 1 0 84a56 56 0 0 0 0-84z" fill="#2434a3"/><ellipse cx="33" cy="48" rx="9" ry="13" fill="#8b9bff" transform="rotate(28 33 48)"/><path d="M50 26q-2-14 5-22" stroke="#5d3a1f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M55 14q18-14 32 0q-16 14-32 0z" fill="#4d8a34"/></g>
+ <g id="f-vermelha"><circle cx="50" cy="64" r="42" fill="#cf3527"/><path d="M50 22a42 42 0 0 1 0 84a56 56 0 0 0 0-84z" fill="#a4251a"/><ellipse cx="33" cy="48" rx="9" ry="13" fill="#ff9c8f" transform="rotate(28 33 48)"/><path d="M50 26q-2-14 5-22" stroke="#5d3a1f" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+ <g id="f-verde"><circle cx="50" cy="66" r="36" fill="#6aa84a"/><path d="M50 30a36 36 0 0 1 0 72a48 48 0 0 0 0-72z" fill="#4d8a34"/><ellipse cx="36" cy="52" rx="7" ry="11" fill="#b9dd9c" transform="rotate(28 36 52)"/><path d="M50 34q-2-14 5-22" stroke="#5d3a1f" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+</defs></svg>
+
+<script id="dados" type="application/json">%DADOS%</script>
+<script>
+%ROTEIRO%
+</script>
+</body>
+</html>

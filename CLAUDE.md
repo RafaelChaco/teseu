@@ -28,6 +28,7 @@ Leia o `ROADMAP.md` antes de começar. Ele diz a etapa atual, o critério de pro
 ```bash
 python3 -m pytest                                          # testes
 python3 -m mundo.relatorio --sementes 1-1000 --nome teste  # relatório
+python3 site/gerar.py                                       # refaz o site
 ```
 
 O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
@@ -46,4 +47,5 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `organismo/ordens.py`: as duas ordens de troca e a cadeira da ação, que prova uma parte sozinha
 - `organismo/sem_troca.py`: a última rodada, com cópias sem troca, e a lista de quem escreveu "nunca testada"
 - `plank/`: salvar, carregar, trocar e comparar Teseus
+- `site/`: a página da etapa 5. O texto está em `modelo.html`, as partidas e a animação em `roteiro.js`, e `gerar.py` junta tudo com as falas gravadas em `index.html` (não edite este à mão). As perguntas para a pessoa de fora estão em `perguntas.md`, e a revisão do cético, em `cetico.md`
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
