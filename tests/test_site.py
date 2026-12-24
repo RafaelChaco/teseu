@@ -85,6 +85,22 @@ def test_numeros_da_primeira_descoberta(dados, texto):
     assert "3 de 15" in texto and "11 de 15" in texto
 
 
+def test_ninguem_viveu_mais_que_o_habito(texto):
+    medias = {nome: sum(v["turnos"] if isinstance(v["turnos"], int) else len(v["turnos"])
+                        for v in gerar.resumo(pasta)["vidas"]) / 5
+              for nome, pasta in gerar.CINCO.items()}
+    assert max(medias, key=medias.get) == "J" and medias["J"] == 18.4
+    assert "18,4 turnos contra 20,0" in texto and "21,0" not in texto
+
+
+def test_limites_que_o_cetico_cobrou(texto):
+    for limite in ("quando embaralhamos as mensagens, a piora não ficou clara",
+                   "exemplos que escolhemos", "já era uma peça trocada",
+                   "decidiu seguir mesmo assim, como exceção", "O que C sabe não é firme",
+                   "A acertou por cautela", "um diário do que já aconteceu"):
+        assert limite in texto, limite
+
+
 def test_numeros_da_segunda_descoberta():
     troca = gerar.resumo("etapa3_troca_passo2")
     assert troca["provas_com_a_azul_certa"] == 3
@@ -99,6 +115,8 @@ def test_numeros_da_terceira_descoberta():
     comeram = {k[:2] for k, p in gerar.resumo("etapa4_ordens_passo2")["pedacos"].items()
                if k.endswith("-vida") and p["tentativas"]["azul"]["molhado"]["comeu"]}
     assert len(comeram) == 5
+    sabiam = gerar.resumo("etapa4_sem_troca")["resultado"]["partes_que_sabiam"]
+    assert sabiam == {"antes": 7, "fim": 6}
 
 
 def test_nao_diz_o_que_nao_foi_mostrado(texto):

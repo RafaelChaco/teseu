@@ -4,33 +4,42 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 5, ainda não começada. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
+**Etapa atual:** 5, em andamento. O site está pronto, mas ainda não passou pelo teste com uma pessoa de fora. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
 
 ## Próximo passo
 
-**Começar a etapa 5 (site, vídeo e texto), em uma conversa nova.** Não há mais rodadas do experimento. A etapa 5 usa só o que já está gravado em `resultados/`.
+**Continuar a etapa 5, em uma conversa nova.** Não há mais rodadas do experimento. A etapa 5 usa só o que já está gravado em `resultados/`. Nada sai do GitHub sem o OK do Rafael.
+
+**O que falta, nesta ordem:**
+
+1. **Teste com uma pessoa de fora.** O Rafael manda o arquivo `site/index.html` e faz as 3 perguntas de `site/perguntas.md`, onde já está escrito o que conta como "entendeu". A resposta vai para esse mesmo arquivo. Se a pessoa não entender, mudamos o site, não a regra.
+2. **Plank documentado** para outra pessoa usar.
+3. **Vídeo curto.**
+4. **Texto final e LinkedIn.**
+
+**O site:** `site/index.html` é um arquivo só, abre sem internet e não consulta IA. Para mudar, edite `site/modelo.html` (textos e desenho) ou `site/roteiro.js` (animação, partidas e comentários dos turnos) e rode `python3 site/gerar.py`. As falas vêm de `resultados/`, e o programa para se uma citação não existir ou se um corte não estiver marcado. O cético revisou o texto antes das últimas correções (`site/cetico.md`).
 
 **O que ela precisa saber: as 3 descobertas mais fortes, na ordem da história.** Todas são sobre a regra da fruta azul, e todas são pistas, não provas.
 
 **1. O Teseu descobre uma regra do mundo errando.** Com diário, no mundo invertido, ele come a azul, perde 31 e aprende que ela faz mal com o chão molhado.
 
 - *Números:* cinco Teseus (A, B, C, J e K) viveram 5 vidas cada. Nas provas depois das vidas, acertaram a azul inteira em 11 de 15; antes de viver, em 3 de 15. Quatro dos cinco passaram a acertar nas provas; K não. Na vida, B e J só usaram a regra em parte.
-- *Limites:* no mundo normal, só 1 de 4 (D) acertou a azul nas provas, e nem ele a usou bem na vida. Ninguém descobriu a regra da vermelha. Viver mais que um hábito simples sem IA não ficou mostrado: desses cinco, só J passou, por pouco (21,0 turnos contra 20,0). A etapa 2 não cumpriu o critério: embaralhar as mensagens não mostrou piora clara.
+- *Limites:* no mundo normal, só 1 de 4 (D) acertou a azul nas provas, e nem ele a usou bem na vida. Ninguém descobriu a regra da vermelha. Viver mais que um hábito simples sem IA não ficou mostrado: na média das cinco vidas, nenhum dos cinco viveu mais (o melhor foi J, 18,4 turnos contra 20,0). A acertou 2 provas por cautela, C errou uma das três na prova refeita e K piorou. A etapa 2 não cumpriu o critério: embaralhar as mensagens não mostrou piora clara.
 - *Onde:* `etapa2_repeticao_analise.md`, `etapa2_completo_veredito.md` e `etapa2_normal_analise.md`.
 
 **2. Uma peça nova pode aprender com as antigas, sem errar ela mesma.** Trocamos a parte que decide por uma em branco. Depois de uma vida ouvindo as outras, ela sabia a regra sozinha.
 
 - *Números:* a ação nova acertou em 3 de 3 cópias, sem nenhuma comer a azul no molhado. Sem saber nada, isso sai em 0,5% das vezes. Na ordem A, o planejamento novo também aprendeu ouvindo, em 3 de 3. Em 1 das 6 histórias (A, cópia 2), a regra atravessou três trocas e, no fim, só estava em peças trocadas.
-- *Limites:* só passa se quem sabe ainda está lá para contar. Se a ordem das trocas decide, **não ficou claro**: 4 de 6 na A e 1 de 6 na B. "Trocar" é apagar o que a parte lembra; o modelo de IA é o mesmo. O corpo nunca foi trocado, então o navio inteiro não foi testado.
+- *Limites:* a etapa 2 não mostrou que a conversa importa em geral. A diferença entre as ordens pode ser só se quem sabia ainda estava lá para contar. Se a ordem das trocas decide, **não ficou claro**: 4 de 6 na A e 1 de 6 na B. "Trocar" é apagar o que a parte lembra; o modelo de IA é o mesmo. O corpo nunca foi trocado, então o navio inteiro não foi testado.
 - *Onde:* `etapa3_troca_analise.md` e `etapa4_ordens_analise.md`.
 
 **3. Nem precisa trocar peça: com o tempo, ele volta a errar sozinho.** Muitas partes passam a escrever que a azul no molhado "nunca foi testada". Aí o Teseu testa de novo, e perde 31 de novo.
 
 - *Números:* sem nenhuma troca nova, 3 de 3 cópias comeram a azul no molhado nas vidas 7 a 9 (com trocas, 5 de 6). Nas 9 vezes em que isso aconteceu, com e sem troca, foi de propósito, como teste. Em 7 das 9, a memória de quem decidiu já não tinha a regra. Sem troca, 6 das 12 partes que sabiam passaram a escrever "nunca testada" ou "não confirmada".
-- *Limites:* são 3 cópias de um Teseu, com uma regra. Voltar a errar não prova esquecimento: a cópia 2 sabia e testou mesmo assim. Pode ser só mais chances, e não mais tempo. **Não diz que a troca não atrapalha.**
+- *Limites:* são 3 cópias de um Teseu, com uma regra. Voltar a errar não prova esquecimento: a cópia 2 sabia e testou mesmo assim. Pode ser só mais chances, e não mais tempo. **Não diz que a troca não atrapalha.** A ação já era uma peça trocada nas três cópias. Na prova de cada parte sozinha, a queda é pequena: 7 de 12 sabiam antes, 6 de 12 no fim.
 - *Onde:* `etapa4_sem_troca_analise.md` e `etapa4_sem_troca_cetico.md`.
 
-**Uma frase que cabe no vídeo:** "O que ele aprendeu pode passar para uma peça nova. Mas também pode se perder sem trocar peça nenhuma." Não dizer "provamos", "a ordem importa" nem "o Teseu sobreviveu à troca".
+**Uma frase que cabe no vídeo:** "O que ele aprendeu pode passar para uma peça nova. Mas também pode se perder sem nenhuma troca nova." Não dizer "provamos", "a ordem importa" nem "o Teseu sobreviveu à troca".
 
 **Partidas boas para o site** (já gravadas):
 
@@ -596,7 +605,8 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 
 ### 5. O laboratório
 
-- [ ] Site com dois organismos lado a lado, em partidas gravadas
+- [x] Site com dois organismos lado a lado, em partidas gravadas (`site/index.html`)
+- [ ] Teste com uma pessoa de fora, com as 3 perguntas de `site/perguntas.md`
 - [ ] Plank documentado para outra pessoa usar
 - [ ] Vídeo curto, texto final e publicação no LinkedIn
 
@@ -692,3 +702,5 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | Cópias sem troca: 1.160 consultas. 3 de 3 voltaram a comer a azul no molhado: o tempo já basta para o Teseu voltar a errar |
 | 23/12/2026 | Decisão do Rafael: o experimento termina aqui. A etapa 4 fica como exploratória: NÃO cumpriu o "pronto quando", e o critério não muda. O que não foi feito vai para "Para depois" |
 | 23/12/2026 | A parada automática da semana do plano voltou a 35%, como o Rafael tinha decidido |
+| 24/12/2026 | O Rafael aprova o plano do site e as 3 perguntas, e pede a origem do projeto e uma página animada |
+| 24/12/2026 | Site pronto, com três partidas gravadas. O cético achou um número errado (21,0 contra 20,0 misturava duas médias) e limites faltando. Corrigido no site e aqui |

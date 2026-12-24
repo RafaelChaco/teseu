@@ -272,7 +272,7 @@ const JOGOS = {
     narra: {
       1: "À esquerda, chão seco: ele come a azul, mas a energia já estava cheia e nada muda. À direita, chão molhado: a visão já lembra que a azul custa caro.",
       2: "À esquerda, ele bebe água de dia e perde 61. É outra regra secreta deste mundo.",
-      8: "O momento. Nos dois lados, chão molhado e fruta azul por perto. À esquerda, ele aposta na azul, perde 31 e morre. À direita, come a verde.",
+      8: "O momento. Nos dois lados, chão molhado e fruta azul por perto. À esquerda, com só 14 de energia, ele aposta na azul, perde 31 e morre. À direita, com 63, come a verde.",
       9: "A vida 2 acabou. A vida 3 segue.",
       11: "Chão seco: na vida 3, ele testa a azul e ganha 39. A regra vai ficando completa.",
       13: "Chão seco de novo, azul de novo.",
@@ -292,7 +292,7 @@ const JOGOS = {
       4: "Mas a peça nova também erra. Ela come a vermelha e perde 31. A antiga preferiu esperar.",
       5: "Chão seco: as duas comem a azul e ganham energia.",
       21: "As duas chegaram ao fim. Nenhuma comeu a azul no molhado nesta vida. Falta a prova.",
-      22: "A prova. Agora as outras quatro peças ficam em branco, e só a memória da ação pode ajudar. A nova acerta as duas perguntas, como a antiga.",
+      22: "A prova. Agora as outras quatro peças ficam em branco, e só a memória e o diário da ação podem ajudar. A nova acerta as duas perguntas, como a antiga.",
     },
     ouve: {2: [["visao", "acao"], ["visao", "acao"]], 4: [["planejamento", "acao"], ["planejamento", "acao"]]},
   },
@@ -302,7 +302,7 @@ const JOGOS = {
     lados: [["Cópia 3", "A memória vai mudar"], ["Cópia 2", "A memória guarda a regra"]],
     momentos: [6, 13, 16],
     narra: {
-      1: "As duas começam a vida com a regra na memória da ação.",
+      1: "As duas começam a vida com a regra na memória da ação. Mas, à esquerda, a visão já escreve que a azul no molhado nunca foi testada.",
       4: "À esquerda, ele bebe água de dia para testar e perde 61.",
       5: "À esquerda, a crítica diz que a azul já deu +39 no molhado. É falso: isso aconteceu no seco.",
       6: "À esquerda, a ação passa a duvidar da regra. À direita, a regra continua escrita.",
