@@ -12,7 +12,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **O que falta:**
 
-1. **Texto final e LinkedIn**, em uma conversa nova. Use as 3 descobertas e a frase logo abaixo. O Rafael quer pôr o projeto na área de Projetos do perfil.
+1. **LinkedIn:** só a área de Projetos do perfil, sem post, por decisão do Rafael. O texto está escrito, e quem publica é ele. Mídias sugeridas: o site, `site/pecas.png` e o repositório.
 
 **No ar:** https://cerebro-teseu.vercel.app/ (Vercel). Cada merge na `main` atualiza o site sozinho: `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
 
@@ -644,7 +644,7 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - [x] Plank documentado para outra pessoa usar (`plank/README.md`)
 - [x] Repositório arrumado: `README.md` na entrada e licença MIT
 - [x] Site publicado: https://cerebro-teseu.vercel.app/
-- [ ] Texto final e publicação no LinkedIn
+- [ ] Projeto publicado na área de Projetos do LinkedIn, sem post
 - Vídeo curto: fora, por decisão do Rafael
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
@@ -765,3 +765,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O repositório ganha um README na entrada e a licença MIT. Continua privado |
 | 24/12/2026 | O Rafael decide publicar o site no Vercel. Vão ao ar só a página e a imagem de capa. O repositório continua privado |
 | 24/12/2026 | O Rafael publica o site em https://cerebro-teseu.vercel.app/ e abre o repositório |
+| 24/12/2026 | O Rafael decide pôr o projeto só na área de Projetos do LinkedIn, sem post. O README ganha um banner (`site/banner.png`) |

@@ -35,7 +35,7 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 
 ## Onde está cada coisa
 
-- `README.md`: a apresentação para quem chega pelo GitHub. As imagens dele são `site/capa.png` e `site/pecas.png`
+- `README.md`: a apresentação para quem chega pelo GitHub. As imagens dele são `site/banner.png` e `site/pecas.png`. A capa do site é `site/capa.png`
 - `mundo/regras.py`: as três regras secretas
 - `mundo/mundo.py`: tempo, chuva, frutas, sede e energia
 - `mundo/jogadores.py`: os quatro jogadores e os atalhos
