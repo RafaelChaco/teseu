@@ -4,15 +4,11 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 5, em andamento. O site está pronto e passou no teste com pessoas de fora. O Plank está documentado, e o site está no ar. Falta o LinkedIn. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
+**Projeto encerrado em 24/12/2026.** O site está no ar, o Plank está documentado e o projeto está no LinkedIn. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
 
 ## Próximo passo
 
-**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site traz a conclusão e um pop-up com as limitações e o motivo de cada teste não feito. Nada novo é publicado sem o OK do Rafael.
-
-**O que falta:**
-
-1. **LinkedIn:** só a área de Projetos do perfil, sem post, por decisão do Rafael. O texto está escrito, e quem publica é ele. A única mídia é o site, que leva ao repositório pelo link "Ver o código".
+**Nenhum. O projeto está encerrado.** Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, sem cumprir o critério, e o fim do site diz isso, com o motivo de cada teste não feito. Para retomar um dia, veja "Para depois". Nada novo é publicado sem o OK do Rafael.
 
 **No ar:** https://cerebro-teseu.vercel.app/ (Vercel). **O site não se atualiza com os merges daqui.** O Vercel está ligado a uma cópia privada deste repositório, a `cerebro-teseu`, que ele criou ao publicar. Para mudar o site, é preciso enviar o `site/index.html` novo para a pasta `site/` da cópia. Lá, `vercel.json` manda rodar `site/publicar.py`, que publica só a página e a capa. O repositório é público desde 24/12/2026.
 
@@ -644,10 +640,12 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 - [x] Plank documentado para outra pessoa usar (`plank/README.md`)
 - [x] Repositório arrumado: `README.md` na entrada e licença MIT
 - [x] Site publicado: https://cerebro-teseu.vercel.app/
-- [ ] Projeto publicado na área de Projetos do LinkedIn, sem post
+- [x] Projeto publicado na área de Projetos do LinkedIn, sem post
 - Vídeo curto: fora, por decisão do Rafael
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
+
+**Resultado: etapa fechada em 24/12/2026.** O Rafael mostrou o site a pessoas de fora e contou que deu tudo certo. As respostas não foram anotadas, então o registro é a palavra dele.
 
 **O Plank está documentado quando** (aprovado pelo Rafael em 24/12/2026, antes de programar): com Python, a pasta `plank/` e só o que está escrito em `plank/README.md`, em uma pasta limpa, sem internet e sem IA, a pessoa consegue:
 
@@ -769,3 +767,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael não gosta do banner novo: o README volta à capa original (`site/capa.png`) |
 | 24/12/2026 | O Rafael usa só o site como mídia no LinkedIn. O fim do site ganha um link "Ver o código", que leva ao repositório |
 | 24/12/2026 | O link "Ver o código" está no ar. O Rafael enviou a página à mão para a cópia que o Vercel usa |
+| 24/12/2026 | O Rafael põe o projeto na área de Projetos do LinkedIn e encerra o projeto |
