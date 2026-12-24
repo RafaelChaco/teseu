@@ -44,3 +44,5 @@ Feita em 24/12/2026, só sobre o texto novo contra os dados. **Veredito dele:** 
 **Ficou como está:** "5 de 12 provas" junta 4 de 6 em uma ordem de troca e 1 de 6 na outra. O número está certo, e os detalhes estão em `resultados/etapa4_ordens_analise.md`. Também ficaram fora, para a página ser curta: ninguém descobriu a regra da vermelha, e o critério da etapa 1 mudou uma vez.
 
 As correções foram feitas depois desta revisão. O cético não releu a página corrigida.
+
+**Depois, em 24/12/2026:** o cético conferiu a frase nova do fim da página, sobre o que ficou aberto. Pediu para contar também a primeira tentativa (2 de 4 medidas), dizer "não ficou claro" e citar o agente sozinho. As três mudanças entraram.

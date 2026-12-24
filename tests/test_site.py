@@ -176,7 +176,8 @@ def test_nao_diz_o_que_nao_foi_mostrado(texto):
     for proibida in ("provamos", "ficou provado", "a ordem importa", "sobreviveu à troca"):
         assert proibida not in texto.lower()
     assert "São pistas, não provas" in texto and texto.count("Mas calma") == 3
-    assert "a 2 e a 4, não cumpriram o critério" in texto
+    assert "as etapas 2 e 4 do projeto não cumpriram o critério" in texto
+    assert "Caíram 2 de 4 medidas na primeira e 3 de 4 na segunda. Tínhamos exigido as 4" in texto
 
 
 def test_nao_busca_nada_na_internet(pagina):
