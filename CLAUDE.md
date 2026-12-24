@@ -50,4 +50,5 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `plank/`: salvar, carregar, trocar e comparar agentes feitos de partes. Não importa nada do projeto. O `README.md` ensina a usar, e `exemplo.py` roda sem IA (`python3 -m plank.exemplo`)
 - `organismo/salvos.py`: o Plank ligado ao Teseu
 - `site/`: a página da etapa 5. O texto está em `modelo.html`, as legendas e as falas das partidas em `historia.json`, os desenhos em `desenho.js`, a rolagem e os botões em `roteiro.js`, e `gerar.py` junta tudo com as falas gravadas em `index.html` (não edite este à mão). As perguntas para a pessoa de fora estão em `perguntas.md`, e a revisão do cético, em `cetico.md`
+- `site/publicar.py` e `vercel.json`: o que o Vercel roda a cada merge na `main`. Só a página e a capa vão ao ar, na pasta `publico/`, que não entra no git
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
