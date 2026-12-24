@@ -21,6 +21,7 @@ Você precisa de duas coisas:
 ```text
 minha_pasta/        <- rode os comandos aqui
 └── plank/
+    ├── LICENSE
     ├── README.md
     ├── __init__.py
     ├── exemplo.py
@@ -217,3 +218,5 @@ O **estado** é um dicionário comum, igual ao que está no arquivo: `vidas_vivi
 ## De onde ele veio
 
 O Plank nasceu no projeto O Cérebro de Teseu, em que um organismo de cinco agentes tem as partes trocadas uma a uma. A pasta `plank/` não depende do resto do projeto.
+
+A licença é a MIT: você pode usar, mudar e distribuir, desde que mantenha o arquivo `LICENSE` junto.

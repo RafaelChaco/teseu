@@ -23,4 +23,4 @@ Escritas em 24/12/2026, **antes** de o site existir, e aprovadas pelo Rafael jun
 
 ## Respostas
 
-Ainda ninguém respondeu.
+**24/12/2026:** o Rafael mostrou o site a pessoas de fora e contou que "foi tudo certo". Quantas pessoas foram e o que cada uma respondeu não foi anotado aqui. Por isso, este arquivo registra a palavra do Rafael, e não as respostas.
