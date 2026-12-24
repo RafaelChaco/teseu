@@ -4,7 +4,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 **Pergunta:** o que permanece daquilo que ele aprendeu?
 
-**Etapa atual:** 5, em andamento. O site está pronto, mas ainda não passou pelo teste com uma pessoa de fora. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
+**Etapa atual:** 5, em andamento. O site está pronto, mas ainda não passou pelo teste com uma pessoa de fora. O Plank está documentado. **O experimento terminou em 23/12/2026, por decisão do Rafael.** As etapas 2 e 4 **não cumpriram** o "pronto quando" delas. A 4 fica como exploratória, e nenhum critério mudou
 
 ## Próximo passo
 
@@ -13,9 +13,10 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 **O que falta, nesta ordem:**
 
 1. **Teste com uma pessoa de fora.** O Rafael manda o arquivo `site/index.html` e faz as 3 perguntas de `site/perguntas.md`, onde já está escrito o que conta como "entendeu". A resposta vai para esse mesmo arquivo. Se a pessoa não entender, mudamos o site, não a regra.
-2. **Plank documentado** para outra pessoa usar.
-3. **Vídeo curto.**
-4. **Texto final e LinkedIn.**
+2. **Vídeo curto.** É o próximo trabalho para uma conversa nova, e não depende do item 1. Use as 3 descobertas e a frase logo abaixo.
+3. **Texto final e LinkedIn.**
+
+**O Plank:** a pasta `plank/` funciona sozinha, com qualquer agente feito de partes, e o `plank/README.md` ensina a usar, com um exemplo sem IA. O que é só do Teseu está em `organismo/salvos.py`. Se mudar um exemplo, atualize o resultado no README: `tests/test_plank_sozinho.py` segue o README em uma pasta limpa e falha se algo não bater. Nenhuma pessoa de fora usou o Plank ainda. O repositório é privado e não tem licença: antes de publicar, o Rafael escolhe uma.
 
 **O site:** `site/index.html` é um arquivo só, abre sem internet e não consulta IA. Para mudar, edite `site/historia.json` (perguntas, legendas e falas escolhidas das partidas), `site/modelo.html` (os outros textos, cores e letras), `site/desenho.js` (navio, Teseu e ilha) ou `site/roteiro.js` (o que se mexe com a rolagem e os botões), e rode `python3 site/gerar.py`. As falas vêm de `resultados/`, e o programa para se uma fala não existir ou se um corte não estiver marcado. O cético revisou as duas versões do texto, cada uma antes das últimas correções (`site/cetico.md`).
 
@@ -638,10 +639,23 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 
 - [x] Site com dois organismos lado a lado, em partidas gravadas (`site/index.html`)
 - [ ] Teste com uma pessoa de fora, com as 3 perguntas de `site/perguntas.md`
-- [ ] Plank documentado para outra pessoa usar
+- [x] Plank documentado para outra pessoa usar (`plank/README.md`)
 - [ ] Vídeo curto, texto final e publicação no LinkedIn
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
+
+**O Plank está documentado quando** (aprovado pelo Rafael em 24/12/2026, antes de programar): com Python, a pasta `plank/` e só o que está escrito em `plank/README.md`, em uma pasta limpa, sem internet e sem IA, a pessoa consegue:
+
+1. rodar o exemplo e ver o mesmo resultado que está na documentação;
+2. salvar um agente de exemplo, que não é o Teseu, e carregar uma cópia igual;
+3. trocar uma parte e conferir que só ela ficou em branco;
+4. comparar duas vidas e achar a primeira decisão diferente;
+5. ligar o Plank a um agente dela, seguindo uma lista curta do que ele precisa ter;
+6. dizer o que o Plank não faz.
+
+Além disso, separar o Plank do Teseu não pode mudar nada do experimento: os 36 Teseus salvos continuam abrindo e, salvos de novo, dão o mesmo arquivo, letra por letra. (O critério foi escrito com "30" por erro de contagem; são 36, e todos são conferidos.)
+
+**Resultado em 24/12/2026: cumprido.** Seguindo só o README, em pastas limpas, sem internet, no Python 3.11, 3.12 e 3.13, os três programas deram o resultado escrito. Os 36 Teseus deram o mesmo arquivo. **Limite:** quem testou foi quem escreveu. Isso mostra que as instruções funcionam, não que outra pessoa entende.
 
 ## Regras secretas
 
@@ -670,6 +684,7 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 
 - Quantas vidas e quantos mundos cabem no plano
 - Se o nome Plank está livre no PyPI e no GitHub
+- Qual licença o Plank terá, se for publicado
 
 ## Para depois
 
@@ -740,3 +755,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | Decisão do Rafael: deixar as etapas 2 e 4 como estão, sem a terceira tentativa. O critério não muda, e o experimento continua encerrado |
 | 24/12/2026 | A pedido do Rafael, o fim do site vira uma conclusão, com um pop-up ao lado: tudo o que não foi testado e por quê. Saem as linhas sobre as gravações e a autoria |
 | 24/12/2026 | A pedido do Rafael, os três slides de resultado ficam mais diretos: uma conclusão, o número com o que ele conta e um limite. Os outros limites vão para o pop-up, separados por descoberta |
+| 24/12/2026 | O Rafael escolhe separar o Plank do Teseu, em vez de só documentar como estava. O Plank passa a servir para qualquer agente feito de partes. Nenhum resultado mudou e nenhuma consulta foi feita |

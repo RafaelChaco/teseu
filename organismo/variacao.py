@@ -17,9 +17,9 @@ from mundo.prova import MUNDOS
 from organismo.cerebro import CerebroClaude, Contador
 from organismo.piloto import PROVA, UMA_RODADA, notas, somar_gasto, viver
 from organismo.prova_nova import MODELO, ModeloDiferente, restaurar
+from organismo.salvos import carregar, comparar, salvar
 from organismo.vidas import RESULTADOS, contar_tentativas, criar_anotador
-from plank import carregar, comparar, salvar, trocar
-from plank.plank import ler
+from plank import ler, trocar
 
 SEMENTE = 3037
 COPIAS = 3

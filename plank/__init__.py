@@ -1,5 +1,5 @@
-"""Plank: salvar, carregar, trocar e comparar organismos feitos de agentes."""
+"""Plank: salvar, carregar, trocar e comparar agentes feitos de partes. Leia o README.md."""
 
-from plank.plank import carregar, comparar, salvar, trocar
+from plank.plank import carregar, comparar, ler, salvar, trocar
 
-__all__ = ["carregar", "comparar", "salvar", "trocar"]
+__all__ = ["carregar", "comparar", "ler", "salvar", "trocar"]

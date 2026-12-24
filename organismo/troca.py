@@ -20,10 +20,10 @@ from organismo.conferir import vidas_batem
 from organismo.partes import ORDEM, instrucoes
 from organismo.piloto import PROVA, notas, somar_gasto
 from organismo.prova_nova import MODELO, ModeloDiferente, pergunta_ruim
+from organismo.salvos import carregar
 from organismo.teseu import Teseu, ler_json
 from organismo.vidas import RESULTADOS, criar_anotador
-from plank import carregar, trocar
-from plank.plank import ler
+from plank import ler, trocar
 
 PARTE = "acao"
 ORIGEM = "etapa2_repeticao_b"

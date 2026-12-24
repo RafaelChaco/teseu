@@ -15,7 +15,7 @@ from organismo.prova_nova import MODELO
 from organismo.teseu import ler_json
 from organismo.troca import lembrancas
 from organismo.vidas import RESULTADOS
-from plank.plank import ler
+from plank import ler
 
 UM, DOIS = RESULTADOS / INTACTAS, RESULTADOS / PARTIDA
 LICAO = "azul no molhado custou -31"
