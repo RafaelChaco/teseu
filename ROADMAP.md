@@ -8,7 +8,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 
 ## Próximo passo
 
-**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site diz o que ficou aberto em cada uma. Nada sai do GitHub sem o OK do Rafael.
+**Continuar a etapa 5, em uma conversa nova.** O experimento está encerrado, e a etapa 5 usa só o que já está gravado em `resultados/`. Em 24/12/2026 o Rafael decidiu não fazer a terceira tentativa da etapa 2: as etapas 2 e 4 ficam como estão, e o fim do site traz a conclusão e um pop-up com as limitações e o motivo de cada teste não feito. Nada sai do GitHub sem o OK do Rafael.
 
 **O que falta, nesta ordem:**
 
@@ -738,3 +738,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael acha a primeira versão do site "meia boca" e pede menos texto, nada sobre o processo, letras novas, animações melhores e partidas mais claras. Site refeito: o navio troca as tábuas uma a uma, as cinco tábuas viram o Teseu, e cada partida mostra só 3 ou 4 momentos |
 | 24/12/2026 | O Rafael gosta do site novo, mas acha que as etapas 2 e 4 em aberto tiram credibilidade. O site passa a dizer o que ficou aberto em cada uma, e o plano de uma terceira tentativa da etapa 2 fica escrito, à espera do OK. Nada foi rodado |
 | 24/12/2026 | Decisão do Rafael: deixar as etapas 2 e 4 como estão, sem a terceira tentativa. O critério não muda, e o experimento continua encerrado |
+| 24/12/2026 | A pedido do Rafael, o fim do site vira uma conclusão, com um pop-up ao lado: tudo o que não foi testado e por quê. Saem as linhas sobre as gravações e a autoria |
