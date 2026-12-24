@@ -17,7 +17,7 @@ Um organismo feito de cinco agentes de IA aprende a sobreviver num mundo com reg
 3. **Vídeo curto.**
 4. **Texto final e LinkedIn.**
 
-**O site:** `site/index.html` é um arquivo só, abre sem internet e não consulta IA. Para mudar, edite `site/modelo.html` (textos e desenho) ou `site/roteiro.js` (animação, partidas e comentários dos turnos) e rode `python3 site/gerar.py`. As falas vêm de `resultados/`, e o programa para se uma citação não existir ou se um corte não estiver marcado. O cético revisou o texto antes das últimas correções (`site/cetico.md`).
+**O site:** `site/index.html` é um arquivo só, abre sem internet e não consulta IA. Para mudar, edite `site/historia.json` (perguntas, legendas e falas escolhidas das partidas), `site/modelo.html` (os outros textos, cores e letras), `site/desenho.js` (navio, Teseu e ilha) ou `site/roteiro.js` (o que se mexe com a rolagem e os botões), e rode `python3 site/gerar.py`. As falas vêm de `resultados/`, e o programa para se uma fala não existir ou se um corte não estiver marcado. O cético revisou as duas versões do texto, cada uma antes das últimas correções (`site/cetico.md`).
 
 **O que ela precisa saber: as 3 descobertas mais fortes, na ordem da história.** Todas são sobre a regra da fruta azul, e todas são pistas, não provas.
 
@@ -704,3 +704,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 23/12/2026 | A parada automática da semana do plano voltou a 35%, como o Rafael tinha decidido |
 | 24/12/2026 | O Rafael aprova o plano do site e as 3 perguntas, e pede a origem do projeto e uma página animada |
 | 24/12/2026 | Site pronto, com três partidas gravadas. O cético achou um número errado (21,0 contra 20,0 misturava duas médias) e limites faltando. Corrigido no site e aqui |
+| 24/12/2026 | O Rafael acha a primeira versão do site "meia boca" e pede menos texto, nada sobre o processo, letras novas, animações melhores e partidas mais claras. Site refeito: o navio troca as tábuas uma a uma, as cinco tábuas viram o Teseu, e cada partida mostra só 3 ou 4 momentos |

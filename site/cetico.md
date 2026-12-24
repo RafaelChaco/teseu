@@ -23,3 +23,24 @@ Feita em 24/12/2026, antes de o site ser mostrado a alguém. O cético recalculo
 **O que ele tentou derrubar e não conseguiu:** as contas restantes, as regras do mundo, os cortes das falas, os trechos de memória e a narração turno a turno dos três pares.
 
 As correções foram feitas depois desta revisão. O cético não releu a página corrigida.
+
+## Segunda revisão: o site refeito, com menos texto
+
+Feita em 24/12/2026, só sobre o texto novo contra os dados. **Veredito dele:** nenhum número errado, uma frase falsa, algumas frases fortes demais e limites que se perderam no corte.
+
+| O que ele achou | O que mudou |
+|---|---|
+| "A ação nova nunca comeu a azul no chão molhado" é falso: a mesma ação come duas vidas depois, no capítulo 3 | "Até a prova, a ação nova não tinha comido" |
+| Sumiu que C, o Teseu da partida, errou uma de três na prova refeita | Voltou para os limites |
+| No turno 16, a memória da direita aparecia sem a dúvida que ela também tinha | A memória mostra "Pendentes: azul em chão molhado (testando agora" |
+| "A memória fica" era enganoso: o que ficou foi a regra | "A regra continua anotada" |
+| O corte na fala da crítica tirava o pedido de teste, e a legenda culpava só a crítica | A fala mostra o pedido, e a legenda diz que a cópia "quis testar" |
+| "Ela só pode ouvir": ela também vive e come | "Ela começa em branco" |
+| "Não mostra que a conversa importa sempre" sugeria que às vezes foi mostrado | "Não mostramos que a conversa importa em geral" |
+| Faltava "pode ser só mais chances de errar" e a prova das peças sozinhas (7 de 12 antes, 6 no fim) | Voltaram para os limites |
+| O diário tinha sumido do site | Voltou na tela que explica a troca |
+| "Ninguém mexeu nelas" e "no chute" eram imprecisos | "Nelas, ninguém trocou nada" e "sem saber nada" |
+
+**Ficou como está:** "5 de 12 provas" junta 4 de 6 em uma ordem de troca e 1 de 6 na outra. O número está certo, e os detalhes estão em `resultados/etapa4_ordens_analise.md`. Também ficaram fora, para a página ser curta: ninguém descobriu a regra da vermelha, e o critério da etapa 1 mudou uma vez.
+
+As correções foram feitas depois desta revisão. O cético não releu a página corrigida.
