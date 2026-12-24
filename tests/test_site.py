@@ -206,6 +206,9 @@ def test_nao_diz_o_que_nao_foi_mostrado(texto):
 
 def test_nao_busca_nada_na_internet(pagina):
     sem_dados = re.sub(r"base64,[A-Za-z0-9+/=]+", "", pagina)
-    enderecos = set(re.findall(r"https?://[^\s'\")]+", sem_dados))
+    # O link para o código só abre se a pessoa clicar: a página não busca nada dele.
+    link = '<a class="codigo" href="https://github.com/RafaelChaco/teseu" '
+    assert sem_dados.count(link) == 1
+    enderecos = set(re.findall(r"https?://[^\s'\")]+", sem_dados.replace(link, "")))
     assert enderecos <= {"http://www.w3.org/2000/svg"}
     assert not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\b", sem_dados)

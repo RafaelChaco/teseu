@@ -141,6 +141,8 @@ canvas{display:block}
 .falta h3{font-size:clamp(27px,2.7vw,38px)}
 .falta button{margin-top:8px;min-height:56px;border:0;border-radius:28px;padding:8px 30px 10px;background:var(--mel);color:var(--tinta);font-weight:750;font-size:18px;transition:transform .25s}
 .falta button:hover{transform:translateY(-3px)}.falta button:active{transform:translateY(1px)}
+.fecho .codigo{display:inline-block;margin-top:14px;padding:10px 0;color:var(--claro);text-decoration-thickness:1px;text-underline-offset:5px}
+.fecho .codigo:hover{color:var(--mel)}.fecho .codigo:focus-visible{outline:3px solid var(--mel);outline-offset:4px}
 @media(min-width:900px){.fecho>div{grid-template-columns:1.25fr 1fr}}
 
 /* o pop-up das limitações */
@@ -241,7 +243,8 @@ dialog :focus-visible{outline-color:var(--azul)}
    <li class="sobe" style="--c:#6fc3c4"><b>E ele voltou a errar.</b> Aconteceu nas 3 cópias, sem nenhuma troca nova.</li>
   </ol>
   <p class="sobe">O paradoxo pergunta se o navio ainda é o mesmo. O Teseu trouxe outra pergunta: o que ele aprendeu ainda está lá? Às vezes, passou para uma peça nova. Às vezes, pareceu se perder, mesmo sem ninguém trocar mais nada.</p>
-  <p class="sobe forte">São pistas, não provas.</p></div>
+  <p class="sobe forte">São pistas, não provas.</p>
+  <p class="sobe"><a class="codigo" href="https://github.com/RafaelChaco/teseu" target="_blank" rel="noopener">Ver o código</a></p></div>
  <div class="falta sobe"><i aria-hidden="true">?</i>
   <h3>O que ficou sem testar</h3>
   <p>Duas das quatro etapas do experimento, a 2 e a 4, não cumpriram o critério que escrevemos antes. Veja o que faltou e por quê.</p>
