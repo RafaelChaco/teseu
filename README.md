@@ -1,6 +1,6 @@
 # O Cérebro de Teseu
 
-[![O Teseu, uma pilha de cinco peças coloridas, a bordo do navio](site/banner.png)](https://cerebro-teseu.vercel.app/)
+[![O navio de Teseu, com o título do projeto](site/capa.png)](https://cerebro-teseu.vercel.app/)
 
 **[Veja a história em cerebro-teseu.vercel.app](https://cerebro-teseu.vercel.app/)**
 
