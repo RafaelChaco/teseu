@@ -132,7 +132,7 @@ def test_citacao_inventada_para_o_programa():
 def test_numeros_da_primeira_descoberta(texto):
     antes, depois = (sum(linha[i] for linha in gerar.cinco_teseus()) for i in (1, 2))
     assert (antes, depois) == (3, 11)
-    assert "acertaram 11 de 15. Antes de viver, tinham acertado 3" in texto
+    assert "acertaram 11 de 15 provas sobre a azul. Antes de viver, tinham acertado 3" in texto
 
 
 def test_ninguem_viveu_mais_que_o_habito(texto):
@@ -146,7 +146,7 @@ def test_ninguem_viveu_mais_que_o_habito(texto):
 def test_limites_que_o_cetico_cobrou(texto):
     for limite in ("Quando embaralhamos as mensagens, a piora não ficou clara",
                    "são exemplos que escolhemos, não uma média", "que já tinha sido trocada antes",
-                   "foram por cautela, não por saber", "Um dos cinco piorou",
+                   "foram por cautela, não por saber", "Um dos cinco piorou", "São só três cópias",
                    "Errar de novo não prova que ele esqueceu", "mais chances de errar",
                    "de 7 para 6 acertos em 12", "errou uma de três quando refizemos",
                    "5 de 12 provas",
@@ -170,6 +170,22 @@ def test_numeros_da_terceira_descoberta():
     assert len(comeram) == 5
     sabiam = gerar.resumo("etapa4_sem_troca")["resultado"]["partes_que_sabiam"]
     assert sabiam == {"antes": 7, "fim": 6}
+
+
+def test_o_roteiro_acha_as_pecas_da_pagina():
+    """Mudar o nome de um estilo em modelo.html não pode quebrar a animação."""
+    modelo = (gerar.AQUI / "modelo.html").read_text(encoding="utf-8")
+    roteiro = (gerar.AQUI / "roteiro.js").read_text(encoding="utf-8")
+    for tipo, nome in re.findall(r'= \$\("([.#])([\w-]*\w)[" ]', roteiro):
+        atributo = "class" if tipo == "." else "id"
+        assert re.search(rf'{atributo}="([^"]* )?{nome}[ "]', modelo + roteiro), tipo + nome
+
+
+def test_slides_de_resultado(pagina):
+    slides = re.findall(r'<section class="saldo">.*?</section>', pagina, re.S)
+    assert [re.findall(r'data-b="(.*?)"', s) for s in slides] == [["3/15", "11/15"], ["3/3"], ["3/3"]]
+    for slide in slides:
+        assert slide.count("Mas calma") == 1 and "<li" not in slide
 
 
 def test_numeros_do_pop_up(texto):

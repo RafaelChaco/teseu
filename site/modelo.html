@@ -107,18 +107,21 @@ canvas{display:block}
 
 /* o que os números dizem */
 .saldo{background:var(--cor);color:var(--letra);padding:clamp(64px,12svh,130px) var(--borda)}
-.saldo>div{max-width:1160px;margin-inline:auto;display:grid;gap:clamp(34px,5vw,80px)}
-.saldo .n{font-size:clamp(88px,21vw,216px);line-height:1;display:block}
-.saldo .n small{font-size:.42em;margin-left:-.25em}
-.bolas{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0 0;max-width:530px}
-.bolas i{width:26px;height:26px;border-radius:9px;border:2.5px solid;opacity:.45}
+@media(min-width:900px){.saldo{min-height:100svh;display:grid;align-items:center}}
+.saldo>div{width:100%;max-width:1160px;margin-inline:auto;display:grid;gap:clamp(34px,4.5vw,60px) clamp(40px,6vw,96px)}
+.saldo h3{font-size:clamp(36px,5.2vw,72px);max-width:15em;text-wrap:balance}
+.contas{display:grid;gap:26px}.placar>span{display:block;font-weight:700;font-size:clamp(18px,1.6vw,21px)}
+.saldo .n{font-size:clamp(72px,9vw,120px);line-height:1;display:block;margin-top:2px}
+.saldo .n small{font-size:.45em;margin-left:-.2em}
+.saldo .antes .n{font-size:clamp(46px,5vw,64px)}
+.bolas{display:flex;gap:clamp(4px,1.4vw,8px);margin-top:16px}
+.bolas i{flex:0 1 26px;min-width:0;aspect-ratio:1;border-radius:34%;border:2.5px solid;opacity:.45}
 .bolas i.s{background:currentColor;opacity:1;scale:0;transition:scale .5s cubic-bezier(.2,1.8,.4,1) calc(var(--i)*60ms + .15s)}
 .viu .bolas i.s,.bolas.viu i.s{scale:1}
-.saldo p{font-size:clamp(19px,1.9vw,25px);line-height:1.42;margin-top:18px;max-width:27em}
-.mas h3{font-size:clamp(27px,3vw,40px);margin-bottom:6px}
-.mas li{list-style:none;padding:16px 0;border-top:2px solid currentColor;font-size:18px;line-height:1.45}
-.mas li:first-of-type{margin-top:16px}.mas ul{padding:0}
-@media(min-width:900px){.saldo>div{grid-template-columns:1.25fr 1fr;align-items:center}}
+.saldo p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:29em}
+.mas{border:3px solid;border-radius:30px;padding:26px clamp(22px,2.6vw,36px) 30px}
+.mas h4{font:400 clamp(25px,2.4vw,33px)/1.2 Titulo,serif;margin-bottom:10px}
+@media(min-width:900px){.saldo>div{grid-template-columns:1.25fr 1fr;align-items:center}.saldo h3{grid-column:1/-1}}
 .sobe{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.2,1)}
 .sobe.viu{opacity:1;transform:none}
 #cap1{--fundo:#e4e9ff;--cor:#2f49d6;--letra:#fffaf0}#cap2{--fundo:#fff0c9;--cor:#f7bd3f;--letra:#14283c}#cap3{--fundo:#dcebec;--cor:#1f4553;--letra:#fffaf0}
@@ -154,9 +157,9 @@ dialog :focus-visible{outline-color:var(--azul)}
 .corpo-limites h4{font:400 clamp(23px,2.3vw,29px)/1.2 Titulo,serif;margin:34px 0 6px}.parou h4{margin-top:0}
 .parou p{max-width:44em}
 .itens article{padding:20px 0;border-top:2px solid var(--tinta)}.itens{margin-top:14px}
-.itens h5{font:400 20px/1.25 Titulo,serif;margin-bottom:6px}
 .porque{margin-top:12px;padding:10px 14px 12px;background:#fdeec4;border-radius:12px}.porque b{display:block;font-size:15px;font-weight:750}
-.corpo-limites ul{padding-left:1.15em;margin-top:12px;max-width:46em}.corpo-limites li{padding:5px 0 5px 4px}.corpo-limites li::marker{color:var(--vermelho)}
+.corpo-limites h5{font:400 20px/1.25 Titulo,serif;margin:22px 0 0}.itens h5{margin:0 0 6px}
+.corpo-limites ul{padding-left:1.15em;margin-top:6px;max-width:46em}.corpo-limites li{padding:5px 0 5px 4px}.corpo-limites li::marker{color:var(--vermelho)}
 @media(min-width:760px){.itens article{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.itens h5{grid-column:1/-1}.porque{margin-top:0;align-self:start}}
 @media(max-width:600px){dialog{width:100vw;margin:auto 0 0;max-height:92svh;border-radius:26px 26px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.passo .pal>span,.passo p,.sobe{transform:none;}.sobe{opacity:1}.bolas i.s{scale:1}}
@@ -189,12 +192,11 @@ dialog :focus-visible{outline-color:var(--azul)}
 </div></section>
 <section class="jogo" id="jogo-aprende"></section>
 <section class="saldo"><div>
- <div class="sobe"><b class="n">11 <small>de 15</small></b><div class="bolas" data-b="11/15"></div>
-  <p>Cinco Teseus fizeram uma prova sobre a fruta azul, três vezes cada um. Depois de cinco vidas, acertaram 11 de 15. Antes de viver, tinham acertado 3.</p></div>
- <div class="mas"><h3 class="sobe">Mas calma</h3><ul>
-  <li class="sobe">Dois desses acertos foram por cautela, não por saber. Um dos cinco piorou. E o desta partida errou uma de três quando refizemos a prova.</li>
-  <li class="sobe">Em outro mundo, com as regras ao contrário, só 1 de 4 Teseus acertou a azul nas três provas.</li>
-  <li class="sobe">Nenhum dos cinco viveu mais, em média, que um hábito simples sem IA.</li></ul></div>
+ <h3 class="sobe">Depois de viver, eles acertaram mais</h3>
+ <div class="contas sobe"><div class="placar antes"><span>Acertos antes de viver</span><b class="n">3 <small>de 15</small></b><div class="bolas" data-b="3/15"></div></div>
+  <div class="placar"><span>Acertos depois de cinco vidas</span><b class="n">11 <small>de 15</small></b><div class="bolas" data-b="11/15"></div></div>
+  <p>Cinco Teseus fizeram três provas cada um, sobre a fruta azul.</p></div>
+ <div class="mas sobe"><h4>Mas calma</h4><p>Um dos cinco piorou. E, no mundo com as regras ao contrário, só 1 de 4 Teseus acertou as três provas.</p></div>
 </div></section>
 </div>
 
@@ -205,11 +207,10 @@ dialog :focus-visible{outline-color:var(--azul)}
 </div></section>
 <section class="jogo" id="jogo-troca"></section>
 <section class="saldo"><div>
- <div class="sobe"><b class="n">3 <small>de 3</small></b><div class="bolas" data-b="3/3"></div>
-  <p>Fizemos essa troca em três cópias. As três ações novas acertaram a prova, sem nenhuma ter comido a azul no molhado até ali. Sem saber nada, isso sai em 0,5% das vezes.</p></div>
- <div class="mas"><h3 class="sobe">Mas calma</h3><ul>
-  <li class="sobe">Nem sempre passa. Depois trocamos mais peças, e as novas sabiam a regra só de ouvir em 5 de 12 provas.</li>
-  <li class="sobe">Não mostramos que a conversa importa em geral. Quando embaralhamos as mensagens, a piora não ficou clara.</li></ul></div>
+ <h3 class="sobe">A peça nova aprendeu só de ouvir</h3>
+ <div class="contas sobe"><div class="placar"><span>Cópias em que ela acertou a prova</span><b class="n">3 <small>de 3</small></b><div class="bolas" data-b="3/3"></div></div>
+  <p>Nenhuma peça nova tinha comido a azul no molhado até ali.</p></div>
+ <div class="mas sobe"><h4>Mas calma</h4><p>Nem sempre funciona. Quando trocamos outras peças, as novas aprenderam só de ouvir em 5 de 12 provas.</p></div>
 </div></section>
 </div>
 
@@ -220,12 +221,10 @@ dialog :focus-visible{outline-color:var(--azul)}
 </div></section>
 <section class="jogo" id="jogo-esquece"></section>
 <section class="saldo"><div>
- <div class="sobe"><b class="n">3 <small>de 3</small></b><div class="bolas" data-b="3/3"></div>
-  <p>As três cópias voltaram a comer a azul no molhado. Das 12 peças que sabiam a regra, 6 passaram a escrever que ela nunca foi testada ou não está confirmada.</p></div>
- <div class="mas"><h3 class="sobe">Mas calma</h3><ul>
-  <li class="sobe">Errar de novo não prova que ele esqueceu. Pode ser só que viveu mais e teve mais chances de errar.</li>
-  <li class="sobe">A memória que você viu mudar é a da ação, que já tinha sido trocada antes. O mesmo aconteceu com 5 peças que nunca foram trocadas. Na prova de cada peça sozinha, a queda foi pequena: de 7 para 6 acertos em 12.</li>
-  <li class="sobe">Isso não quer dizer que trocar peças não atrapalha. Com novas trocas, 5 de 6 cópias também erraram.</li></ul></div>
+ <h3 class="sobe">Ele comeu a azul no molhado de novo</h3>
+ <div class="contas sobe"><div class="placar"><span>Cópias que voltaram a errar</span><b class="n">3 <small>de 3</small></b><div class="bolas" data-b="3/3"></div></div>
+  <p>E ninguém tinha trocado mais nenhuma peça.</p></div>
+ <div class="mas sobe"><h4>Mas calma</h4><p>São só três cópias. E não sabemos se ele esqueceu: pode ser só que teve mais chances de errar.</p></div>
 </div></section>
 </div>
 
@@ -276,14 +275,30 @@ dialog :focus-visible{outline-color:var(--azul)}
     <p class="porque"><b>Por que não fizemos</b> Era o último item da etapa 4, e paramos antes.</p></article>
   </div>
   <h4>O que os testes feitos não garantem</h4>
+  <h5>Ele aprendeu errando</h5>
+  <ul>
+   <li>Dos 11 acertos na prova da azul, 2 foram por cautela, não por saber. Um dos cinco Teseus piorou.</li>
+   <li>O Teseu da partida que você viu errou uma de três quando refizemos a prova.</li>
+   <li>No mundo com as regras ao contrário, só 1 de 4 Teseus acertou a azul nas três provas.</li>
+   <li>Nenhum dos cinco viveu mais, em média, que um hábito simples sem IA.</li>
+   <li>Nenhum Teseu descobriu a regra da fruta vermelha.</li>
+  </ul>
+  <h5>Uma peça nova aprendeu ouvindo</h5>
+  <ul>
+   <li>As três ações novas acertaram. Sem saber nada, isso sairia em 0,5% das vezes. Mas são só três cópias.</li>
+   <li>Não mostramos que a conversa importa em geral. Quando embaralhamos as mensagens, a piora não ficou clara.</li>
+   <li>Aqui, trocar uma peça é apagar a memória e o diário dela. O modelo de IA continua o mesmo.</li>
+  </ul>
+  <h5>Ele voltou a errar</h5>
+  <ul>
+   <li>Errar de novo não prova que ele esqueceu. Pode ser só que viveu mais e teve mais chances de errar.</li>
+   <li>Das 12 peças que sabiam a regra, 6 passaram a escrever que ela nunca foi testada ou não está confirmada. Mas, na prova de cada peça sozinha, a queda foi pequena: de 7 para 6 acertos em 12.</li>
+   <li>A memória que você viu mudar é a da ação, que já tinha sido trocada antes. O mesmo aconteceu com 5 peças que nunca foram trocadas.</li>
+   <li>Isso não quer dizer que trocar peças não atrapalha. Com novas trocas, 5 de 6 cópias também erraram.</li>
+  </ul>
+  <h5>Em todos os testes</h5>
   <ul>
    <li>Foram poucos casos: 3 cópias em cada teste de troca, e uma regra só, a da azul.</li>
-   <li>Nenhum Teseu descobriu a regra da fruta vermelha.</li>
-   <li>Dos 11 acertos na prova da azul, 2 foram por cautela, não por saber. E um dos cinco Teseus piorou.</li>
-   <li>Nenhum desses cinco viveu mais, em média, que um hábito simples sem IA.</li>
-   <li>No mundo com as regras ao contrário, só 1 de 4 Teseus acertou a azul nas três provas.</li>
-   <li>Voltar a errar não prova que ele esqueceu: pode ser só ter tido mais chances de errar. Também não prova que trocar peças não atrapalha.</li>
-   <li>Aqui, trocar uma peça é apagar a memória e o diário dela. O modelo de IA continua o mesmo.</li>
    <li>As peças às vezes anotaram coisas falsas, como culpar a energia alta pela perda.</li>
    <li>O critério da etapa 1 mudou antes da confirmação final. Achamos novos atalhos e deixamos de exigir que eles falhassem em sobreviver.</li>
    <li>As partidas desta página são exemplos que escolhemos, não uma média.</li>

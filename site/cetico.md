@@ -48,3 +48,5 @@ As correções foram feitas depois desta revisão. O cético não releu a págin
 **Depois, em 24/12/2026:** o cético conferiu a frase nova do fim da página, sobre o que ficou aberto. Pediu para contar também a primeira tentativa (2 de 4 medidas), dizer "não ficou claro" e citar o agente sozinho. As três mudanças entraram.
 
 **Conclusão e pop-up das limitações, em 24/12/2026:** o cético conferiu o texto novo do fim da página. Achou um motivo que os registros desmentem (por que só um Teseu passou pelas trocas), custos escritos como se fossem o motivo certo e limites que faltavam (os acertos por cautela e as "mais chances de errar"). Tudo foi corrigido. Ele não releu depois. Sobre o critério da etapa 1, ele contou duas mudanças em 21/12, e não uma, como está escrito mais acima neste arquivo.
+
+**Slides de resultado mais curtos, em 24/12/2026:** cada um ficou com um limite só, e os outros foram para o pop-up, sem mudar números. O cético não releu esta versão.
