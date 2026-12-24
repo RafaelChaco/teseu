@@ -739,3 +739,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael gosta do site novo, mas acha que as etapas 2 e 4 em aberto tiram credibilidade. O site passa a dizer o que ficou aberto em cada uma, e o plano de uma terceira tentativa da etapa 2 fica escrito, à espera do OK. Nada foi rodado |
 | 24/12/2026 | Decisão do Rafael: deixar as etapas 2 e 4 como estão, sem a terceira tentativa. O critério não muda, e o experimento continua encerrado |
 | 24/12/2026 | A pedido do Rafael, o fim do site vira uma conclusão, com um pop-up ao lado: tudo o que não foi testado e por quê. Saem as linhas sobre as gravações e a autoria |
+| 24/12/2026 | A pedido do Rafael, os três slides de resultado ficam mais diretos: uma conclusão, o número com o que ele conta e um limite. Os outros limites vão para o pop-up, separados por descoberta |
