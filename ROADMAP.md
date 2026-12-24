@@ -643,6 +643,17 @@ O cético revisou o plano e o código antes de rodar e não achou nada que mude 
 
 **Pronto quando:** alguém de fora entender a história sem explicação.
 
+**O Plank está documentado quando** (aprovado pelo Rafael em 24/12/2026, antes de programar): com Python, a pasta `plank/` e só o que está escrito em `plank/README.md`, em uma pasta limpa, sem internet e sem IA, a pessoa consegue:
+
+1. rodar o exemplo e ver o mesmo resultado que está na documentação;
+2. salvar um agente de exemplo, que não é o Teseu, e carregar uma cópia igual;
+3. trocar uma parte e conferir que só ela ficou em branco;
+4. comparar duas vidas e achar a primeira decisão diferente;
+5. ligar o Plank a um agente dela, seguindo uma lista curta do que ele precisa ter;
+6. dizer o que o Plank não faz.
+
+Além disso, separar o Plank do Teseu não pode mudar nada do experimento: os 30 Teseus salvos continuam abrindo e, salvos de novo, dão o mesmo arquivo, letra por letra.
+
 ## Regras secretas
 
 | Elemento | Regra | Versão invertida |
