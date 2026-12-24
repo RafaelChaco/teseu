@@ -766,3 +766,4 @@ Quem aprendeu acerta a prova nos dois mundos. Quem usa bom senso ou hábito acer
 | 24/12/2026 | O Rafael decide publicar o site no Vercel. Vão ao ar só a página e a imagem de capa. O repositório continua privado |
 | 24/12/2026 | O Rafael publica o site em https://cerebro-teseu.vercel.app/ e abre o repositório |
 | 24/12/2026 | O Rafael decide pôr o projeto só na área de Projetos do LinkedIn, sem post. O README ganha um banner (`site/banner.png`) |
+| 24/12/2026 | O Rafael não gosta do banner novo: o README volta à capa original (`site/capa.png`) |
