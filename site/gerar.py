@@ -1,11 +1,12 @@
-"""Monta o site: junta as partidas gravadas em `resultados/` com o desenho em `modelo.html` e o
-comportamento em `roteiro.js`.
+"""Monta o site. Junta as partidas gravadas em `resultados/` com quatro arquivos:
+`modelo.html` (a página), `historia.json` (as legendas e as falas escolhidas), `desenho.js` (o navio,
+o Teseu e a ilha) e `roteiro.js` (o que acontece quando a pessoa rola ou avança).
 
     python3 site/gerar.py            # escreve site/index.html
     python3 site/gerar.py conferir   # só confere se o index.html está em dia
 
-Não consulta IA nenhuma. As falas saem das conversas gravadas, letra por letra. Se uma citação
-do modelo não estiver nas conversas, o programa para e mostra qual é.
+Não consulta IA nenhuma. As falas saem das conversas gravadas, letra por letra. Se uma fala
+da história não estiver nas conversas, o programa para e mostra qual é.
 """
 
 import base64
@@ -13,7 +14,6 @@ import json
 import re
 import sys
 from functools import lru_cache
-from html import unescape
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -143,40 +143,70 @@ def cinco_teseus() -> list[list]:
             for nome, pasta in CINCO.items()]
 
 
-# --- conferir as citações escritas no modelo ---
+# --- a história: escolhe os turnos e confere cada fala ---
 
-def conferir_citacoes(html: str) -> int:
-    """Cada <q data-fonte="pasta|copia|vida|turno|parte|mensagem ou memoria"> tem de existir."""
-    achadas = re.findall(r'<q data-fonte="([^"]+)">(.*?)</q>', html, re.S)
-    for fonte, texto in achadas:
-        pasta, copia, vida, turno, parte, campo = fonte.split("|")
-        original = next(
-            str(ler_json(c["saida"])[campo]) for c in conversas(pasta)
-            if c["fase"] == "vida" and c["parte"] == parte and c["vida"] == int(vida)
-            and c["turno"] == int(turno) - 1 and (copia == "-" or c["copia"] == int(copia)))
-        limpo = " ".join(unescape(re.sub(r"<[^>]+>", "", texto)).split())
-        resto = " ".join(original.split())
-        for pedaco in filter(None, (p.strip() for p in limpo.split(CORTE))):
-            if pedaco not in resto:
-                raise SystemExit(f"Esta citação não está em {fonte}:\n  {pedaco}")
-        if not limpo.startswith(CORTE) and not resto.startswith(limpo.split(CORTE)[0].strip()):
-            raise SystemExit(f"Falta mostrar o corte no começo: {limpo}")
-        if not limpo.endswith(CORTE) and not resto.endswith(limpo.split(CORTE)[-1].strip()):
-            raise SystemExit(f"Falta mostrar o corte no fim: {limpo}")
-    return len(achadas)
+def confere(texto: str, original: str) -> str:
+    """Devolve o texto se ele for mesmo um pedaço do original, com os cortes marcados com […]."""
+    limpo, resto = " ".join(texto.split()), " ".join(original.split())
+    pedacos = [p.strip() for p in limpo.split(CORTE)]
+    lugar = 0
+    for pedaco in filter(None, pedacos):
+        if (achou := resto.find(pedaco, lugar)) < 0:
+            raise SystemExit(f"Esta fala não está gravada, ou está fora de ordem:\n  {pedaco}\nO original é:\n  {resto}")
+        lugar = achou + len(pedaco)
+    if pedacos[0] and not resto.startswith(pedacos[0]):
+        raise SystemExit(f"Falta mostrar o corte no começo: {limpo}")
+    if pedacos[-1] and not resto.endswith(pedacos[-1]):
+        raise SystemExit(f"Falta mostrar o corte no fim: {limpo}")
+    return limpo
+
+
+def mundo_do_turno(t: dict) -> dict:
+    """O que o desenho precisa saber de um turno, com a fala inteira da ação."""
+    campos = ("dia", "periodo", "molhado", "chuva", "frutas", "antes", "acao", "variacao", "depois")
+    return {c: t[c] for c in campos} | {"fala": t["falas"]["acao"], "trecho": t["trecho"]}
+
+
+def passo(p: dict, partidas: list, provas: list) -> dict:
+    """Um passo da história: a legenda e, de cada lado, a fala e a memória escolhidas."""
+    lados = []
+    for i, escolha in enumerate(p["lados"]):
+        if escolha is None:   # esta vida já acabou
+            lados.append(None)
+            continue
+        turno = None if p.get("prova") else partidas[i][p["turno"] - 1]
+        fala = memoria = None
+        if "fala" in escolha:
+            parte, texto = escolha["fala"]
+            fonte = provas[i]["molhado"]["fala"] if turno is None else turno["falas"][parte]
+            fala = [parte, confere(texto, fonte)]
+        if "memoria" in escolha:
+            memoria = confere(escolha["memoria"], turno["memoria"]) if escolha["memoria"] else ""
+            if not memoria and turno["trecho"]:
+                raise SystemExit(f"A memória do turno {p['turno']} fala da azul no molhado: {turno['trecho']}")
+        lados.append({"fala": fala, "memoria": memoria})
+    return {"turno": p.get("turno"), "prova": p.get("prova", False), "conta": p["conta"], "lados": lados}
+
+
+def historias() -> dict:
+    escrita = json.loads((AQUI / "historia.json").read_text(encoding="utf-8"))
+    provas = [prova(lado) for lado in PROVAS]
+    saida = {}
+    for nome, h in escrita.items():
+        partidas = [partida(lado) for lado in PARES[nome]]
+        saida[nome] = {**h, "passos": [passo(p, partidas, provas) for p in h["passos"]],
+                       "turnos": [[mundo_do_turno(t) for t in p] for p in partidas]}
+    return saida
 
 
 def montar() -> str:
-    dados = {"pares": {nome: [partida(lado) for lado in lados] for nome, lados in PARES.items()},
-             "provas": [prova(lado) for lado in PROVAS], "cinco": cinco_teseus()}
     html = (AQUI / "modelo.html").read_text(encoding="utf-8")
-    conferir_citacoes(html)
     for nome in ("titulo", "texto"):
         fonte = base64.b64encode((AQUI / "fontes" / f"{nome}.woff2").read_bytes()).decode()
         html = html.replace(f"%FONTE_{nome.upper()}%", fonte)
-    texto = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    roteiro = (AQUI / "roteiro.js").read_text(encoding="utf-8")
-    return html.replace("%DADOS%", texto).replace("%ROTEIRO%", roteiro)
+    dados = json.dumps(historias(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    roteiro = "".join((AQUI / nome).read_text(encoding="utf-8") for nome in ("desenho.js", "roteiro.js"))
+    return html.replace("%DADOS%", dados).replace("%ROTEIRO%", roteiro)
 
 
 if __name__ == "__main__":

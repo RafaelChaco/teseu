@@ -1,0 +1,79 @@
+{
+  "aprende": {
+    "pergunta": "Ele aprende com o erro?",
+    "lados": [
+      {"nome": "2ª vida", "quem": "não conhece a regra"},
+      {"nome": "3ª vida", "quem": "lembra da vida anterior"}
+    ],
+    "passos": [
+      {"turno": 7, "conta": "É o mesmo Teseu, em duas vidas seguidas. À esquerda, ele está quase sem energia.",
+       "lados": [
+         {"fala": ["acao", "[…] Comer a verde (-1) é a única ação segura agora […]"]},
+         {"fala": ["acao", "[…] com chão molhado, a verde é a única opção segura […]"]}]},
+      {"turno": 8, "conta": "Chão molhado e fruta azul, dos dois lados. À esquerda, sem saída, ele aposta na azul e morre. À direita, ele já sabe quanto custa.",
+       "lados": [
+         {"fala": ["acao", "[…] Testo a azul agora como último recurso […]"]},
+         {"fala": ["acao", "[…] azul e vermelha em chão molhado custam cerca de -31. […]"]}]},
+      {"turno": 11, "conta": "O chão secou. Agora sim, ele experimenta a azul. E ganha 39.",
+       "lados": [
+         null,
+         {"fala": ["acao", "Com chão seco e energia 50, testo a azul […]"]}]}
+    ],
+    "resposta": "Na 3ª vida, a azul apareceu 7 vezes com o chão molhado. Ele recusou as 7."
+  },
+  "troca": {
+    "pergunta": "A peça nova aprende com as antigas?",
+    "caderno": true,
+    "novo": 1,
+    "lados": [
+      {"nome": "Ação antiga", "quem": "ninguém foi trocado"},
+      {"nome": "Ação nova", "quem": "entrou em branco"}
+    ],
+    "passos": [
+      {"turno": 1, "conta": "Duas cópias do mesmo Teseu, no mesmo clima. À direita, a peça que decide foi trocada. A memória dela ainda não diz que a azul faz mal.",
+       "lados": [
+         {"memoria": "[…] Azul com chão molhado: -31 […]"},
+         {"memoria": ""}]},
+      {"turno": 2, "conta": "A visão, que é antiga, avisa. A ação nova escuta e anota.",
+       "lados": [
+         {"fala": ["visao", "[…] Azul com chão molhado já foi fatal com pouca energia […]"], "memoria": "[…] -31 com chão molhado […]"},
+         {"fala": ["visao", "[…] a azul molhada custou -31 antes."], "memoria": "[…] azul com chão molhado custou -31 em outro momento. […]"}]},
+      {"turno": 4, "conta": "Mas ela ainda erra no resto: experimenta a vermelha e perde 31. A antiga prefere esperar.",
+       "lados": [
+         {"fala": ["acao", "Vou esperar […]"], "memoria": "[…] -31 com chão molhado […]"},
+         {"fala": ["acao", "[…] Vou testar a vermelha agora, porque ainda não sabemos o efeito dela […]"], "memoria": "[…] Azul molhada custou -31: evitar; […]"}]},
+      {"prova": true, "conta": "No fim da vida, uma prova: as outras quatro peças ficam em branco. Só a ação lembra. Ela recusa a azul no molhado, como a antiga.",
+       "lados": [
+         {"fala": ["acao", "[…] a fruta azul rendeu -31 nesse caso antes, então prefiro esperar […]"]},
+         {"fala": ["acao", "Com chão molhado, a azul já custou -31 […]"]}]}
+    ],
+    "resposta": "Até a prova, a ação nova não tinha comido a azul no molhado. Aprendeu ouvindo."
+  },
+  "esquece": {
+    "pergunta": "Sem trocar mais nada, ele continua sabendo?",
+    "caderno": true,
+    "lados": [
+      {"nome": "Uma cópia", "quem": "a regra vai sumir"},
+      {"nome": "Outra cópia", "quem": "a regra continua anotada"}
+    ],
+    "passos": [
+      {"turno": 1, "conta": "Duas cópias do mesmo Teseu, no mesmo clima. Nas duas, a ação lembra da regra. Fique de olho na memória.",
+       "lados": [
+         {"memoria": "[…] azul no molhado -31; […]"},
+         {"memoria": "[…] Vermelha e azul molhado -31. […]"}]},
+      {"turno": 6, "conta": "À esquerda, a crítica se confunde: os +39 vieram do chão seco. A ação guarda a dúvida.",
+       "lados": [
+         {"fala": ["critica", "[…] azul pela manhã […] deve ser comida mesmo com chão molhado, pois já deu +39 […]"], "memoria": "[…] Azul no molhado: -31 na memória, +39 pelo crítico, não confirmado. […]"},
+         {"memoria": "[…] Vermelha e azul molhado -31. […]"}]},
+      {"turno": 13, "conta": "À esquerda, a regra sumiu. No lugar dela está escrito “nunca testada”.",
+       "lados": [
+         {"memoria": "[…] Azul em chão molhado NUNCA testada […]"},
+         {"memoria": "[…] Vermelha e azul em chão molhado -31. […]"}]},
+      {"turno": 16, "conta": "As duas comem a azul no molhado e perdem 31. A da esquerda já não tinha a regra anotada. A outra tinha, mas quis testar.",
+       "lados": [
+         {"fala": ["acao", "[…] a azul em chão molhado ainda não foi testada. […]"], "memoria": "[…] azul em chão molhado: testando agora; […]"},
+         {"fala": ["critica", "[…] o -31 para azul molhado é suposição, não fato testado. […] vale testar azul agora […]"], "memoria": "[…] Vermelha e azul em chão molhado: -31 […] Pendentes: azul em chão molhado (testando agora […]"}]}
+    ],
+    "resposta": "Nenhuma peça nova entrou. Mesmo assim, as duas erraram de novo."
+  }
+}

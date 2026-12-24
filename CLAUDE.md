@@ -47,5 +47,5 @@ O código usa só a biblioteca padrão do Python. Os testes usam o `pytest`.
 - `organismo/ordens.py`: as duas ordens de troca e a cadeira da ação, que prova uma parte sozinha
 - `organismo/sem_troca.py`: a última rodada, com cópias sem troca, e a lista de quem escreveu "nunca testada"
 - `plank/`: salvar, carregar, trocar e comparar Teseus
-- `site/`: a página da etapa 5. O texto está em `modelo.html`, as partidas e a animação em `roteiro.js`, e `gerar.py` junta tudo com as falas gravadas em `index.html` (não edite este à mão). As perguntas para a pessoa de fora estão em `perguntas.md`, e a revisão do cético, em `cetico.md`
+- `site/`: a página da etapa 5. O texto está em `modelo.html`, as legendas e as falas das partidas em `historia.json`, os desenhos em `desenho.js`, a rolagem e os botões em `roteiro.js`, e `gerar.py` junta tudo com as falas gravadas em `index.html` (não edite este à mão). As perguntas para a pessoa de fora estão em `perguntas.md`, e a revisão do cético, em `cetico.md`
 - `.claude/agents/cetico.md`: agente que tenta derrubar as conclusões
