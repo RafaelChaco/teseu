@@ -291,4 +291,9 @@ jogos = Object.keys(HISTORIAS).map(montaJogo);
 for (const b of $$("[data-b]")) { const [s, n] = b.dataset.b.split("/"); b.setAttribute("aria-hidden", "true"); b.innerHTML = Array.from({length: +n}, (_, i) => `<i class="${i < +s ? "s" : ""}" style="--i:${i}"></i>`).join(""); }
 const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("viu"); olho.unobserve(e.target); } }), {threshold: .15});
 $$(".sobe").forEach(e => olho.observe(e));
+
+// ---------- o pop-up das limitações ----------
+const limites = $("#limites");
+$("#abre-limites").addEventListener("click", () => { limites.showModal(); $(".corpo-limites").scrollTop = 0; $("#t-limites").focus(); });
+limites.addEventListener("click", ev => { if (ev.target === limites || ev.target.closest(".fecha")) limites.close(); });   // no X ou fora da caixa
 document.fonts.load("20px Titulo").finally(redesenha);

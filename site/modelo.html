@@ -123,13 +123,42 @@ canvas{display:block}
 .sobe.viu{opacity:1;transform:none}
 #cap1{--fundo:#e4e9ff;--cor:#2f49d6;--letra:#fffaf0}#cap2{--fundo:#fff0c9;--cor:#f7bd3f;--letra:#14283c}#cap3{--fundo:#dcebec;--cor:#1f4553;--letra:#fffaf0}
 .abre .palco{background:var(--cor);color:var(--letra)}
-.fecho{background:#0d2036;color:var(--claro);padding:clamp(60px,11svh,120px) var(--borda) 60px}
-.fecho>div{max-width:1160px;margin-inline:auto;display:grid;gap:28px clamp(30px,5vw,80px)}
-.fecho h3{font-size:clamp(32px,4.6vw,58px)}
-.fecho p{line-height:1.5;max-width:34em}.fecho p+p{margin-top:14px}
-.fecho dl{margin:24px 0 26px}.fecho dl div{padding:16px 0;border-top:2px solid var(--mel)}.fecho dt{font:400 clamp(21px,2vw,27px)/1.2 Titulo,serif;color:var(--mel)}.fecho dd{margin-top:6px;max-width:34em}
-.fecho .pequeno{font-size:16px;opacity:.82}
-@media(min-width:900px){.fecho>div{grid-template-columns:1fr 1.1fr}}
+.fecho{background:#0d2036;color:var(--claro);padding:clamp(64px,12svh,130px) var(--borda)}
+.fecho>div{max-width:1160px;margin-inline:auto;display:grid;gap:44px clamp(34px,6vw,90px);align-items:center}
+.fecho .fim-texto h3{font-size:clamp(36px,4.8vw,64px)}
+.fecho ol{list-style:none;padding:0;margin:26px 0 28px;display:grid;gap:18px}
+.fecho li{padding-left:34px;position:relative;font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.fecho li::before{content:"";position:absolute;left:0;top:.2em;width:15px;bottom:.25em;border-radius:7px;background:var(--c)}
+.fecho li b{display:block;font:400 clamp(21px,1.9vw,27px)/1.25 Titulo,serif}
+.fecho p{line-height:1.5;max-width:34em;font-size:clamp(17px,1.45vw,20px)}
+.fecho .forte{font:400 clamp(23px,2.1vw,30px)/1.2 Titulo,serif;color:var(--mel);margin-top:18px}
+.falta{position:relative;border:3px dashed var(--mel);border-radius:34px;padding:54px clamp(24px,3vw,44px) 38px;text-align:center;display:grid;justify-items:center;gap:14px}
+.falta i{position:absolute;top:-39px;width:78px;height:78px;border-radius:26px;background:var(--mel);color:var(--tinta);font:400 48px/72px Titulo,serif;animation:duvida 4.5s ease-in-out infinite}
+@keyframes duvida{0%,60%,100%{transform:none}68%{transform:rotate(-11deg) translateY(-7px)}78%{transform:rotate(9deg) translateY(-3px)}88%{transform:rotate(-4deg)}}
+.falta h3{font-size:clamp(27px,2.7vw,38px)}
+.falta button{margin-top:8px;min-height:56px;border:0;border-radius:28px;padding:8px 30px 10px;background:var(--mel);color:var(--tinta);font-weight:750;font-size:18px;transition:transform .25s}
+.falta button:hover{transform:translateY(-3px)}.falta button:active{transform:translateY(1px)}
+@media(min-width:900px){.fecho>div{grid-template-columns:1.25fr 1fr}}
+
+/* o pop-up das limitações */
+html:has(dialog[open]){overflow:hidden}
+dialog{margin:auto;border:0;padding:0;width:min(940px,100vw - 48px);max-width:none;max-height:88vh;max-height:88svh;border-radius:26px;background:#fffaf0;color:var(--tinta);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:abre .45s cubic-bezier(.2,1.25,.4,1)}
+@keyframes abre{from{opacity:0;transform:translateY(50px) scale(.96)}}
+dialog::backdrop{background:#07131fcc;animation:entra .3s}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 18px 18px clamp(22px,4vw,44px);background:var(--mel)}
+dialog header h3{font-size:clamp(25px,3vw,36px);outline:0}
+.fecha{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--tinta);color:var(--claro);font-size:19px;line-height:1}
+dialog :focus-visible{outline-color:var(--azul)}
+.corpo-limites{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vw,34px) clamp(22px,4vw,44px) 40px;font-size:17px;line-height:1.48}
+.corpo-limites h4{font:400 clamp(23px,2.3vw,29px)/1.2 Titulo,serif;margin:34px 0 6px}.parou h4{margin-top:0}
+.parou p{max-width:44em}
+.itens article{padding:20px 0;border-top:2px solid var(--tinta)}.itens{margin-top:14px}
+.itens h5{font:400 20px/1.25 Titulo,serif;margin-bottom:6px}
+.porque{margin-top:12px;padding:10px 14px 12px;background:#fdeec4;border-radius:12px}.porque b{display:block;font-size:15px;font-weight:750}
+.corpo-limites ul{padding-left:1.15em;margin-top:12px;max-width:46em}.corpo-limites li{padding:5px 0 5px 4px}.corpo-limites li::marker{color:var(--vermelho)}
+@media(min-width:760px){.itens article{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.itens h5{grid-column:1/-1}.porque{margin-top:0;align-self:start}}
+@media(max-width:600px){dialog{width:100vw;margin:auto 0 0;max-height:92svh;border-radius:26px 26px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.passo .pal>span,.passo p,.sobe{transform:none;}.sobe{opacity:1}.bolas i.s{scale:1}}
 </style>
 </head>
@@ -206,13 +235,60 @@ canvas{display:block}
  <div class="passo" data-peso="1.4"><h2>Então, ainda é o mesmo Teseu?</h2><p>Não sabemos. O corpo, a tábua escura, nunca foi trocado.</p></div>
 </div></section>
 <section class="fecho"><div>
- <h3>São pistas, não provas</h3>
- <div><p>Foram poucos Teseus e uma regra só. E duas perguntas ficaram abertas. Por isso, as etapas 2 e 4 do projeto não cumpriram o critério que escrevemos antes.</p>
- <dl><div><dt>A conversa entre as peças faz diferença?</dt><dd>Tentamos duas vezes, embaralhando as mensagens. Caíram 2 de 4 medidas na primeira e 3 de 4 na segunda. Tínhamos exigido as 4, então não ficou claro.</dd></div>
- <div><dt>E o navio inteiro?</dt><dd>Trocamos 4 das 5 peças. Falta trocar o corpo, repetir com outros Teseus e comparar com um agente sozinho.</dd></div></dl>
- <p class="pequeno">As partidas são reais, gravadas em 22 e 23 de dezembro de 2026. Escolhemos as que mostram melhor cada história. As falas são dos próprios agentes, e […] marca onde cortamos. Esta página não usa IA enquanto você lê.</p>
- <p class="pequeno">Um projeto de Rafael Chaco, feito com o Claude Code.</p></div>
+ <div class="fim-texto"><h3 class="sobe">O que ficou do Teseu</h3>
+  <ol>
+   <li class="sobe" style="--c:#7f93ff"><b>Ele aprendeu errando.</b> Depois de cinco vidas, cinco Teseus acertaram 11 de 15 provas sobre a azul. Antes de viver, tinham acertado 3.</li>
+   <li class="sobe" style="--c:var(--mel)"><b>Uma peça nova aprendeu ouvindo.</b> Nas 3 cópias, ela acertou a prova sem ter comido a azul no molhado.</li>
+   <li class="sobe" style="--c:#6fc3c4"><b>E ele voltou a errar.</b> Aconteceu nas 3 cópias, sem nenhuma troca nova.</li>
+  </ol>
+  <p class="sobe">O paradoxo pergunta se o navio ainda é o mesmo. O Teseu trouxe outra pergunta: o que ele aprendeu ainda está lá? Às vezes, passou para uma peça nova. Às vezes, pareceu se perder, mesmo sem ninguém trocar mais nada.</p>
+  <p class="sobe forte">São pistas, não provas.</p></div>
+ <div class="falta sobe"><i aria-hidden="true">?</i>
+  <h3>O que ficou sem testar</h3>
+  <p>Duas das quatro etapas do experimento, a 2 e a 4, não cumpriram o critério que escrevemos antes. Veja o que faltou e por quê.</p>
+  <button type="button" id="abre-limites" aria-haspopup="dialog">Ver as limitações</button></div>
 </div></section>
+
+<dialog id="limites" aria-labelledby="t-limites">
+ <header><h3 id="t-limites" tabindex="-1">O que ficou sem testar</h3><button type="button" class="fecha" aria-label="Fechar">✕</button></header>
+ <div class="corpo-limites">
+  <section class="parou"><h4>Por que paramos</h4>
+   <p>Fizemos tudo dentro de um plano de assinatura, sem pagar nada a mais. Foram quase 13 mil consultas à IA. Antes da última rodada, combinamos que qualquer resultado encerraria o experimento. Mantivemos o combinado.</p></section>
+  <h4>O que não testamos</h4>
+  <div class="itens">
+   <article><h5>Se a conversa entre as peças faz diferença</h5>
+    <p>Testamos duas vezes, embaralhando as mensagens. Caíram 2 de 4 medidas na primeira e 3 de 4 na segunda. Tínhamos exigido as 4, então não ficou claro. É o que faltou na etapa 2.</p>
+    <p class="porque"><b>Por que não tentamos de novo</b> Decidimos parar na segunda tentativa. Um teste mais forte pediria umas 6.700 consultas, cerca de metade de tudo o que já tínhamos usado, e ainda poderia acabar sem resposta clara.</p></article>
+   <article><h5>O navio inteiro</h5>
+    <p>Trocamos 4 das 5 peças. O corpo nunca saiu, e nunca trocamos todas de uma vez. É o que mais faltou na etapa 4.</p>
+    <p class="porque"><b>Por que não fizemos</b> O corpo era o próximo da fila, mas o experimento acabou antes.</p></article>
+   <article><h5>Se a ordem das trocas decide</h5>
+    <p>Em uma ordem, as peças novas aprenderam só de ouvir em 4 de 6 provas. Na outra, em 1 de 6. Tínhamos exigido pelo menos 5 na primeira, então não ficou claro. A diferença pode ser só porque, nela, uma peça antiga que sabia a regra ainda estava lá para contar.</p>
+    <p class="porque"><b>Por que não repetimos</b> O experimento acabou antes. Para comparar: só essas duas ordens usaram 2.480 consultas.</p></article>
+   <article><h5>Se um agente sozinho faria igual</h5>
+    <p>Nunca comparamos o Teseu com um agente só, sem as cinco peças.</p>
+    <p class="porque"><b>Por que não fizemos</b> Estava na lista das etapas 2 e 4. Os outros testes vieram antes, e o experimento acabou ali.</p></article>
+   <article><h5>Outros Teseus e outros mundos</h5>
+    <p>Todas as trocas foram em cópias do mesmo Teseu, no mesmo mundo.</p>
+    <p class="porque"><b>Por que não fizemos</b> Só um Teseu passou sem dúvida na prova que exigimos antes das trocas. E, no mundo com as regras ao contrário, dá para acertar só com bom senso. Lá, não saberíamos se ele aprendeu.</p></article>
+   <article><h5>E se a regra mudasse no meio da vida?</h5>
+    <p>Queríamos ver se ele largaria o costume.</p>
+    <p class="porque"><b>Por que não fizemos</b> Era o último item da etapa 4, e paramos antes.</p></article>
+  </div>
+  <h4>O que os testes feitos não garantem</h4>
+  <ul>
+   <li>Foram poucos casos: 3 cópias em cada teste de troca, e uma regra só, a da azul.</li>
+   <li>Nenhum Teseu descobriu a regra da fruta vermelha.</li>
+   <li>Dos 11 acertos na prova da azul, 2 foram por cautela, não por saber. E um dos cinco Teseus piorou.</li>
+   <li>Nenhum desses cinco viveu mais, em média, que um hábito simples sem IA.</li>
+   <li>No mundo com as regras ao contrário, só 1 de 4 Teseus acertou a azul nas três provas.</li>
+   <li>Voltar a errar não prova que ele esqueceu: pode ser só ter tido mais chances de errar. Também não prova que trocar peças não atrapalha.</li>
+   <li>Aqui, trocar uma peça é apagar a memória e o diário dela. O modelo de IA continua o mesmo.</li>
+   <li>As peças às vezes anotaram coisas falsas, como culpar a energia alta pela perda.</li>
+   <li>O critério da etapa 1 mudou antes da confirmação final. Achamos novos atalhos e deixamos de exigir que eles falhassem em sobreviver.</li>
+   <li>As partidas desta página são exemplos que escolhemos, não uma média.</li>
+  </ul></div>
+</dialog>
 </main>
 <script id="dados" type="application/json">%DADOS%</script>
 <script>

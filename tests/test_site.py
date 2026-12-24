@@ -145,7 +145,7 @@ def test_ninguem_viveu_mais_que_o_habito(texto):
 
 def test_limites_que_o_cetico_cobrou(texto):
     for limite in ("Quando embaralhamos as mensagens, a piora não ficou clara",
-                   "Escolhemos as que mostram melhor", "que já tinha sido trocada antes",
+                   "são exemplos que escolhemos, não uma média", "que já tinha sido trocada antes",
                    "foram por cautela, não por saber", "Um dos cinco piorou",
                    "Errar de novo não prova que ele esqueceu", "mais chances de errar",
                    "de 7 para 6 acertos em 12", "errou uma de três quando refizemos",
@@ -172,11 +172,19 @@ def test_numeros_da_terceira_descoberta():
     assert sabiam == {"antes": 7, "fim": 6}
 
 
+def test_numeros_do_pop_up(texto):
+    linhas = {p.parent.name: sum(1 for _ in open(p, encoding="utf-8"))
+              for p in (gerar.RAIZ / "resultados").glob("etapa*/conversas.jsonl")}
+    assert 12_800 < sum(linhas.values()) < 13_000 and "quase 13 mil consultas" in texto
+    assert linhas["etapa4_ordens_passo2"] == 2480 and "usaram 2.480 consultas" in texto
+    assert "Em uma ordem, as peças novas aprenderam só de ouvir em 4 de 6 provas. Na outra, em 1 de 6" in texto
+
+
 def test_nao_diz_o_que_nao_foi_mostrado(texto):
     for proibida in ("provamos", "ficou provado", "a ordem importa", "sobreviveu à troca"):
         assert proibida not in texto.lower()
     assert "São pistas, não provas" in texto and texto.count("Mas calma") == 3
-    assert "as etapas 2 e 4 do projeto não cumpriram o critério" in texto
+    assert "Duas das quatro etapas do experimento, a 2 e a 4, não cumpriram o critério" in texto
     assert "Caíram 2 de 4 medidas na primeira e 3 de 4 na segunda. Tínhamos exigido as 4" in texto
 
 
